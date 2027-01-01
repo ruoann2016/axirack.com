@@ -64,7 +64,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     env:
-      BUILD_DIR: ${{ runner.temp }}/axirack-build
+      # runner 上下文在 job 级 env 中不可用（workflow 加载期会报
+      # "Unrecognized named-value: 'runner'"），故用字面量临时目录。
+      BUILD_DIR: /tmp/axirack-build
       PYTHON_VERSION: '3.11'
       # IndexNow 公开验证 key（非机密）：缺省值，将来换 key 只需在
       # Repository secrets 里加一个同名 secret，不必改代码
