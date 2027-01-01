@@ -2068,3 +2068,63 @@ CAT_STOCK_SHOWCASE = {
     "surveillance": "assets/stock/surveillance/surveillance-01.jpg",
     "tape-library": "assets/products/sale-55091832-ibm-ts4300-tape-library/ps218095444.jpg",
 }
+
+# v13: real, already-compressed local photos for the brand/category cards that used
+# to fall back to an SVG placeholder. Tuple = (site-relative asset path, generic
+# alt text, detail category slug, detail product slug). Every path MUST exist on
+# disk and every detail slug MUST exist in one of the 5 stock modules.
+CARD_PRODUCT_IMG = {
+    '24-port PoE+ Access Switch with SFP Uplinks': ("assets/products_cat8/fm_p1182641-640x640-h3c-s5590-24uxmc-ei-24-port-l3-poe-ethernet-switch-wi.jpg", "24-port PoE managed Ethernet switch", "fiber-switches", "sale-462701-h3c-s5590-24uxmc-ei"),
+    'Lenovo Fibre Channel Switches': ("assets/stock/fiber-switches/fiber-switches-02.jpg", "Enterprise fibre channel switch", "fiber-switches", "sale-462725-h3c-s6812-48x6c"),
+    'Dell Fibre Channel Switches': ("assets/stock/fiber-switches/fiber-switches-02.jpg", "Enterprise fibre channel switch", "fiber-switches", "sale-462725-h3c-s6812-48x6c"),
+    'Huawei Fibre Channel Switches': ("assets/stock/fiber-switches/fiber-switches-02.jpg", "Enterprise fibre channel switch", "fiber-switches", "sale-462725-h3c-s6812-48x6c"),
+    'Huawei Enterprise Switches': ("assets/stock/enterprise-switches/enterprise-switches-03.jpg", "Managed enterprise Ethernet switches", "enterprise-switches", "sale-462106-48-port-1g-switch-l3"),
+    'Extreme Networks Switches': ("assets/stock/enterprise-switches/enterprise-switches-03.jpg", "Managed enterprise Ethernet switches", "enterprise-switches", "sale-462106-48-port-1g-switch-l3"),
+    'H3C Enterprise Switches': ("assets/products_cat8/fm_p1182645-640x640-h3c-s5590-24x4yc-ei-24-port-l3-ethernet-switch-with-2.jpg", "H3C 24-port L3 Ethernet switch", "fiber-switches", "sale-462700-h3c-s5590-24x4yc-ei"),
+    'Ruijie Enterprise Switches': ("assets/stock/enterprise-switches/enterprise-switches-03.jpg", "Managed enterprise Ethernet switches", "enterprise-switches", "sale-462106-48-port-1g-switch-l3"),
+    'Palo Alto Networks Next-Generation Firewalls': ("assets/products_cat8/hw_usg6500e.png", "Next-generation firewall appliance", "network-security", "usg6500e"),
+    'Cisco Next-Generation Firewalls': ("assets/products_cat8/hw_ekit-usg6000e-s03.png", "Next-generation firewall appliance", "network-security", "usg6500e"),
+    'F5 Load Balancers': ("assets/products_cat8/hw_usg6500f.png", "Network security and traffic management appliance", "network-security", "usg6500f"),
+    'Fiber Patch Cords & Pigtails': ("assets/products_cat8/fm_p920149-640x640-1m-3ft-simplex-os2-single-mode-lc-upc-to-lc-upc-pvc-of.jpg", "OS2 single-mode fiber optic patch cord", "cabling", "sale-429132-os2-cable-lc-upc-lc-simplex-sm-1m"),
+    'NVIDIA GPU Cards': ("assets/products_jmsd/ps150633712-80g_computing_gpu_graphics_card_tesla_nvidia_a100_gpus_passive_cooling_for_server.jpg", "NVIDIA A100 datacenter GPU accelerator card", "gpu", "sale-37840420-80g-computing-gpu-graphics-card-tesla-nvidia-a100-gpus-passi"),
+    'ThinkSystem SR680a V4 — HGX B300 NVL8': ("assets/products/sale-55154738-thinksystem-sr680a-v4-gpu-server/ps218910292.jpg", "Lenovo ThinkSystem SR680a V4 GPU server", "servers", "sale-55154738-thinksystem-sr680a-v4-gpu-server"),
+    'Gooxi AI Servers — up to 8× 600W GPU': ("assets/products/sale-55417449-sy8108g-d12r-g4-intel-ai-server-8-gpu-server/ps221745057.jpg", "Gooxi 8-GPU AI rack server", "servers", "sale-55417449-sy8108g-d12r-g4-intel-ai-server-8-gpu-server"),
+    'GPU Spare Parts for Existing Fleets': ("assets/products_jmsd/ps150633403-ecc_visualization_gpu_graphics_card_nvidia_rtx_a2000_8gb_gddr6_graphics_card_module.jpg", "NVIDIA RTX A2000 professional GPU card", "gpu", "sale-37840327-ecc-visualization-gpu-graphics-card-nvidia-rtx-a2000-8gb-gdd"),
+    'Nettrix R-Series Rack Servers — G30/G40/G50': ("assets/products_ntx/p1576_7b91500cb963dc9847b4193c35c18b82.png", "Nettrix R620 G50 2U rack server", "servers", "nettrix-r620-g50-2u-rack-server"),
+    'Nettrix X-Series GPU Servers — G30–G55': ("assets/products_ntx/p1590_459b21bc6df64657ec6217f631a3efda.png", "Nettrix X680 G55 8U AI GPU server", "gpu", "nettrix-x680-g55-8u-gpu-server"),
+    'Dell PowerStore — Intelligent All-Flash': ("assets/products_jmsd/ps205079786-popular_emc_powervault_me5024_8_ports_32gb_dual_controller_disk_array_networking_data_storage_powervault_me5024_data_storage.jpg", "Dell EMC enterprise storage array", "storage", "sale-53093378-popular-emc-powervault-me5024-8-ports-32gb-dual-controller-d"),
+    'Dell PowerFlex — Software-Defined Infrastructure': ("assets/products_jmsd/ps204763050-dell_storage_server_emc_powervault_me5012_me5024_de_ll_me5084_san_das_storage_in_stock.jpg", "Dell EMC SAN/DAS storage array", "storage", "sale-52852348-dell-storage-server-emc-powervault-me5012-me5024-de-ll-me508"),
+    'Dell PowerScale — Scale-Out NAS (AI Data Platform)': ("assets/products_jmsd/ps150628068-new_storage_racks_md1200_300gb_sas_hdd_powervault_md1200_nas_storage_server.jpg", "Dell PowerVault storage expansion enclosure", "storage", "sale-37838923-new-storage-racks-md1200-dell-300gb-sas-hdd-powervault-md120"),
+    'Dell PowerMax — Mission-Critical Storage': ("assets/products_jmsd/ps150476843-gpu_server_powervault_me4012_me4024_me4084_storage_array_gpu_rack_server.jpg", "Dell EMC PowerVault storage array", "storage", "sale-37807740-emc-dells-gpu-server-powervault-me4012-me4024-me4084-storage"),
+    'Dell PowerVault — SMB Storage': ("assets/products_jmsd/ps150224374-dell_storage_server_powervault_network_rackmount_storage_server_me5024_me4024_me5012_raid_san_das.jpg", "Dell PowerVault rackmount storage server", "storage", "sale-37756146-dell-storage-server-powervault-network-rackmount-storage-ser"),
+    'Synology NAS': ("assets/products_jmsd/ps150629166-good_quality_nas_storage_poweredge_t440_server_tower_xeon_processor_rack_server.jpg", "Tower NAS storage server", "storage", "sale-37839171-good-quality-nas-storage-poweredge-t440-server-tower-xeon-pr"),
+    'IBM, Lenovo & HPE Tape Lines': ("assets/products/sale-55091832-ibm-ts4300-tape-library/ps218095444.jpg", "IBM TS4300 enterprise tape library", "storage", "sale-55091832-ibm-ts4300-tape-library"),
+    'Server CPUs — Intel & AMD': ("assets/products_jmsd/ps150476259-intel_xeon_gold_6238_processor_1u_rack_server_thinksystem_sr530_a_server.jpg", "Intel Xeon processor server platform", "server-parts", "sale-37807623-original-intel-xeon-gold-6238-processor-1u-rack-server-think"),
+    'Server Memory — Samsung, SK hynix, Micron': ("assets/products_jmsd/ps150626480-customized_proliant_dl345_gen10_hpe_rack_server_dimm_ilo_ddr4_ram_enterprise_rackmount_server.jpg", "DDR4 memory server platform", "server-parts", "sale-37838527-customized-proliant-dl345-gen10-hpe-rack-server-dimm-ilo-ddr"),
+    'Server Drives — Samsung, Seagate, Kioxia, WD': ("assets/products/sale-54130092-for-07fnrx-samsung-pm1633a-960g-enterprise-class-12gb-sas-server/ps209123182.jpg", "Samsung PM1633a enterprise SAS SSD", "server-parts", "sale-54130092-for-07fnrx-samsung-pm1633a-960g-enterprise-class-12gb-sas-server"),
+    'Network Adapters — Mellanox, Intel, Broadcom': ("assets/products_jmsd/ps150476411-nice_quality_1u_lenovo_thinksystem_sr250_xeon_e_2100_rack_server_1_e2224_1_16g.jpg", "1U server with onboard network interfaces", "server-parts", "sale-37807655-original-nice-quality-1u-lenovo-thinksystem-sr250-xeon-e-210"),
+    'GPUs — NVIDIA': ("assets/products_jmsd/ps150633403-ecc_visualization_gpu_graphics_card_nvidia_rtx_a2000_8gb_gddr6_graphics_card_module.jpg", "NVIDIA RTX A2000 professional GPU card", "gpu", "sale-37840327-ecc-visualization-gpu-graphics-card-nvidia-rtx-a2000-8gb-gdd"),
+    'Dell — Laptops, Workstations & PCs': ("assets/products_jmsd/ps150221252-wx3200_4gb_tower_dell_precision_t3660_workstation_i7_12700_512gb_ssd.jpg", "Dell Precision T3660 workstation", "pc", "sale-37755545-wx3200-4gb-tower-dell-precision-t3660-workstation-i7-12700-5"),
+    'Lenovo — Laptops, Workstations & PCs': ("assets/products_jmsd/ps150476542-high_performance_le_novo_thinkstation_p350_i7_11700_16g_512gb_2tb_p2200_tower_workstation.jpg", "Lenovo ThinkStation P350 workstation", "pc", "sale-37807684-high-performance-le-novo-thinkstation-p350-i7-11700-16g-512g"),
+    'HP — Laptops, Workstations & PCs': ("assets/products_jmsd/ps150626380-z4_g4_graphics_workstation_hpe_z440_w_2133_video_editing_mechanical_designer.jpg", "HP Z4 G4 / Z440 graphics workstation", "pc", "sale-37838504-z4-g4-graphics-workstation-hpe-z440-w-2133-video-editing-mec"),
+    'Huawei — Laptops & PCs': ("assets/products_jmsd/ps150634582-16gb_512gb_mobile_workstation_laptop_lenovo_thinkpad_e14_laptop_77cd_i7_1260_bt_w11.jpg", "Business mobile workstation laptop", "pc", "sale-37840733-16gb-512gb-mobile-workstation-laptop-lenovo-thinkpad-e14-lap"),
+}
+
+# Deterministic representative SKU (first real-image SKU in the category) used
+# for the Details link of brand cards whose visual is a generic category stock
+# photo from CARD_STOCK_IMG.
+CARD_FIRST_SKU = {
+    'optical-transceivers': ('optical-transceivers', 'sale-421308-fibermall-sfp-ge85-sx'),
+    'dac-aoc-cables': ('dac-aoc-cables', 'sale-423221-10g-sfp-to-sfp-dac-1m'),
+    'fiber-switches': ('fiber-switches', 'sale-462700-h3c-s5590-24x4yc-ei'),
+    'enterprise-switches': ('enterprise-switches', 'sale-462041-ethernet-switch-8-port-poe-l2'),
+    'network-security': ('network-security', 'usg6500e'),
+    'cabling': ('cabling', 'sale-429132-os2-cable-lc-upc-lc-simplex-sm-1m'),
+    'servers': ('servers', 'sale-54809796-sr630-v4-1u-server-2-socket-support-customize'),
+    'gpu': ('gpu', 'sale-37755286-60mh-s-nvidia-rtx-a4000-16gb-gddr6-graphics-card-gpu-customi'),
+    'storage': ('storage', 'sale-55091476-netapp-aff-a-series'),
+    'tape-library': ('tape-library', 'superloader-3'),
+    'server-parts': ('server-parts', 'sale-54130087-for-r730-r740-r750-ssd-09y3hd-pm863a-ssd-mz7lm3t8hlp-3-84t'),
+    'pc': ('pc', 'sale-37755545-wx3200-4gb-tower-dell-precision-t3660-workstation-i7-12700-5'),
+    'surveillance': ('surveillance', 'ipc-hdw3449qm-s-il'),
+}

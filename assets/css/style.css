@@ -569,3 +569,8 @@ ul.checks.tick li::before { content: "✓"; color: var(--wa-dark); }
   [dir="rtl"] .contact-float { left: 14px; right: auto; }
   [dir="rtl"] .float-tip { display: none; }
 }
+
+/* ---- v13 brand-card details link & RFQ form error styling ---- */
+.prod-card .stock-more { display: inline-block; margin-top: 8px; }
+.form-error { margin: 10px 0; padding: 10px 12px; border-radius: 8px; background: #fff4f2; border: 1px solid #e5b4aa; color: #8c2f1b; font-size: 0.88rem; }
+.form-error a { color: inherit; font-weight: 700; }

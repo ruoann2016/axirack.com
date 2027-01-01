@@ -812,6 +812,27 @@ def trust_strip(lang, count=4):
     return '<div class="grid g-trust">%s</div>' % "".join(items)
 
 
+def card_detail_target(cat_slug, model):
+    """(cat, slug) of the representative product detail page for a brand card.
+
+    Priority:
+      1. BRAND_CARD_IMG[model] when the slug is registered in PS.PRODUCT_BY_SLUG
+         (own catalog / v8-registered products);
+      2. CARD_PRODUCT_IMG[model] when the card's real photo comes from a specific SKU
+         (covers every v13 brand card that used to have an SVG placeholder);
+      3. first real-image SKU in the same category (CARD_FIRST_SKU).
+    """
+    slug = C.BRAND_CARD_IMG.get(model)
+    if slug:
+        sp = PS.PRODUCT_BY_SLUG.get(slug)
+        if sp and sp.get("local_images"):
+            return sp["cat"], sp["slug"]
+    cm = C.CARD_PRODUCT_IMG.get(model)
+    if cm:
+        return cm[2], cm[3]
+    return C.CARD_FIRST_SKU.get(cat_slug)
+
+
 def prod_card(lang, path, cat, prod, idx, img=None, img_alt=None):
     desc = prod["desc"][lang]
     params = "".join("<li>%s</li>" % p for p in prod["params"])
@@ -828,16 +849,23 @@ def prod_card(lang, path, cat, prod, idx, img=None, img_alt=None):
                   % (img, esc(prod.get("model") or prod.get("title") or "")))
     else:
         ph = '<div class="ph" aria-hidden="true">%s</div>' % svg_icon(cat["icon"])
+    target = card_detail_target(cat["slug"], prod["model"])
+    more = ""
+    if target:
+        more = ('\n<a class="stock-more" href="%s">%s <span class="arr">→</span></a>'
+                % (href(lang, path, "products/%s/%s/" % target),
+                   PS.UI[lang]["view_details"]))
     return ((
         '<article class="prod-card card" id="p{idx}">\n'
         '{ph}\n'
         '<h3>{model}</h3>\n'
         '<ul class="params">{params}</ul>\n'
         '<p class="prod-desc">{desc}</p>\n'
-        '<button class="btn btn-accent btn-block" type="button" data-quote="{model}">{gq}</button>\n'
+        '<button class="btn btn-accent btn-block" type="button" data-quote="{model}">{gq}</button>'
+        '{more}\n'
         '</article>\n'
     )).format(idx=idx, ph=ph, model=prod["model"],
-              params=params, desc=desc, gq=C.UI[lang]["get_quote"])
+              params=params, desc=desc, gq=C.UI[lang]["get_quote"], more=more)
 
 
 def hot_card(lang, path, prod):
@@ -1052,6 +1080,11 @@ def body_category(lang, cat, page=1, groups=None, pages=1):
             # brand cards: swap the SVG placeholder for a representative real photo
             img = brand_card_img(lang, path, cat["slug"], prod["model"]) if g else None
             img_alt = None
+            if not img:
+                # v13: real local product photo mapped to this brand/category card
+                pm = C.CARD_PRODUCT_IMG.get(prod["model"])
+                if pm:
+                    img, img_alt = asset(lang, path, pm[0]), pm[1]
             if not img:
                 # category-level stock photo (generic category illustration)
                 stock = C.CARD_STOCK_IMG.get(prod["model"])

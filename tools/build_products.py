@@ -38,6 +38,13 @@ import build_site as B
 LANGS = C.LANGS
 BASE = C.BASE_URL
 CSS_MARKER = "/* ---- official stock list & product detail pages (build_products.py) ---- */"
+V13_CARD_MARKER = "/* ---- v13 brand-card details link & RFQ form error styling ---- */"
+V13_CARD_CSS = """
+""" + V13_CARD_MARKER + """
+.prod-card .stock-more { display: inline-block; margin-top: 8px; }
+.form-error { margin: 10px 0; padding: 10px 12px; border-radius: 8px; background: #fff4f2; border: 1px solid #e5b4aa; color: #8c2f1b; font-size: 0.88rem; }
+.form-error a { color: inherit; font-weight: 700; }
+"""
 
 
 def esc(text):
@@ -444,11 +451,16 @@ def inject_css():
     css_path = os.path.join(SITE, "assets", "css", "style.css")
     with open(css_path, encoding="utf-8") as f:
         css = f.read()
-    if CSS_MARKER in css:
-        return False
-    with open(css_path, "a", encoding="utf-8", newline="\n") as f:
-        f.write(STOCK_CSS)
-    return True
+    changed = False
+    if CSS_MARKER not in css:
+        with open(css_path, "a", encoding="utf-8", newline="\n") as f:
+            f.write(STOCK_CSS)
+        changed = True
+    if V13_CARD_MARKER not in css:
+        with open(css_path, "a", encoding="utf-8", newline="\n") as f:
+            f.write(V13_CARD_CSS)
+        changed = True
+    return changed
 
 
 # ---------------------------------------------------------------- 5. validation

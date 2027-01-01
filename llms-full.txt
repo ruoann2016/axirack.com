@@ -36,9 +36,9 @@
 - Product detail pages in this line: 16
 - Summary: Ethernet switches with SFP/SFP+ optical ports for access, aggregation and data center layers, plus Fibre Channel switches from Brocade, Lenovo, Dell and Huawei for SAN fabrics. Supplied t…
 
-### GPU Supplier for Data Centers & AI | Wholesale | 41+ Models
+### GPU Supplier for Data Centers & AI | Wholesale | 38+ Models
 - URL: https://axirack.com/products/gpu/
-- Product detail pages in this line: 41
+- Product detail pages in this line: 38
 - Summary: GPU compute for AI training, inference and VDI: NVIDIA GPU cards from our parts lines plus ready-built AI server platforms — the Lenovo ThinkSystem SR680a V4 with NVIDIA HGX B300 NVL8 and…
 
 ### Network Security Supplier | NGFW & F5 Load | 6+ Models
@@ -51,24 +51,24 @@
 - Product detail pages in this line: 21
 - Summary: Optical transceivers from 1G to 100G for switches, routers, NICs and servers: SFP, SFP+, SFP28, QSFP+, QSFP28 — with 400G options on request. We match coding and reach to your equipment m…
 
-### Business PC & Workstation Supplier | Wholesale | 98+ Models
+### Business PC & Workstation Supplier | Wholesale | 79+ Models
 - URL: https://axirack.com/products/pc/
-- Product detail pages in this line: 98
+- Product detail pages in this line: 79
 - Summary: Laptops, workstations and desktop PCs from Dell, Lenovo, HP and Huawei — from business fleet procurement to consumer-grade laptops and PCs. B2B CTO/BTO configurations for corporate and ed…
 
-### Server Parts Supplier | CPUs, Memory, RAID | 657+ Models
+### Server Parts Supplier | CPUs, Memory, RAID | 634+ Models
 - URL: https://axirack.com/products/server-parts/
-- Product detail pages in this line: 657
+- Product detail pages in this line: 634
 - Summary: Server components in five categories: CPUs (Intel, AMD), memory (Samsung, SK hynix, Micron), drives (Samsung, Seagate, Kioxia, Western Digital), network adapters (Mellanox, Intel, Broadco…
 
-### Server Supplier | Rack, Tower & GPU Servers | 339+ Models
+### Server Supplier | Rack, Tower & GPU Servers | 320+ Models
 - URL: https://axirack.com/products/servers/
-- Product detail pages in this line: 339
+- Product detail pages in this line: 320
 - Summary: Rack and GPU servers from the brands on our server lines: Dell PowerEdge, Lenovo ThinkSystem, HPE ProLiant, xFusion FusionServer and SuperMicro — plus AI GPU servers for training and infe…
 
-### Enterprise Storage Supplier | SSD, NAS & SAN | 293+ Models
+### Enterprise Storage Supplier | SSD, NAS & SAN | 272+ Models
 - URL: https://axirack.com/products/storage/
-- Product detail pages in this line: 293
+- Product detail pages in this line: 272
 - Summary: Enterprise storage across our storage lines: Dell (PowerStore, PowerFlex, PowerScale, PowerMax, PowerVault), Lenovo ThinkSystem DM/DE/DG, NetApp AFF and FAS, IBM FlashSystem, SuperMicro s…
 
 ### Surveillance Equipment Supplier | IP Cameras & | 18+ Models
@@ -81,7 +81,7 @@
 - Product detail pages in this line: 5
 - Summary: Tape libraries for enterprise backup, archiving and ransomware-resilient offline copies: IBM TS4300 and TS4500, plus IBM, Lenovo and HPE tape lines. LTO Ultrium media with physical air-ga…
 
-Total: 13 product lines / 1541 product detail pages (English version; RU/other language versions mirror the same catalog).
+Total: 13 product lines / 1456 product detail pages (English version; RU/other language versions mirror the same catalog).
 
 ## 3. Contact Matrix
 

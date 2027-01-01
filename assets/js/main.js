@@ -3,6 +3,12 @@
 (function () {
   "use strict";
 
+  /* Forminit (formerly Getform) Form ID. Leave "" to keep the original mailto
+     fallback untouched; fill in the ID from Forminit Public mode to enable AJAX
+     delivery to info@axirack.com. Never put an API secret or SMTP password here. */
+  var FORMINIT_FORM_ID = "wu31t36akzo";
+  var FORMINIT_DEBOUNCE_MS = 4000; // Public mode rate limit: 1 request / 5s per IP
+
   /* ---------- mobile nav ---------- */
   var toggle = document.querySelector(".nav-toggle");
   var nav = document.getElementById("site-nav");
@@ -126,15 +132,103 @@
         tgBtn.rel = "noopener";
       }
 
-      // open the visitor's email client with the pre-filled RFQ
+      function showFormError(message) {
+        var old = form.querySelector(".form-error");
+        if (old && old.parentNode) old.parentNode.removeChild(old);
+        var err = document.createElement("div");
+        err.className = "form-error";
+        err.setAttribute("role", "alert");
+        err.innerHTML = "";
+        err.appendChild(document.createTextNode(message + " "));
+        var mailLink = document.createElement("a");
+        mailLink.href = mailto;
+        mailLink.textContent = "Email";
+        err.appendChild(mailLink);
+        err.appendChild(document.createTextNode(" / "));
+        if (waBtn) {
+          var wl = document.createElement("a");
+          wl.href = waBtn.href;
+          wl.target = "_blank";
+          wl.rel = "noopener";
+          wl.textContent = "WhatsApp";
+          err.appendChild(wl);
+          err.appendChild(document.createTextNode(" / "));
+        }
+        if (tgBtn) {
+          var tl = document.createElement("a");
+          tl.href = tgBtn.href;
+          tl.target = "_blank";
+          tl.rel = "noopener";
+          tl.textContent = "Telegram";
+          err.appendChild(tl);
+        }
+        var anchor = form.querySelector('button[type="submit"]');
+        if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(err, anchor.nextSibling);
+        else form.appendChild(err);
+      }
+
+      function localizedError() {
+        var lg = (document.documentElement.lang || "en").toLowerCase().slice(0, 2);
+        if (lg === "ru") {
+          return "Не удалось отправить запрос. Повторите попытку позже или свяжитесь с нами через";
+        }
+        if (lg === "fa") {
+          return "ارسال درخواست ناموفق بود. لطفاً چند لحظه دیگر تلاش کنید یا از طریق";
+        }
+        return "Could not send your inquiry. Please try again shortly or reach us via";
+      }
+
+      function showSuccess() {
+        form.hidden = true;
+        var success = form.querySelector(".form-success");
+        if (success) {
+          success.hidden = false;
+          if (success.scrollIntoView) success.scrollIntoView({ block: "center" });
+        }
+      }
+
+      // Public Forminit mode: POST to https://forminit.com/f/{ID}; success is
+      // shown ONLY when the backend acknowledges the submission (res.ok).
+      if (FORMINIT_FORM_ID) {
+        var submitBtn = form.querySelector('button[type="submit"]');
+        if (submitBtn && submitBtn.disabled) return;
+        if (submitBtn) submitBtn.disabled = true;
+        window.setTimeout(function () {
+          if (submitBtn) submitBtn.disabled = false;
+        }, FORMINIT_DEBOUNCE_MS);
+
+        var existingErr = form.querySelector(".form-error");
+        if (existingErr && existingErr.parentNode) existingErr.parentNode.removeChild(existingErr);
+
+        var fd = new FormData();
+        fd.append("fi-sender-name", data.name);
+        fd.append("fi-sender-email", data.email);
+        fd.append("fi-text-phone", data.phone);
+        fd.append("fi-text-models", data.models);
+        fd.append("fi-text-qty", data.qty);
+        fd.append("fi-text-message", data.message + "\n----\nSent from: " + location.href);
+
+        try {
+          fetch("https://forminit.com/f/" + FORMINIT_FORM_ID, {
+            method: "POST",
+            body: fd
+          }).then(function (res) {
+            if (!res.ok) throw new Error("HTTP " + res.status);
+            showSuccess();
+          }).catch(function () {
+            // Keep the form visible; all fallback channels stay prefilled.
+            showFormError(localizedError());
+          });
+        } catch (err) {
+          showFormError(localizedError());
+        }
+        return;
+      }
+
+      // Default / fallback: open the visitor's email client with the pre-filled RFQ
       window.location.href = mailto;
 
-      form.hidden = true;
-      var success = form.querySelector(".form-success");
-      if (success) {
-        success.hidden = false;
-        success.scrollIntoView({ block: "center" });
-      }
+      showSuccess();
     });
   });
 
