@@ -115,6 +115,9 @@ TOOL_FILES = (
     # en_body.py 是英文正文生成器（563 款原本没有英文描述正文的产品靠它补齐），
     # 同样是 build_*.py 的硬依赖，漏掉会让 CI 重建出的英文正文退回空白。
     "en_body.py",
+    # catalog_facts.py 是 en_body.py 与 l10n_body.py 共用的事实抽取层，
+    # 漏掉会让 CI 重建直接 ModuleNotFoundError: No module named 'catalog_facts'。
+    "catalog_facts.py",
     # v12 本地化与性能验收脚本（可在 CI 里做质量闸门）
     "verify_localization.py",
     # 独立工具（无 import 依赖），一并入库便于在 CI 里复用
