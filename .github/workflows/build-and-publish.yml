@@ -106,7 +106,7 @@ jobs:
           du -sh "$BUILD_DIR/site" "$BUILD_DIR/ref"
 
       - name: 重建站点（ci_build 适配器 → 唯一入口 tools/rebuild.py）
-        if: ${{ inputs.rebuild != false }}
+        if: ${{ github.event.inputs.rebuild != false }}
         working-directory: ${{ env.BUILD_DIR }}
         run: |
           python tools/ci_build.py
@@ -140,7 +140,7 @@ jobs:
 
       # ------------------------------------------------------------------
       - name: 同步产物回仓库工作区
-        if: ${{ inputs.publish != false }}
+        if: ${{ github.event.inputs.publish != false }}
         run: |
           set -euo pipefail
           rsync -a --delete \
@@ -151,7 +151,7 @@ jobs:
 
       - name: 提交并推送产物
         id: publish
-        if: ${{ inputs.publish != false }}
+        if: ${{ github.event.inputs.publish != false }}
         run: |
           set -euo pipefail
           cd "$GITHUB_WORKSPACE"
@@ -184,7 +184,7 @@ jobs:
       #   只有 inputs.publish != false 且真的产生了提交时才会走到这里。
       - name: 等待 IndexNow key 文件上线
         id: keywait
-        if: ${{ inputs.indexnow != false && steps.publish.outputs.changed == 'true' }}
+        if: ${{ github.event.inputs.indexnow != false && steps.publish.outputs.changed == 'true' }}
         run: |
           KEY_URL="https://axirack.com/${{ env.INDEXNOW_PUBLIC_KEY }}.txt"
           for i in $(seq 1 30); do
@@ -202,7 +202,7 @@ jobs:
 
       - name: 列出本次发布实际变更的 URL（可观测）
         id: changed
-        if: ${{ inputs.indexnow != false && steps.publish.outputs.changed == 'true' }}
+        if: ${{ github.event.inputs.indexnow != false && steps.publish.outputs.changed == 'true' }}
         run: |
           set -euo pipefail
           cd "$GITHUB_WORKSPACE"
@@ -214,12 +214,12 @@ jobs:
 
       - name: IndexNow 批量推送（只推本次实际变更的 URL）
         id: indexnow
-        if: ${{ inputs.indexnow != false && steps.publish.outputs.changed == 'true' && steps.keywait.outputs.key_online == 'true' }}
+        if: ${{ github.event.inputs.indexnow != false && steps.publish.outputs.changed == 'true' && steps.keywait.outputs.key_online == 'true' }}
         continue-on-error: true
         working-directory: ${{ env.BUILD_DIR }}
         env:
           # secret 优先；没有 secret 时回落到公开验证 key
-          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY || env.INDEXNOW_PUBLIC_KEY }}
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY || '01999dcebdb745b3' }}
           INDEXNOW_KEY_FILE: ${{ env.BUILD_DIR }}/site/${{ env.INDEXNOW_PUBLIC_KEY }}.txt
         run: |
           # --from-git：变更集来自 git diff（HEAD~1..HEAD = 刚才那次发布提交），

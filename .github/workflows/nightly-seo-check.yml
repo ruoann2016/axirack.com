@@ -87,7 +87,7 @@ jobs:
           else echo "online=false" >> "$GITHUB_OUTPUT"; fi
 
       - name: IndexNow 补推（默认不跑；只推最近一次提交里改动的页面）
-        if: ${{ inputs.indexnow != false && steps.keycheck.outputs.online == 'true' }}
+        if: ${{ github.event.inputs.indexnow != false && steps.keycheck.outputs.online == 'true' }}
         continue-on-error: true
         env:
           INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY || env.INDEXNOW_PUBLIC_KEY }}
