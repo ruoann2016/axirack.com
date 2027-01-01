@@ -1,0 +1,36 @@
+# ---------------------------------------------------------------------------
+# Axirack — GitHub Pages 仓库忽略规则
+# ---------------------------------------------------------------------------
+# 这个仓库的根目录 = 站点根目录，产物（index.html / products/ / assets/ / ru/ / fa/）
+# 全部要提交，不能被忽略。下面只忽略**工程中间产物**与**不该进版本库的大文件**。
+
+# --- CI 镜像出来的原始图片（由 tools/ci_build.py 从 site/assets/ 反向拷贝）---
+# 这些是构建时用的图片源，已提交的压缩资产在 site/assets/ 里，无需再存一份原始大图。
+# 不忽略的话，CI 每次跑完 git add -A 都会把 ~800MB 图片提交进仓库。
+ref/site-crawl/images/
+ref/competitor-crawl/jmsd_images/
+ref/nettrix-crawl/images/
+ref/fs-crawl/cat8_images/
+
+# --- 原始爬取大件（不进库；CI 不需要）---
+ref/competitor-crawl/jmsd_detail/
+ref/competitor-crawl/jmsd_list/
+ref/competitor-crawl/jmsd_supplier/
+ref/stock-images/
+ref/_pngtest/
+
+# --- 一次性分析/部署产物（体积大且会频繁变动）---
+# 例外：ref/seo-geo/redirect-map.json 是 sitemap 排除与 audit 豁免的权威来源，
+# CI 必须能读到它，不能随整个目录一起被忽略。
+ref/seo-geo/*
+!ref/seo-geo/redirect-map.json
+ref/v11-deploy/
+ref/v11-verification/
+ref/v12-deploy/
+
+# --- 其他 ---
+*.pdf
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

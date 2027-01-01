@@ -1,0 +1,19 @@
+# Axirack 构建依赖（精确锁定，禁止改为范围版本）
+#
+# 为什么精确锁定：
+#   site/assets/ 里的图片是 **本地构建时** 由 Pillow 编码落盘的字节。
+#   CI 每次重建都会重跑 optimize_images.py。若 CI 装的 Pillow 版本与本地不同，
+#   同一张图的 PNG 调色板量化 / JPEG 重编码会产出**不同字节**，
+#   于是 CI 每次定时构建都会提交一批全站图片差异 —— 仓库历史被迅速撑大
+#   （一次全站图片差异 ≈ 200MB），克隆变慢、Pages 重建也变慢。
+#
+#   实测：本地 Python 3.13.14 + Pillow 13.0.0。
+#   已验证 pillow-13.0.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
+#   在 ubuntu-latest（cp311）可直接安装，不会退化成源码编译。
+#
+# 升级 Pillow 时必须同步做两件事：
+#   1) 本地重新执行 python tools/rebuild.py --clean 全量重建；
+#   2) 一次性提交新的图片字节，不要跨版本混合提交。
+#
+# 本文件是唯一源，tools/sync_ghrepo.py 会把它拷进 gh-repo/requirements.txt。
+Pillow==13.0.0

@@ -1,0 +1,5037 @@
+{
+ "fm": [
+  {
+   "cat": "optical-transceivers",
+   "href": "/sale-421308-fibermall-sfp-ge85-sx.htm",
+   "title": "1000base SFP SX 850nm 550m Transceiver",
+   "specs": [
+    [
+     "FiberMall P/N",
+     "SFP-GE85-SX"
+    ],
+    [
+     "Form Factor",
+     "SFP"
+    ],
+    [
+     "Wavelength",
+     "850nm"
+    ],
+    [
+     "Connector",
+     "Duplex LC"
+    ],
+    [
+     "Cable Type",
+     "MMF"
+    ],
+    [
+     "TX Power",
+     "-9.0~0dBm"
+    ],
+    [
+     "Protocols",
+     "SFF-8472 MSA Compliant, IEEE 802.3ah-2004"
+    ]
+   ],
+   "img": "fm_p1190468-640x640-sfp-ge85-sx-1000base-sfp-sx-850nm-550m-lc-mmf-ddm-tra.jpg",
+   "intro": ""
+  },
+  {
+   "cat": "optical-transceivers",
+   "href": "/sale-421320-1000baselx-sfp-1310nm-20km.htm",
+   "title": "1000Baselx SFP 1310nm 20km Transceiver",
+   "specs": [
+    [
+     "FiberMall P/N",
+     "SFP-GE31-LX20"
+    ],
+    [
+     "Form Factor",
+     "SFP"
+    ],
+    [
+     "Wavelength",
+     "1310nm"
+    ],
+    [
+     "Connector",
+     "Duplex LC"
+    ],
+    [
+     "Cable Type",
+     "SMF"
+    ],
+    [
+     "TX Power",
+     "-9.0~0dBm"
+    ],
+    [
+     "Protocols",
+     "SFF-8472 MSA Compliant, IEEE 802.3ah-2004"
+    ]
+   ],
+   "img": "fm_p1190428-640x640-sfp-ge31-lx20-1000base-lx-sfp-1310nm-20km-lc-smf-ddm-.jpg",
+   "intro": ""
+  },
+  {
+   "cat": "optical-transceivers",
+   "href": "/sale-421317-1000baselx-sfp-1310nm-10km.htm",
+   "title": "1000Baselx SFP 1310nm 10km Transceiver",
+   "specs": [
+    [
+     "FiberMall P/N",
+     "SFP-GE31-LX"
+    ],
+    [
+     "Form Factor",
+     "SFP"
+    ],
+    [
+     "Wavelength",
+     "1310nm"
+    ],
+    [
+     "Connector",
+     "Duplex LC"
+    ],
+    [
+     "Cable Type",
+     "SMF"
+    ],
+    [
+     "TX Power",
+     "-12.0~-3.0dBm"
+    ],
+    [
+     "Protocols",
+     "SFF-8472 MSA Compliant, IEEE 802.3ah-2004"
+    ]
+   ],
+   "img": "fm_p1190423-640x640-sfp-ge31-lx-1000base-lx-sfp-1310nm-10km-lc-smf-ddm-tr.jpg",
+   "intro": ""
+  },
+  {
+   "cat": "optical-transceivers",
+   "href": "/sale-419970-sfp-10g-sr-850nm-300m.htm",
+   "title": "FiberMall SFP-10G85-SR Compatible 10G SFP+ SR",
+   "specs": [
+    [
+     "FiberMall P/N",
+     "SFP-10G85-SR"
+    ],
+    [
+     "Form Factor",
+     "SFP+"
+    ],
+    [
+     "Wavelength",
+     "850nm"
+    ],
+    [
+     "Connector",
+     "Duplex LC"
+    ],
+    [
+     "Cable Type",
+     "MMF"
+    ],
+    [
+     "TX Power",
+     "-6.5~-0.5dBm"
+    ],
+    [
+     "Protocols",
+     "10G Ethernet, MSA Compliant"
+    ]
+   ],
+   "img": "fm_p1187934-640x640-sfp-10g85-sr-10g-sfp-sr-850nm-300m-lc-mmf-ddm-transce.jpg",
+   "intro": ""
+  },
+  {
+   "cat": "optical-transceivers",
+   "href": "/sale-419971-10g-sfp-lr-1310nm-10km.htm",
+   "title": "10Gbase LR SFP+ Optical Transceiver Module",
+   "specs": [
+    [
+     "FiberMall P/N",
+     "SFP-10G31-LR"
+    ],
+    [
+     "Form Factor",
+     "SFP+"
+    ],
+    [
+     "Wavelength",
+     "1310nm"
+    ],
+    [
+     "Connector",
+     "Duplex LC"
+    ],
+    [
+     "Cable Type",
+     "SMF"
+    ],
+    [
+     "TX Power",
+     "-6.5~-0.5dBm"
+    ],
+    [
+     "Protocols",
+     "10G Ethernet, MSA Compliant"
+    ]
+   ],
+   "img": "fm_p1187964-640x640-sfp-10g31-lr-10g-sfp-lr-1310nm-10km-lc-smf-ddm-transc.jpg",
+   "intro": ""
+  },
+  {
+   "cat": "optical-transceivers",
+   "href": "/sale-420056-10g-sfp-er-1310-40km.htm",
+   "title": "10G SFP+ ER Optical Transceiver Module",
+   "specs": [
+    [
+     "FiberMall P/N",
+     "SFP-10G31-ER?"
+    ],
+    [
+     "Form Factor",
+     "SFP+"
+    ],
+    [
+     "Wavelength",
+     "1310nm"
+    ],
+    [
+     "Connector",
+     "Duplex LC"
+    ],
+    [
+     "Cable Type",
+     "SMF"
+    ],
+    [
+     "TX Power",
+     "-1.0~+3.0dBm"
+    ],
+    [
+     "Protocols",
+     "10G Ethernet, MSA Compliant"
+    ]
+   ],
+   "img": "fm_p1187984-640x640-sfp-10g31-er-10g-sfp-er-1310nm-40km-lc-smf-ddm-transc.jpg",
+   "intro": ""
+  },
+  {
+   "cat": "optical-transceivers",
+   "href": "/sale-420058-10g-sfp-zr.htm",
+   "title": "10G SFP+ ZR Optical Transceiver Module",
+   "specs": [
+    [
+     "FiberMall P/N",
+     "SFP-10G55-ZR?"
+    ],
+    [
+     "Form Factor",
+     "SFP+"
+    ],
+    [
+     "Wavelength",
+     "1550nm"
+    ],
+    [
+     "Connector",
+     "Duplex LC"
+    ],
+    [
+     "Cable Type",
+     "SMF"
+    ],
+    [
+     "TX Power",
+     "0~+4.0dBm"
+    ],
+    [
+     "Protocols",
+     "10G Ethernet, MSA Compliant"
+    ]
+   ],
+   "img": "fm_p1187944-640x640-sfp-10g55-zr-10g-sfp-zr-1550nm-80km-lc-smf-ddm-transc.jpg",
+   "intro": ""
+  },
+  {
+   "cat": "optical-transceivers",
+   "href": "/sale-420425-25g-sfp28-sr-850nm-100m.htm",
+   "title": "SFP28-25G-SR 25G SFP28 SR Transceiver Module",
+   "specs": [
+    [
+     "FiberMall P/N",
+     "SFP28-25G-SR"
+    ],
+    [
+     "Form Factor",
+     "SFP28"
+    ],
+    [
+     "Wavelength",
+     "850nm"
+    ],
+    [
+     "Connector",
+     "Duplex LC"
+    ],
+    [
+     "Cable Type",
+     "MMF"
+    ],
+    [
+     "TX Power",
+     "-6.0~+2.4dBm"
+    ],
+    [
+     "Protocols",
+     "MSA Compliant"
+    ]
+   ],
+   "img": "fm_p1185186-640x640-sfp28-25g-sr-25g-sfp28-sr-850nm-100m-lc-mmf-ddm-trans.jpg",
+   "intro": ""
+  },
+  {
+   "cat": "optical-transceivers",
+   "href": "/sale-420423-25g-sfp28-lr-1310nm-10km.htm",
+   "title": "FiberMall SFP28-25G-LR 25GBase LR Transceiver Module",
+   "specs": [
+    [
+     "FiberMall P/N",
+     "SFP28-25G-LR"
+    ],
+    [
+     "Form Factor",
+     "SFP28"
+    ],
+    [
+     "Wavelength",
+     "1310nm"
+    ],
+    [
+     "Connector",
+     "Duplex LC"
+    ],
+    [
+     "Cable Type",
+     "SMF"
+    ],
+    [
+     "TX Power",
+     "-4.5~+2.5dBm"
+    ],
+    [
+     "Protocols",
+     "MSA Compliant"
+    ]
+   ],
+   "img": "fm_p1185181-640x640-sfp28-25g-lr-25g-sfp28-lr-1310nm-10km-lc-smf-ddm-tran.jpg",
+   "intro": ""
+  },
+  {
+   "cat": "optical-transceivers",
+   "href": "/sale-462720-25g-bx-bidi-sfp28-1330nm-10km.htm",
+   "title": "25G SFP28 BX BIDI TX1330nm Transceiver Module",
+   "specs": [
+    [
+     "FiberMall P/N",
+     "SFP28-25G32-BX10"
+    ],
+    [
+     "Form Factor",
+     "SFP28"
+    ],
+    [
+     "Wavelength",
+     "TX1330nm/RX1270nm"
+    ],
+    [
+     "Connector",
+     "Simplex LC"
+    ],
+    [
+     "Cable Type",
+     "SMF"
+    ],
+    [
+     "TX Power",
+     "-4.0~+4.0dBm"
+    ],
+    [
+     "Protocols",
+     "SFF-8472, MSA Compliant"
+    ]
+   ],
+   "img": "fm_p1182779-640x640-sfp28-25g32-bx10-25g-bx-bidi-sfp28-tx1330nm-rx1270nm-.jpg",
+   "intro": ""
+  },
+  {
+   "cat": "optical-transceivers",
+   "href": "/sale-419939-40g-qsfp-csr4-850nm-300m.htm",
+   "title": "40G QSFP+ CSR4 MTP/MPO Optical Transceiver Module",
+   "specs": [
+    [
+     "FiberMall P/N",
+     "QSFPP-40G-CSR4"
+    ],
+    [
+     "Form Factor",
+     "QSFP+"
+    ],
+    [
+     "Wavelength",
+     "850nm"
+    ],
+    [
+     "Connector",
+     "MTP/MPO"
+    ],
+    [
+     "Cable Type",
+     "MMF"
+    ],
+    [
+     "TX Power",
+     "-8~1.0dBm"
+    ],
+    [
+     "Protocols",
+     "40G Ethernet, Infiniband QDR, SATA/SAS3, IEEE 802.3ba, MSA Compliant"
+    ]
+   ],
+   "img": "fm_p1184391-640x640-40g-qsfp-csr4-850nm-300m-mtp-mpo-mmf-ddm-optical-tran.jpg",
+   "intro": ""
+  },
+  {
+   "cat": "optical-transceivers",
+   "href": "/sale-419660-h3c-qsfp-40g-sr4-mm850.htm",
+   "title": "H3C QSFP-40G-SR4-MM850 40G QSFP+ Transceiver Module",
+   "specs": [
+    [
+     "H3C Compatible",
+     "QSFP-40G-SR4-MM850"
+    ],
+    [
+     "Form Factor",
+     "QSFP+"
+    ],
+    [
+     "Wavelength",
+     "850nm"
+    ],
+    [
+     "Connector",
+     "MTP/MPO"
+    ],
+    [
+     "Cable Type",
+     "MMF"
+    ],
+    [
+     "TX Power",
+     "-8~1.0dBm"
+    ],
+    [
+     "Protocols",
+     "40G Ethernet, Infiniband QDR, SATA/SAS3, IEEE 802.3ba, MSA Compliant"
+    ]
+   ],
+   "img": "fm_p1184431-640x640-h3c-qsfp-40g-sr4-mm850-compatible-40g-qsfp-sr4-850nm-.jpg",
+   "intro": ""
+  },
+  {
+   "cat": "optical-transceivers",
+   "href": "/sale-419969-40g-qsfp-lr4-psm-1310nm-10km.htm",
+   "title": "40G QSFP+ LR4 PSM Optical Transceiver Module",
+   "specs": [
+    [
+     "FiberMall P/N",
+     "QSFPP-40G-LR4-PSM"
+    ],
+    [
+     "Form Factor",
+     "QSFP+"
+    ],
+    [
+     "Wavelength",
+     "1310nm"
+    ],
+    [
+     "Connector",
+     "MTP/MPO"
+    ],
+    [
+     "Cable Type",
+     "SMF"
+    ],
+    [
+     "TX Power",
+     "-5~1dBm"
+    ],
+    [
+     "Protocols",
+     "40Gigabit Ethernet, 10Gigabit Ethernet, MSA Compliant"
+    ]
+   ],
+   "img": "fm_p1184426-640x640-qsfpp-40g-lr4-psm-40g-qsfp-lr4-psm-1310nm-10km-mtp-mp.jpg",
+   "intro": ""
+  },
+  {
+   "cat": "optical-transceivers",
+   "href": "/sale-419943-40g-qsfp-ir4-1310nm-2km.htm",
+   "title": "40GBase QSFP+ IR4 Optical Transceiver Module",
+   "specs": [
+    [
+     "FiberMall P/N",
+     "QSFPP-40G-IR4"
+    ],
+    [
+     "Form Factor",
+     "QSFP+"
+    ],
+    [
+     "Wavelength",
+     "1271nm, 1291nm 1311nm, 1331nm"
+    ],
+    [
+     "Connector",
+     "LC Duplex"
+    ],
+    [
+     "Cable Type",
+     "SMF"
+    ],
+    [
+     "TX Power",
+     "-7~+2.3dBm"
+    ],
+    [
+     "Protocols",
+     "40G Ethernet, Infiniband FibreChannel, SATA/SAS3, MSA Compliant"
+    ]
+   ],
+   "img": "fm_p1184406-640x640-qsfpp-40g-ir4-40g-qsfp-ir4-1310nm-cwdm4-2km-lc-smf-dd.jpg",
+   "intro": ""
+  },
+  {
+   "cat": "optical-transceivers",
+   "href": "/sale-420416-qsfp28-100g-sr4-100m.htm",
+   "title": "100G QSFP28 SR4 Optical Transceiver Module",
+   "specs": [
+    [
+     "FiberMall P/N",
+     "QSFP28-100G-SR4"
+    ],
+    [
+     "Form Factor",
+     "QSFP28"
+    ],
+    [
+     "Wavelength",
+     "850nm"
+    ],
+    [
+     "Connector",
+     "MTP/MPO-12"
+    ],
+    [
+     "Cable Type",
+     "MMF"
+    ],
+    [
+     "TX Power",
+     "-8.4~+2.4dBm"
+    ],
+    [
+     "Protocols",
+     "100G Ethernet, MSA Compliant"
+    ]
+   ],
+   "img": "fm_p1183325-640x640-qsfp28-100g-sr4-100g-qsfp28-sr4-850nm-100m-mtp-mpo-mm.jpg",
+   "intro": ""
+  },
+  {
+   "cat": "optical-transceivers",
+   "href": "/sale-420419-100g-qsfp28-ir4-1310nm-2km.htm",
+   "title": "100GBASE-CWDM4 QSFP28 Optical Transceiver",
+   "specs": [
+    [
+     "FiberMall P/N",
+     "QSFP28-100G-IR4"
+    ],
+    [
+     "Form Factor",
+     "QSFP28"
+    ],
+    [
+     "Wavelength",
+     "1271nm, 1291nm 1311nm, 1331nm"
+    ],
+    [
+     "Connector",
+     "Duplex LC"
+    ],
+    [
+     "Cable Type",
+     "SMF"
+    ],
+    [
+     "TX Power",
+     "-6.5~+2.5dBm"
+    ],
+    [
+     "Protocols",
+     "100G Ethernet, MSA Compliant"
+    ]
+   ],
+   "img": "fm_p1184201-640x640-qsfp28-100g-ir4-100g-qsfp28-ir4-1310nm-cwdm4-2km-lc-s.jpg",
+   "intro": ""
+  },
+  {
+   "cat": "optical-transceivers",
+   "href": "/sale-446131-100g-qsfp28-fr-2km.htm",
+   "title": "100G Single Lambda FR Optical Transceiver  Module",
+   "specs": [
+    [
+     "FiberMall P/N",
+     "QSFP28-100G-FR1"
+    ],
+    [
+     "Form Factor",
+     "QSFP28"
+    ],
+    [
+     "Wavelength",
+     "1310nm"
+    ],
+    [
+     "Connector",
+     "Duplex LC"
+    ],
+    [
+     "Cable Type",
+     "SMF"
+    ],
+    [
+     "TX Power",
+     "-2.4~+4.0dBm"
+    ],
+    [
+     "DDM Support",
+     "YES"
+    ],
+    [
+     "Protocols",
+     "100G Lambda MSA 100G-FR, 100G Ethernet"
+    ]
+   ],
+   "img": "fm_p1187297-640x640-qsfp28-100g-fr1-100g-qsfp28-single-lambda-fr-1310nm-2.jpg",
+   "intro": ""
+  },
+  {
+   "cat": "optical-transceivers",
+   "href": "/sale-452811-qsfp-dd-400g-sr8-850nm-100m.htm",
+   "title": "400GBASE SR8 QSFP-DD Optical Transceiver Module",
+   "specs": [
+    [
+     "FiberMall P/N",
+     "QSFP-DD-400G-SR8"
+    ],
+    [
+     "Form Factor",
+     "QSFP-DD"
+    ],
+    [
+     "Wavelength",
+     "850nm"
+    ],
+    [
+     "Modulation Format",
+     "PAM4"
+    ],
+    [
+     "Connector",
+     "MTP/MPO-16"
+    ],
+    [
+     "Cable Type",
+     "MMF"
+    ],
+    [
+     "Receiver Type",
+     "PIN"
+    ],
+    [
+     "Receiver Sensitivity",
+     "< -7.9dBm"
+    ],
+    [
+     "Maximum Power",
+     "< 12W"
+    ],
+    [
+     "Application",
+     "400G Ethernet, Data Center Interconnect, Infiniband Interconnects"
+    ]
+   ],
+   "img": "fm_p1183980-640x640-qsfp-dd-400g-sr8-400g-qsfp-dd-sr8-pam4-850nm-100m-mtp.jpg",
+   "intro": ""
+  },
+  {
+   "cat": "optical-transceivers",
+   "href": "/sale-452821-400g-qsfp-dd-dr4-1310nm-500m-pam4.htm",
+   "title": "400G DR4 QSFP-DD Optical Transceiver Module",
+   "specs": [
+    [
+     "FiberMall P/N",
+     "QSFP-DD-400G-DR4"
+    ],
+    [
+     "Form Factor",
+     "QSFP-DD"
+    ],
+    [
+     "Wavelength",
+     "1310nm"
+    ],
+    [
+     "Modulation Format",
+     "PAM4"
+    ],
+    [
+     "Connector",
+     "MTP/MPO-12"
+    ],
+    [
+     "Cable Type",
+     "SMF"
+    ],
+    [
+     "Transmitter Type",
+     "1310nm EML"
+    ],
+    [
+     "TX Power",
+     "-2.9~+4.0dBm"
+    ],
+    [
+     "Operation Temperature",
+     "0 to 70°C (32 to 158°F)"
+    ],
+    [
+     "Protocols",
+     "QSFP-DD MSA, IEEE 802.3bs 400GBASE-DR4"
+    ]
+   ],
+   "img": "fm_p1181786-640x640-qsfp-dd-400g-dr4-400g-qsfp-dd-dr4-pam4-1310nm-500m-mt.jpg",
+   "intro": ""
+  },
+  {
+   "cat": "optical-transceivers",
+   "href": "/sale-452823-400g-qsfp-dd-fr4-cwdm4-2km-pam4.htm",
+   "title": "400GBASE QSFP-DD FR4 Optical Transceiver Module",
+   "specs": [
+    [
+     "FiberMall P/N",
+     "QSFP-DD-400G-FR4"
+    ],
+    [
+     "Form Factor",
+     "QSFP-DD"
+    ],
+    [
+     "Wavelength",
+     "1271nm, 1291nm, 1311nm, 1331nm"
+    ],
+    [
+     "Modulation Format",
+     "PAM4"
+    ],
+    [
+     "Connector",
+     "Duplex LC"
+    ],
+    [
+     "Cable Type",
+     "SMF"
+    ],
+    [
+     "Transmitter Type",
+     "CWDMEML"
+    ],
+    [
+     "TX Power",
+     "-3.3~+3.5dBm"
+    ],
+    [
+     "Operation Temperature",
+     "0 to 70°C (32 to 158°F)"
+    ],
+    [
+     "Protocols",
+     "QSFP-DD MSA, 100G Lambda MSA 400G-FR4"
+    ]
+   ],
+   "img": "fm_p1183950-640x640-qsfp-dd-400g-fr4-400g-qsfp-dd-fr4-pam4-cwdm4-2km-lc-s.jpg",
+   "intro": ""
+  },
+  {
+   "cat": "optical-transceivers",
+   "href": "/sale-452824-400g-qsfp-dd-lr4-cwdm4-10km-pam4.htm",
+   "title": "400G LR4 QSFP-DD Optical Transceiver Module",
+   "specs": [
+    [
+     "FiberMall P/N",
+     "QSFP-DD-400G-LR4"
+    ],
+    [
+     "Form Factor",
+     "QSFP-DD"
+    ],
+    [
+     "Wavelength",
+     "1271nm, 1291nm, 1311nm, 1331nm"
+    ],
+    [
+     "Modulation Format",
+     "PAM4"
+    ],
+    [
+     "Connector",
+     "Duplex LC"
+    ],
+    [
+     "Cable Type",
+     "SMF"
+    ],
+    [
+     "Transmitter Type",
+     "CWDM EML"
+    ],
+    [
+     "TX Power",
+     "-3.3~+3.5dBm"
+    ],
+    [
+     "Operation Temperature",
+     "0 to 70°C (32 to 158°F)"
+    ],
+    [
+     "Protocols",
+     "QSFP-DD MSA, 100G Lambda MSA 400G-LR4"
+    ]
+   ],
+   "img": "fm_p1183955-640x640-qsfp-dd-400g-lr4-400g-qsfp-dd-lr4-pam4-cwdm4-10km-lc-.jpg",
+   "intro": ""
+  },
+  {
+   "cat": "dac-aoc-cables",
+   "href": "/sale-423221-10g-sfp-to-sfp-dac-1m.htm",
+   "title": "1m 10G SFP+ to SFP+ Passive DAC Twinax Copper Cable",
+   "specs": [
+    [
+     "FiberMall P/N",
+     "SFP-10G-PC1M"
+    ],
+    [
+     "Connector",
+     "SFP+ to SFP+"
+    ],
+    [
+     "Cable Length",
+     "1m (3.3ft)"
+    ],
+    [
+     "Jacket Material",
+     "PVC(OFNR)"
+    ],
+    [
+     "Operation Temperature",
+     "0~ 70 °C (32 to 158°F)"
+    ]
+   ],
+   "img": "fm_p1183124-640x640-sfp-10g-pc1m-1m-3ft-10g-sfp-to-sfp-passive-direct-att.jpg",
+   "intro": ""
+  },
+  {
+   "cat": "dac-aoc-cables",
+   "href": "/sale-423275-10g-sfp-to-sfp-active-dac-1m.htm",
+   "title": "1m 10G SFP+ to SFP+ Active DAC Twinax Cable",
+   "specs": [
+    [
+     "FiberMall P/N",
+     "SFP-10G-AC1M"
+    ],
+    [
+     "Connector",
+     "SFP+ to SFP+"
+    ],
+    [
+     "Cable Length",
+     "1m (3.3ft)"
+    ],
+    [
+     "Jacket Material",
+     "PVC(OFNR)"
+    ],
+    [
+     "Operation Temperature",
+     "0~ 70 °C (32 to 158°F)"
+    ]
+   ],
+   "img": "fm_p1183109-640x640-sfp-10g-ac1m-1m-3ft-10g-sfp-to-sfp-active-direct-atta.jpg",
+   "intro": ""
+  },
+  {
+   "cat": "dac-aoc-cables",
+   "href": "/sale-437809-10g-xfp-to-sfp-dac-50cm.htm",
+   "title": "50cm 10G XFP to SFP+ Passive Copper DAC Cable",
+   "specs": [
+    [
+     "FiberMall P/N",
+     "XFP-SFP-10G-PC50CM"
+    ],
+    [
+     "Connector",
+     "XFP to SFP+"
+    ],
+    [
+     "Cable Length",
+     "50cm (1.6ft)"
+    ],
+    [
+     "Jacket Material",
+     "PVC (OFNR)"
+    ],
+    [
+     "Operation Temperature",
+     "0~ 70 °C (32 to 158°F)"
+    ]
+   ],
+   "img": "fm_p1183235-640x640-xfp-sfp-10g-pc50cm-50cm-1-6ft-10g-xfp-to-sfp-passive-.jpg",
+   "intro": ""
+  },
+  {
+   "cat": "dac-aoc-cables",
+   "href": "/sale-436529-25g-sfp28-to-sfp28-dac-50cm.htm",
+   "title": "25G SFP28 to SFP28 Passive Twinax DAC Cable 0.5m",
+   "specs": [
+    [
+     "FiberMall P/N",
+     "SFP28-25G-PC50CM"
+    ],
+    [
+     "Connector",
+     "SFP28 to SFP28"
+    ],
+    [
+     "Cable Length",
+     "50cm (1.6ft)"
+    ],
+    [
+     "Jacket Material",
+     "PVC (OFNR)"
+    ],
+    [
+     "Operation Temperature",
+     "0~ 70 °C (32 to 158°F)"
+    ]
+   ],
+   "img": "fm_p1182271-640x640-sfp28-25g-pc50cm-50cm-1-6ft-25g-sfp28-to-sfp28-passiv.jpg",
+   "intro": ""
+  },
+  {
+   "cat": "dac-aoc-cables",
+   "href": "/sale-423597-25g-sfp28-to-sfp28-dac-1m.htm",
+   "title": "25G SFP28 to SFP28 Passive Twinax DAC Cable 1m",
+   "specs": [
+    [
+     "FiberMall P/N",
+     "SFP28-25G-PC1M"
+    ],
+    [
+     "Connector",
+     "SFP28 to SFP28"
+    ],
+    [
+     "Cable Length",
+     "1m (3.3ft)"
+    ],
+    [
+     "Jacket Material",
+     "PVC(OFNR)"
+    ],
+    [
+     "Operation Temperature",
+     "0~ 70 °C (32 to 158°F)"
+    ]
+   ],
+   "img": "fm_p1182276-640x640-sfp28-25g-pc1m-1m-3ft-25g-sfp28-to-sfp28-passive-dire.jpg",
+   "intro": ""
+  },
+  {
+   "cat": "dac-aoc-cables",
+   "href": "/sale-423605-25g-sfp28-to-sfp28-dac-3m.htm",
+   "title": "25G SFP28 to SFP28 Passive Twinax DAC Cable 3m",
+   "specs": [
+    [
+     "FiberMall P/N",
+     "SFP28-25G-PC3M"
+    ],
+    [
+     "Connector",
+     "SFP28 to SFP28"
+    ],
+    [
+     "Cable Length",
+     "3m (9.8ft)"
+    ],
+    [
+     "Jacket Material",
+     "PVC(OFNR)"
+    ],
+    [
+     "Operation Temperature",
+     "0~ 70 °C (32 to 158°F)"
+    ]
+   ],
+   "img": "fm_p1182296-640x640-sfp28-25g-pc3m-3m-10ft-25g-sfp28-to-sfp28-passive-dir.jpg",
+   "intro": ""
+  },
+  {
+   "cat": "dac-aoc-cables",
+   "href": "/sale-423411-40g-qsfp-passive-dac-50cm.htm",
+   "title": "40G QSFP+ to QSFP+ Passive Copper DAC Cable 0.5m",
+   "specs": [
+    [
+     "FiberMall P/N",
+     "QSFP-40G-PC50CM"
+    ],
+    [
+     "Connector",
+     "QSFP+ to QSFP+"
+    ],
+    [
+     "Cable Length",
+     "50cm (1.6ft)"
+    ],
+    [
+     "Jacket Material",
+     "PVC(OFNR)"
+    ],
+    [
+     "Operation Temperature",
+     "0~ 70 °C (32 to 158°F)"
+    ]
+   ],
+   "img": "fm_p1182906-640x640-qsfp-40g-pc50cm-50cm-1-6ft-40g-qsfp-to-qsfp-passive-c.jpg",
+   "intro": ""
+  },
+  {
+   "cat": "dac-aoc-cables",
+   "href": "/sale-423487-40g-qsfp-active-twinax-copper-dac-1m.htm",
+   "title": "1m 40G QSFP Active Copper Direct Attach Cable DAC Cable",
+   "specs": [
+    [
+     "FiberMall P/N",
+     "QSFP-40G-AC1M"
+    ],
+    [
+     "Connector",
+     "QSFP+ to QSFP+"
+    ],
+    [
+     "Cable Length",
+     "1m (3.3ft)"
+    ],
+    [
+     "Jacket Material",
+     "PVC(OFNR)"
+    ],
+    [
+     "Operation Temperature",
+     "0~ 70 °C (32 to 158°F)"
+    ]
+   ],
+   "img": "fm_p1182976-640x640-qsfp-40g-ac1m-1m-3ft-40g-qsfp-to-qsfp-active-copper-d.jpg",
+   "intro": ""
+  },
+  {
+   "cat": "dac-aoc-cables",
+   "href": "/sale-423659-100g-qsfp28-passive-dac-1m.htm",
+   "title": "100G QSFP28 to QSFP28 Passive Twinax Copper Cable 1m",
+   "specs": [
+    [
+     "FiberMall P/N",
+     "QSFP28-100G-PC1M"
+    ],
+    [
+     "Connector",
+     "QSFP28 to QSFP28"
+    ],
+    [
+     "Cable Length",
+     "1m (3.3ft)"
+    ],
+    [
+     "Jacket Material",
+     "PVC(OFNR)"
+    ],
+    [
+     "Operation Temperature",
+     "0~ 70 °C (32 to 158°F)"
+    ]
+   ],
+   "img": "fm_p1182442-640x640-qsfp28-100g-pc1m-1m-3ft-100g-qsfp28-to-qsfp28-copper-.jpg",
+   "intro": ""
+  },
+  {
+   "cat": "dac-aoc-cables",
+   "href": "/sale-423663-100g-qsfp28-passive-dac-3m.htm",
+   "title": "100G QSFP28 to QSFP28 Passive Twinax Copper Cable 3m",
+   "specs": [
+    [
+     "FiberMall P/N",
+     "QSFP28-100G-PC3M"
+    ],
+    [
+     "Connector",
+     "QSFP28 to QSFP28"
+    ],
+    [
+     "Cable Length",
+     "3m (9.8ft)"
+    ],
+    [
+     "Jacket Material",
+     "PVC(OFNR)"
+    ],
+    [
+     "Operation Temperature",
+     "0~ 70 °C (32 to 158°F)"
+    ]
+   ],
+   "img": "fm_p1182457-640x640-qsfp28-100g-pc3m-3m-10ft-100g-qsfp28-to-qsfp28-copper.jpg",
+   "intro": ""
+  },
+  {
+   "cat": "dac-aoc-cables",
+   "href": "/sale-423675-qsfp28-100g-4xsfp28-breakout-dac-1m.htm",
+   "title": "1M 100G QSFP28 to 4xSFP28 DAC Breakout Cable",
+   "specs": [
+    [
+     "FiberMall P/N",
+     "QSFP28-4SFP28-PC1M"
+    ],
+    [
+     "Connector",
+     "QSFP28 to 4xSFP28"
+    ],
+    [
+     "Cable Length",
+     "1m (3.3ft)"
+    ],
+    [
+     "Jacket Material",
+     "PVC (OFNR)"
+    ],
+    [
+     "Operation Temperature",
+     "0~ 70 °C (32 to 158°F)"
+    ]
+   ],
+   "img": "fm_p1182852-640x640-qsfp28-4sfp28-pc1m-1m-3ft-100g-qsfp28-to-four-25g-sfp.jpg",
+   "intro": ""
+  },
+  {
+   "cat": "dac-aoc-cables",
+   "href": "/sale-423983-10g-sfp-active-optical-cable-1m.htm",
+   "title": "1m 10G SFP+ to SFP+ Active Optical Cable",
+   "specs": [
+    [
+     "FiberMall P/N",
+     "SFP-10G-AOC-1M"
+    ],
+    [
+     "Connector",
+     "SFP+ to SFP+"
+    ],
+    [
+     "Cable Length",
+     "1m (3.3ft)"
+    ],
+    [
+     "Jacket Material",
+     "OFNP"
+    ],
+    [
+     "Operation Temperature",
+     "0~ 70 °C (32 to 158°F)"
+    ]
+   ],
+   "img": "fm_p1183335-640x640-sfp-10g-aoc-1m-1m-3ft-10g-sfp-to-sfp-active-optical-c.jpg",
+   "intro": ""
+  },
+  {
+   "cat": "dac-aoc-cables",
+   "href": "/sale-424066-10g-sfp-active-optical-cable-3m.htm",
+   "title": "3m 10G SFP+ to SFP+ Active Optical Cable",
+   "specs": [
+    [
+     "FiberMall P/N",
+     "SFP-10G-AOC-3M"
+    ],
+    [
+     "Connector",
+     "SFP+ to SFP+"
+    ],
+    [
+     "Cable Length",
+     "3m (9.8ft)"
+    ],
+    [
+     "Jacket Material",
+     "OFNP"
+    ],
+    [
+     "Operation Temperature",
+     "0~ 70 °C (32 to 158°F)"
+    ]
+   ],
+   "img": "fm_p1183355-640x640-sfp-10g-aoc-3m-3m-10ft-10g-sfp-to-sfp-active-optical-.jpg",
+   "intro": ""
+  },
+  {
+   "cat": "dac-aoc-cables",
+   "href": "/sale-424081-10g-sfp-active-optical-cable-10m.htm",
+   "title": "10m 10G SFP+ to SFP+ Active Optical Cable",
+   "specs": [
+    [
+     "FiberMall P/N",
+     "SFP-10G-AOC-10M"
+    ],
+    [
+     "Connector",
+     "SFP+ to SFP+"
+    ],
+    [
+     "Cable Length",
+     "10m (32.8ft)"
+    ],
+    [
+     "Jacket Material",
+     "OFNP"
+    ],
+    [
+     "Operation Temperature",
+     "0~ 70 °C (32 to 158°F)"
+    ]
+   ],
+   "img": "fm_p1183375-640x640-sfp-10g-aoc-10m-10m-33ft-10g-sfp-to-sfp-active-optica.jpg",
+   "intro": ""
+  },
+  {
+   "cat": "dac-aoc-cables",
+   "href": "/sale-424087-25g-sfp28-to-sfp28-aoc-1m.htm",
+   "title": "1m 25G SFP28 to SFP28 Active Optical Cable",
+   "specs": [
+    [
+     "FiberMall P/N",
+     "SFP28-25G-AOC1M"
+    ],
+    [
+     "Connector",
+     "SFP28 to SFP28"
+    ],
+    [
+     "Cable Length",
+     "1m (3.3ft)"
+    ],
+    [
+     "Jacket Material",
+     "OFNP"
+    ],
+    [
+     "Operation Temperature",
+     "0~ 70 °C (32 to 158°F)"
+    ]
+   ],
+   "img": "fm_p1183400-640x640-sfp28-25g-aoc1m-1m-3ft-25g-sfp28-to-sfp28-active-opti.jpg",
+   "intro": ""
+  },
+  {
+   "cat": "dac-aoc-cables",
+   "href": "/sale-424228-100g-qsfp28-aoc-cable-1m.htm",
+   "title": "100G QSFP28 to QSFP28 Active Optical Cable OM3 1m",
+   "specs": [
+    [
+     "FiberMall P/N",
+     "QSFP28-100G-AOC-1M"
+    ],
+    [
+     "Connector",
+     "QSFP28 to QSFP28"
+    ],
+    [
+     "Cable Length",
+     "1m (3.3ft)"
+    ],
+    [
+     "Jacket Material",
+     "OFNP"
+    ],
+    [
+     "Operation Temperature",
+     "0~ 70 °C (32 to 158°F)"
+    ]
+   ],
+   "img": "fm_p1182372-640x640-qsfp28-100g-aoc-1m-1m-3ft-100g-qsfp28-to-qsfp28-activ.jpg",
+   "intro": ""
+  },
+  {
+   "cat": "fiber-switches",
+   "href": "/sale-462700-h3c-s5590-24x4yc-ei.htm",
+   "title": "H3C S5590-24UXMC-EI 24-Port L3 Ethernet Switch",
+   "specs": [
+    [
+     "Flash/SDRAM",
+     "4G/2G"
+    ],
+    [
+     "Switching Capacity",
+     "2.4Tbps"
+    ],
+    [
+     "Packet Forwarding Rate",
+     "625Mpps"
+    ],
+    [
+     "Weight",
+     "<7.0kg"
+    ],
+    [
+     "Ethernet Port for Management",
+     "10/100/1000Base-T port: 1"
+    ],
+    [
+     "SFP+ port",
+     "24"
+    ],
+    [
+     "Expansion Card Slot",
+     "1"
+    ],
+    [
+     "Power Consumption",
+     "Dual AC:102W Dual DC:98W"
+    ],
+    [
+     "MTTR (Hour)",
+     "1"
+    ],
+    [
+     "Relative Humidity of Working Environment",
+     "5 % to 95 % (non-condensing)"
+    ]
+   ],
+   "img": "fm_p1182645-640x640-h3c-s5590-24x4yc-ei-24-port-l3-ethernet-switch-with-2.jpg",
+   "intro": ""
+  },
+  {
+   "cat": "fiber-switches",
+   "href": "/sale-462701-h3c-s5590-24uxmc-ei.htm",
+   "title": "H3C S5590-24UXMC-EI 24-Port L3 Ethernet Switch",
+   "specs": [
+    [
+     "Flash/SDRAM",
+     "4G/2G"
+    ],
+    [
+     "Switching Capacity",
+     "2.4Tbps"
+    ],
+    [
+     "Dimensions (W×D×H) (unit: mm)",
+     "440×360×44"
+    ],
+    [
+     "Console Port",
+     "1"
+    ],
+    [
+     "USB Port",
+     "1"
+    ],
+    [
+     "Expansion Card Slot",
+     "1 (8-Port 25G SFP28 Interface Module)"
+    ],
+    [
+     "Power Consumption (PSR600-54A-B)",
+     "Dual AC:1307W Dual DC:1307W"
+    ],
+    [
+     "MTTR (Hour)",
+     "1"
+    ],
+    [
+     "Relative Humidity of Working Environment",
+     "5 % to 95 % (non-condensing)"
+    ]
+   ],
+   "img": "fm_p1182641-640x640-h3c-s5590-24uxmc-ei-24-port-l3-poe-ethernet-switch-wi.jpg",
+   "intro": ""
+  },
+  {
+   "cat": "fiber-switches",
+   "href": "/sale-462702-h3c-s6520x-54hf-ei.htm",
+   "title": "H3C S6520X-54HF-EI 48-Port L3 Ethernet Switch",
+   "specs": [
+    [
+     "Packet forwarding rate",
+     "600Mpps"
+    ],
+    [
+     "Dimensions (H × W × D)",
+     "43.6 x 440 x 360mm (1.72 x 17.32 x 14.17 in)"
+    ],
+    [
+     "SDRAM",
+     "4GB"
+    ],
+    [
+     "Packet Buffer",
+     "10M"
+    ],
+    [
+     "Management Ethernet ports",
+     "1"
+    ],
+    [
+     "SFP+",
+     "48"
+    ],
+    [
+     "AC Power Supply",
+     "Rated voltage range: 100 to 240 VAC @ 50/60 Hz Max voltage range: 90 to 290 VAC @ 47 to 63 Hz"
+    ],
+    [
+     "Idle power consumption",
+     "Dual AC: 36W"
+    ],
+    [
+     "Operating Temperature",
+     "0℃ to 45℃ (32℉to 113℉)"
+    ],
+    [
+     "MTBF (Year)",
+     "60.8"
+    ]
+   ],
+   "img": "fm_p1182659-640x640-h3c-s6520x-54hf-ei-48-port-l3-ethernet-switch-with-48.jpg",
+   "intro": ""
+  },
+  {
+   "cat": "fiber-switches",
+   "href": "/sale-462703-h3c-s6520-22sg-si.htm",
+   "title": "H3C S6520-22SG-SI 22-Port L3 Ethernet Switch",
+   "specs": [
+    [
+     "Dimensions (W×D×H) (unit: mm)",
+     "440×260×43.6"
+    ],
+    [
+     "Console Port",
+     "1"
+    ],
+    [
+     "USB Port",
+     "1"
+    ],
+    [
+     "Input voltage",
+     "Comminicate Rated voltage range: 100V~240V, 50/60Hz"
+    ],
+    [
+     "Power consumption (full load)",
+     "AC: 45W"
+    ],
+    [
+     "Relative Humidity of Working Environment",
+     "5 % to 95 % (non-condensing)"
+    ],
+    [
+     "packet forwarding rate",
+     "220Mpps"
+    ]
+   ],
+   "img": "fm_p1182647-640x640-h3c-s6520-22sg-si-22-port-l3-ethernet-switch-8-x-10-1.jpg",
+   "intro": ""
+  },
+  {
+   "cat": "fiber-switches",
+   "href": "/sale-462704-h3c-s6520x-26c-si.htm",
+   "title": "H3C S6520X-26C-SI 24-Port L3 Ethernet Switch",
+   "specs": [
+    [
+     "Packet Forwarding Rate",
+     "536Mpps"
+    ],
+    [
+     "Flash/SDRAM",
+     "1GB/2GB"
+    ],
+    [
+     "Dimensions (W×D×H)",
+     "440×360×43.6 mm"
+    ],
+    [
+     "Service ports",
+     "24×1/10GE SFP+ fiber ports"
+    ],
+    [
+     "Management Ethernet ports",
+     "1"
+    ],
+    [
+     "Expansion slots",
+     "1 (2-port 40GE QSFP+ interface module)"
+    ],
+    [
+     "Idle power consumption",
+     "AC:25W"
+    ],
+    [
+     "Input voltage range",
+     "AC:100V~240V"
+    ],
+    [
+     "Operating & storage humidity",
+     "5% RH to 95% RH, non-condensing"
+    ],
+    [
+     "MTTR (Hour)",
+     "1"
+    ]
+   ],
+   "img": "fm_p1182651-640x640-h3c-s6520x-26c-si-24-port-l3-ethernet-switch-24-x-1g-.jpg",
+   "intro": ""
+  },
+  {
+   "cat": "fiber-switches",
+   "href": "/sale-462706-h3c-s6520x-54qc-ei.htm",
+   "title": "H3C S6520X-54QC-EI 48-Port L3 Ethernet Switch",
+   "specs": [
+    [
+     "Packet Forwarding Rate",
+     "1050Mpps"
+    ],
+    [
+     "Dimensions (H × W × D)",
+     "43.6 × 440 × 360 mm (1.72 × 17.32 × 14.17 in)"
+    ],
+    [
+     "SDRAM",
+     "2GB"
+    ],
+    [
+     "Packet Buffer",
+     "10M"
+    ],
+    [
+     "Management Ethernet ports",
+     "1"
+    ],
+    [
+     "SFP+",
+     "48"
+    ],
+    [
+     "Expansion slots",
+     "2"
+    ],
+    [
+     "Idle power consumption",
+     "Dual AC: 44W"
+    ],
+    [
+     "Operating Temperature",
+     "0℃ to 45℃ (32℉to 113℉)"
+    ],
+    [
+     "MTBF (Year)",
+     "60.2"
+    ]
+   ],
+   "img": "fm_p1182663-640x640-h3c-s6520x-54qc-ei-48-port-l3-ethernet-switch-48-sfp-.jpg",
+   "intro": ""
+  },
+  {
+   "cat": "fiber-switches",
+   "href": "/sale-462707-h3c-s6520x-54hc-upwr-ei.htm",
+   "title": "H3C S6520X-54HC-UPWR-EI 24-Port L3 Ethernet Switch",
+   "specs": [
+    [
+     "Packet Forwarding Rate",
+     "1050Mpps"
+    ],
+    [
+     "Dimensions (H × W × D)",
+     "44 × 440 × 460 mm"
+    ],
+    [
+     "SDRAM",
+     "4 Core, 2.0GHz"
+    ],
+    [
+     "Packet Buffer",
+     "1GB"
+    ],
+    [
+     "Management Ethernet ports",
+     "1"
+    ],
+    [
+     "1G/2.5G/5G/10G Base-T Multi-giga",
+     "24"
+    ],
+    [
+     "Expansion slots",
+     "2"
+    ],
+    [
+     "Input voltage range",
+     "Rated Voltage Range: 100 to 240 VAC @ 50/60 Hz Max Voltage Range: 90 to 290 VAC @ 47 to 63 Hz"
+    ],
+    [
+     "Idle power consumption",
+     "Host+SFP module: Dual AC:89W / Host+Ethernet module: Dual AC:82W"
+    ],
+    [
+     "Operating Temperature",
+     "0℃ to 45℃ (32℉to 113℉)"
+    ],
+    [
+     "MTBF (Year)",
+     "61.7"
+    ]
+   ],
+   "img": "fm_p1182655-640x640-h3c-s6520x-54hc-upwr-ei-24-port-l3-ethernet-switch-24.jpg",
+   "intro": ""
+  },
+  {
+   "cat": "fiber-switches",
+   "href": "/sale-462723-h3c-s6530x-24y8c.htm",
+   "title": "H3C S6530X-24Y8C L3 Ethernet Switch with 24*SFP28 Ports",
+   "specs": [
+    [
+     "Flash/SDRAM",
+     "4GB/4GB"
+    ],
+    [
+     "Box Switching Capacity",
+     "4.8Tbps"
+    ],
+    [
+     "Packet Forwarding Rate",
+     "1020Mpps"
+    ],
+    [
+     "Weight",
+     "≤ 7.3 kg"
+    ],
+    [
+     "Management Ethernet Ports",
+     "1"
+    ],
+    [
+     "SFP28 port",
+     "24"
+    ],
+    [
+     "AC（AC input for the PSR250-12A/PSR250-12A1 power supply）",
+     "Rated: 100 VAC to 240 VAC @ 50 Hz/60 Hz Max: 90 VAC to 264 VAC @ 47 Hz to 63 Hz"
+    ],
+    [
+     "Power Consumption (MAX)",
+     "Single AC: 188W Dual AC: 193W"
+    ],
+    [
+     "MTBF(Year)",
+     "10"
+    ],
+    [
+     "Operating Temperature",
+     "'-5ºC to 45ºC (23°F to 113°F)"
+    ]
+   ],
+   "img": "fm_p1183047-640x640-h3c-s6530x-24y8c-l3-ethernet-switch-with-24-sfp28-por.jpg",
+   "intro": ""
+  },
+  {
+   "cat": "fiber-switches",
+   "href": "/sale-462724-h3c-s6530x-48y8c.htm",
+   "title": "H3C S6530X-48Y8C L3 Ethernet Switch with 48*SFP28 Ports",
+   "specs": [
+    [
+     "Flash/SDRAM",
+     "4GB/4GB"
+    ],
+    [
+     "Box Switching Capacity",
+     "4Tbps"
+    ],
+    [
+     "Packet Forwarding Rate",
+     "1020Mpps"
+    ],
+    [
+     "Weight",
+     "≤ 7.6 kg"
+    ],
+    [
+     "Management Ethernet Ports",
+     "1"
+    ],
+    [
+     "SFP28 port",
+     "48"
+    ],
+    [
+     "AC（AC input for the PSR250-12A/PSR250-12A1 power supply）",
+     "Rated: 100 VAC to 240 VAC @ 50 Hz/60 Hz Max: 90 VAC to 264 VAC @ 47 Hz to 63 Hz"
+    ],
+    [
+     "Power Consumption (MAX)",
+     "Single AC: 223W Dual AC: 227W"
+    ],
+    [
+     "MTBF(Year)",
+     "10"
+    ],
+    [
+     "Operating Temperature",
+     "'-5ºC to 45ºC (23°F to 113°F)"
+    ]
+   ],
+   "img": "fm_p1183051-640x640-h3c-s6530x-48y8c-l3-ethernet-switch-with-48-sfp28-por.jpg",
+   "intro": ""
+  },
+  {
+   "cat": "fiber-switches",
+   "href": "/sale-462725-h3c-s6812-48x6c.htm",
+   "title": "H3C S6812-48X6C L3 Ethernet Switch with 48 SFP Plus Ports",
+   "specs": [
+    [
+     "Dimensions (W×D×H) (unit: mm)",
+     "44×440×360mm (1.72×17.32×14.17 in)"
+    ],
+    [
+     "Serial Console Port",
+     "1"
+    ],
+    [
+     "SFP+ /SFP Port",
+     "48"
+    ],
+    [
+     "CPU",
+     "2000MHz@4Core"
+    ],
+    [
+     "Latency",
+     "<1μs"
+    ],
+    [
+     "Forwarding Capacity",
+     "600Mpps"
+    ],
+    [
+     "AC-input Voltage(PSR180-12A)",
+     "90v AC to 264v AC"
+    ],
+    [
+     "Fan Tray Slot",
+     "3 Hot-swappable fans, fan speed adjustable and wind invertible"
+    ],
+    [
+     "Minimum Power Consumption",
+     "Single AC：29W Dual AC：36W"
+    ],
+    [
+     "Maximum Heat Consumption (BTU/hour)",
+     "Single AC：556 Dual AC：553"
+    ],
+    [
+     "MTTR(hour)",
+     "1"
+    ],
+    [
+     "Operating Humidity (noncondensing)",
+     "5% to 95%"
+    ]
+   ],
+   "img": "fm_p1183055-640x640-h3c-s6812-48x6c-l3-ethernet-switch-with-48-sfp-plus-p.jpg",
+   "intro": ""
+  },
+  {
+   "cat": "fiber-switches",
+   "href": "/sale-462726-h3c-s6812-48x6c.htm",
+   "title": "H3C S6850-2C L3 Ethernet Switch with 2*QSFP28 Ports",
+   "specs": [
+    [
+     "Dimensions (W×D×H) (unit: mm)",
+     "44.2×440×660mm (1.74×17.32×18.11 in)"
+    ],
+    [
+     "Serial Console Port",
+     "RJ45"
+    ],
+    [
+     "Mini USB Console port",
+     "1"
+    ],
+    [
+     "100G QSFP28/40G QSFP+ port",
+     "2"
+    ],
+    [
+     "CPU",
+     "LS-6850-2C: C2000, 2.4 GHz@4 Cores LS-6850-2C-H1: C3000,2.2GHz@4Core"
+    ],
+    [
+     "Latency",
+     "<1μs"
+    ],
+    [
+     "Forwarding capacity",
+     "2024 Mpps"
+    ],
+    [
+     "\"AC-input voltage (LSVM1AC650)",
+     "90v AC to 264v AC"
+    ],
+    [
+     "Power Module Slot",
+     "2"
+    ],
+    [
+     "Air Flow Direction",
+     "From front to rear or from rear to front"
+    ],
+    [
+     "Operating Humidity",
+     "5% to 95%, noncondensing"
+    ],
+    [
+     "MTTR(hour)",
+     "1"
+    ]
+   ],
+   "img": "fm_p1183059-640x640-h3c-s6850-2c-l3-ethernet-switch-with-16-qsfp-plus-por.jpg",
+   "intro": ""
+  },
+  {
+   "cat": "fiber-switches",
+   "href": "/sale-462653-nvidia-q3400-ra.htm",
+   "title": "Q3400-RA Quantum-3 XDR 800Gb/s InfiniBand Switch",
+   "specs": [
+    [
+     "Part Number",
+     "Q3400-RA"
+    ],
+    [
+     "Ports",
+     "72xOSFP 2x800Gb/s"
+    ],
+    [
+     "Switching Capacity",
+     "654Mpps"
+    ],
+    [
+     "CPU",
+     "<10us"
+    ],
+    [
+     "Software",
+     "NVOS"
+    ],
+    [
+     "Dimensions(HxWxD)",
+     "4U, 7\" (H) x 17.24\" (W) x 33.5\" (D) 177.8 mm (H) x 438 mm (W) x 850 mm (D)"
+    ]
+   ],
+   "img": "fm_p1182194-640x640-nvidia-q3400-ra-quantum-3-xdr-infiniband-switch-4u-14.jpg",
+   "intro": ""
+  },
+  {
+   "cat": "fiber-switches",
+   "href": "/sale-462654-nvidia-qm9700-ns2f.htm",
+   "title": "QM9700-NS2F 400Gb/s InfiniBand Smart Switch Managed",
+   "specs": [
+    [
+     "Part Number",
+     "MQM9700-NS2F"
+    ],
+    [
+     "Ports",
+     "32xOSFP 2x400Gb/s"
+    ],
+    [
+     "Switching Capacity",
+     "51.2Tb/s"
+    ],
+    [
+     "CPU",
+     "x86 Coffee Lake i3"
+    ],
+    [
+     "Software",
+     "MLNX-OS"
+    ],
+    [
+     "Dimensions(HxWxD)",
+     "1.7\"(H) x 17\"W) x23.2\"(D) 43.6mm (H) x 433.2mm (W) x 590.6mm (D)"
+    ]
+   ],
+   "img": "fm_p1182196-640x640-nvidia-mqm9700-ns2f-quantum-2-ndr-infiniband-switch-6.jpg",
+   "intro": ""
+  },
+  {
+   "cat": "fiber-switches",
+   "href": "/sale-462655-nvidia-mqm9700-ns2r.htm",
+   "title": "MQM9700-NS2R 400Gb/s InfiniBand Smart Switch Managed",
+   "specs": [
+    [
+     "Part Number",
+     "MQM9700-NS2R"
+    ],
+    [
+     "Ports",
+     "32xOSFP 2x400Gb/s"
+    ],
+    [
+     "Switching Capacity",
+     "51.2Tb/s"
+    ],
+    [
+     "CPU",
+     "x86 Coffee Lake i3"
+    ],
+    [
+     "Software",
+     "MLNX-OS"
+    ],
+    [
+     "Dimensions(HxWxD)",
+     "1.7\"(H) x 17\"W) x23.2\"(D) 43.6mm (H) x 433.2mm (W) x 590.6mm (D)"
+    ]
+   ],
+   "img": "fm_p1182198-640x640-nvidia-mqm9700-ns2r-quantum-2-ndr-infiniband-switch-6.jpg",
+   "intro": ""
+  },
+  {
+   "cat": "fiber-switches",
+   "href": "/sale-462656-nvidia-qm9790-ns2f.htm",
+   "title": "MQM9790-NS2F 400Gb/s NDR InfiniBand Switch Unmanaged",
+   "specs": [
+    [
+     "Part Number",
+     "MQM9790-NS2F"
+    ],
+    [
+     "Ports",
+     "32xOSFP 64x400Gb/s"
+    ],
+    [
+     "Switching Capacity",
+     "51.2Tb/s"
+    ],
+    [
+     "CPU",
+     "Intel® Core™ i3 Coffee Lake"
+    ],
+    [
+     "Software",
+     "MLNX-OS"
+    ],
+    [
+     "Product safety compliant/certified",
+     "RoHS, CB, cTUVus, CE, and CU"
+    ],
+    [
+     "Temperature",
+     "Operational: 0℃to 40℃ Non-Operational: -40℃ to 70℃"
+    ]
+   ],
+   "img": "fm_p1190103-640x640-nvidia-mqm9790-ns2f-quantum-2-ndr-infiniband-switch-6.jpg",
+   "intro": ""
+  },
+  {
+   "cat": "fiber-switches",
+   "href": "/sale-462657-nvidia-mqm9790-ns2r.htm",
+   "title": "MQM9790-NS2R 400Gb/s NDR InfiniBand Switch Unmanaged",
+   "specs": [
+    [
+     "Part Number",
+     "MQM9790-NS2R"
+    ],
+    [
+     "Ports",
+     "32xOSFP 64x400Gb/s"
+    ],
+    [
+     "Switching Capacity",
+     "51.2Tb/s"
+    ],
+    [
+     "Storage",
+     "M.2 SSD SATA 16GB 2242 FF"
+    ],
+    [
+     "Software",
+     "MLNX-OS"
+    ],
+    [
+     "Product safety compliant/certified",
+     "RoHS, CB, cTUVus, CE, and CU"
+    ],
+    [
+     "Temperature",
+     "Operational: 0℃to 40℃ Non-Operational: -40℃ to 70℃"
+    ]
+   ],
+   "img": "fm_p1190103-640x640-nvidia-mqm9790-ns2r-quantum-2-ndr-infiniband-switch-6.jpg",
+   "intro": ""
+  },
+  {
+   "cat": "enterprise-switches",
+   "href": "/sale-462041-ethernet-switch-8-port-poe-l2.htm",
+   "title": "Switch 1G 8 port POE Switch with 2x 1G SFP L2+ Up1inks",
+   "specs": [
+    [
+     "Ports",
+     "8x 10/100/1000BASE-T RJ45 | 2x 1G SFP"
+    ],
+    [
+     "Switching Capacity",
+     "20Gbps"
+    ],
+    [
+     "Forwarding Rate",
+     "14.88Mpps"
+    ],
+    [
+     "Forwarding delay",
+     "<10us"
+    ],
+    [
+     "Operating Temperature",
+     "-10℃ ~ +50℃ (14 to 122℉)"
+    ],
+    [
+     "MTBF",
+     "100,000 Hours"
+    ],
+    [
+     "Mounting Methods",
+     "Desktop"
+    ],
+    [
+     "Power supply",
+     "AC"
+    ],
+    [
+     "Dimensions (HxWxD)",
+     "220*161*44mm"
+    ]
+   ],
+   "img": "fm_p1180725-640x640-s2100-8t2s-p-8-port-ethernet-switch-l2-poe-switch-8x-.jpg",
+   "intro": ""
+  },
+  {
+   "cat": "enterprise-switches",
+   "href": "/sale-462042-48-port-1g-poe-switch-l3.htm",
+   "title": "1G POE Switch 48 port with 6x 1G/10G SFP+ L3 Up1inks",
+   "specs": [
+    [
+     "Ports",
+     "48x 10/100/1000BASE-T RJ45 | 6x 1G/10G SFP+"
+    ],
+    [
+     "Switching Capacity",
+     "216Gbps"
+    ],
+    [
+     "Forwarding Rate",
+     "160.7Mpps"
+    ],
+    [
+     "Forwarding delay",
+     "<10us"
+    ],
+    [
+     "Operating Temperature",
+     "-10℃ ~ +50℃ (14 to 122℉)"
+    ],
+    [
+     "MTBF",
+     "100,000 Hours"
+    ],
+    [
+     "Mounting Methods",
+     "Standard Rack Mounted"
+    ],
+    [
+     "Power supply",
+     "AC"
+    ],
+    [
+     "Dimensions (HxWxD)",
+     "440*280*44mm"
+    ]
+   ],
+   "img": "fm_p1180731-640x640-s3100-48t6x-p-48-port-ethernet-switch-l3-poe-switch-4.jpg",
+   "intro": ""
+  },
+  {
+   "cat": "enterprise-switches",
+   "href": "/sale-462070-ethernet-switch-8-port-1g-l3.htm",
+   "title": "Switch 8 port 1G with 4x 1G/10G SFP+ L3 Up1inks",
+   "specs": [
+    [
+     "Ports",
+     "8x 10/100/1000/2500/10G BASE-T RJ45 | 4x 1G/10G SFP+"
+    ],
+    [
+     "Switching Capacity",
+     "216Gbps"
+    ],
+    [
+     "Forwarding Rate",
+     "160.7Mpps"
+    ],
+    [
+     "Forwarding delay",
+     "<10us"
+    ],
+    [
+     "Operating Temperature",
+     "-10℃ ~ +50℃ (14 to 122℉)"
+    ],
+    [
+     "MTBF",
+     "100,000 Hours"
+    ],
+    [
+     "Mounting Methods",
+     "Standard Rack Mounted"
+    ],
+    [
+     "Power supply",
+     "AC"
+    ],
+    [
+     "Dimensions (HxWxD)",
+     "270*181*44mm"
+    ]
+   ],
+   "img": "fm_p1180605-640x640-s3100-8t4x-8-port-ethernet-switch-l3-8x-10-100-1000-2.jpg",
+   "intro": ""
+  },
+  {
+   "cat": "enterprise-switches",
+   "href": "/sale-462071-1g-ethernet-switch-16-port-l2.htm",
+   "title": "1G Ethernet Switch 16 port with 2x 1G SFP Up1inks",
+   "specs": [
+    [
+     "Ports",
+     "16x 10/100/1000BASE-T RJ45 POE| 2x 1G SFP"
+    ],
+    [
+     "Switching Capacity",
+     "52Gbps"
+    ],
+    [
+     "Forwarding Rate",
+     "26.78Mpps"
+    ],
+    [
+     "Forwarding delay",
+     "<10us"
+    ],
+    [
+     "Operating Temperature",
+     "-10℃ ~ +50℃ (14 to 122℉)"
+    ],
+    [
+     "MTBF",
+     "100,000 Hours"
+    ],
+    [
+     "Mounting Methods",
+     "Standard Rack Mounted"
+    ],
+    [
+     "Power supply",
+     "AC"
+    ],
+    [
+     "Dimensions (HxWxD)",
+     "440*280*44mm"
+    ]
+   ],
+   "img": "fm_p1180624-640x640-s2100-16t2s-p-16-port-ethernet-switch-l2-poe-switch-1.jpg",
+   "intro": ""
+  },
+  {
+   "cat": "enterprise-switches",
+   "href": "/sale-462072-24-port-ethernet-1g-switch-l2.htm",
+   "title": "1G Switch 24 port with 4x 1G RJ45/SFP Combo L2+ Up1inks",
+   "specs": [
+    [
+     "Ports",
+     "24x 10/100/1000BASE-T RJ45 | 4x 1G RJ45/SFP Combo"
+    ],
+    [
+     "Switching Capacity",
+     "56Gbps"
+    ],
+    [
+     "Forwarding Rate",
+     "41.616Mpps"
+    ],
+    [
+     "Forwarding delay",
+     "<10us"
+    ],
+    [
+     "Operating Temperature",
+     "-10℃ ~ +50℃ (14 to 122℉)"
+    ],
+    [
+     "MTBF",
+     "100,000 Hours"
+    ],
+    [
+     "Mounting Methods",
+     "Standard Rack Mounted"
+    ],
+    [
+     "Power supply",
+     "AC"
+    ],
+    [
+     "Dimensions (HxWxD)",
+     "440*280*44mm"
+    ]
+   ],
+   "img": "fm_p1180623-640x640-s2100-24t4ts-24-port-ethernet-switch-l2-24x-10-100-10.jpg",
+   "intro": ""
+  },
+  {
+   "cat": "enterprise-switches",
+   "href": "/sale-462100-4-port-ethernet-poe-switch.htm",
+   "title": "4-Port Gigabit POE Switch with 2x 1G/10G SFP+ Up1inks",
+   "specs": [
+    [
+     "Ports",
+     "4x 10/100/1000/2500 BASE-T RJ45 POE |2x 1G/10G SFP+"
+    ],
+    [
+     "Switching Capacity",
+     "60Gbps"
+    ],
+    [
+     "Forwarding Rate",
+     "44.64Mpps"
+    ],
+    [
+     "Forwarding delay",
+     "<10us"
+    ],
+    [
+     "Operating Temperature",
+     "-10℃ ~ +50℃ (14 to 122℉)"
+    ],
+    [
+     "MTBF",
+     "100,000 Hours"
+    ],
+    [
+     "Mounting Methods",
+     "Desktop"
+    ],
+    [
+     "Power supply",
+     "DC"
+    ],
+    [
+     "Dimensions (HxWxD)",
+     "175*73*28mm"
+    ]
+   ],
+   "img": "fm_p1180677-640x640-s3100-4t2x-p-4-port-gigabit-ethernet-managed-switch-p.jpg",
+   "intro": ""
+  },
+  {
+   "cat": "enterprise-switches",
+   "href": "/sale-462101-4-port-1g-switch.htm",
+   "title": "4-Port 1G Switch with 2x 1G/10G SFP+ Up1inks",
+   "specs": [
+    [
+     "Ports",
+     "4x 10/100/1000/2500 BASE-T RJ45 |2x 1G/10G SFP+"
+    ],
+    [
+     "Switching Capacity",
+     "60Gbps"
+    ],
+    [
+     "Forwarding Rate",
+     "44.64Mpps"
+    ],
+    [
+     "Forwarding delay",
+     "<10us"
+    ],
+    [
+     "Operating Temperature",
+     "-10℃ ~ +50℃ (14 to 122℉)"
+    ],
+    [
+     "MTBF",
+     "100,000 Hours"
+    ],
+    [
+     "Mounting Methods",
+     "Desktop"
+    ],
+    [
+     "Power supply",
+     "DC"
+    ],
+    [
+     "Dimensions (HxWxD)",
+     "175*73*28mm"
+    ]
+   ],
+   "img": "fm_p1180683-640x640-s3100-4t2x-dc-4-port-ethernet-switch-4x-10-100-1000-2.jpg",
+   "intro": ""
+  },
+  {
+   "cat": "enterprise-switches",
+   "href": "/sale-462102-1g-ethernet-switch-8-port-l2.htm",
+   "title": "8-Port 1G Ethernet Switch switch with 2x 1G SFP Uplinks",
+   "specs": [
+    [
+     "Ports",
+     "8x 10/100/1000BASE-T RJ45 | 2x 1G SFP"
+    ],
+    [
+     "Switching Capacity",
+     "60Gbps"
+    ],
+    [
+     "Forwarding Rate",
+     "44.64Mpps"
+    ],
+    [
+     "Forwarding delay",
+     "<10us"
+    ],
+    [
+     "Operating Temperature",
+     "-10℃ ~ +50℃ (14 to 122℉)"
+    ],
+    [
+     "MTBF",
+     "100,000 Hours"
+    ],
+    [
+     "Mounting Methods",
+     "Desktop"
+    ],
+    [
+     "Power supply",
+     "DC"
+    ],
+    [
+     "Dimensions (HxWxD)",
+     "220*161*44mm"
+    ]
+   ],
+   "img": "fm_p1180689-640x640-s2100-8t2s-8-port-ethernet-switch-l2-8x-10-100-1000ba.jpg",
+   "intro": ""
+  },
+  {
+   "cat": "enterprise-switches",
+   "href": "/sale-462103-1g-switch-16-port-l3.htm",
+   "title": "1G Switch 16 port with 8x 1G RJ45/SFP Combo Up1inks",
+   "specs": [
+    [
+     "Ports",
+     "16x 10/100/1000BASE-T RJ45| 8x 1G RJ45/SFP Combo | 4x 1G/10G SFP+"
+    ],
+    [
+     "Switching Capacity",
+     "128Gbps"
+    ],
+    [
+     "Forwarding Rate",
+     "95.23Mpps"
+    ],
+    [
+     "Forwarding delay",
+     "<10us"
+    ],
+    [
+     "Operating Temperature",
+     "-10℃ ~ +50℃ (14 to 122℉)"
+    ],
+    [
+     "MTBF",
+     "100,000 Hours"
+    ],
+    [
+     "Mounting Methods",
+     "Desktop"
+    ],
+    [
+     "Power supply",
+     "AC"
+    ],
+    [
+     "Dimensions (HxWxD)",
+     "440*280*44mm"
+    ]
+   ],
+   "img": "fm_p1180695-640x640-s3100-16t8ts4x-16-port-ethernet-switch-l3-16x-10-100-.jpg",
+   "intro": ""
+  },
+  {
+   "cat": "enterprise-switches",
+   "href": "/sale-462104-24-port-1g-poe-switch-l2.htm",
+   "title": "1G POE Switch 24 port with 4x 1G RJ45/SFP Combo L2+",
+   "specs": [
+    [
+     "Ports",
+     "24x 10/100/1000BASE-T RJ45 | 4x 1G RJ45/SFP Combo"
+    ],
+    [
+     "Switching Capacity",
+     "56Gbps"
+    ],
+    [
+     "Forwarding Rate",
+     "41.616Mpps"
+    ],
+    [
+     "Forwarding delay",
+     "<10us"
+    ],
+    [
+     "Operating Temperature",
+     "-10℃ ~ +50℃ (14 to 122℉)"
+    ],
+    [
+     "MTBF",
+     "100,000 Hours"
+    ],
+    [
+     "Mounting Methods",
+     "Desktop"
+    ],
+    [
+     "Power supply",
+     "AC"
+    ],
+    [
+     "Dimensions (HxWxD)",
+     "440*280*44mm"
+    ]
+   ],
+   "img": "fm_p1180701-640x640-s2100-24t4ts-p-24-port-ethernet-switch-l2-poe-switch-.jpg",
+   "intro": ""
+  },
+  {
+   "cat": "enterprise-switches",
+   "href": "/sale-462105-24-port-1g-poe-switch-l3.htm",
+   "title": "1G POE Switch 24 port with 6x 1G/10G SFP+ L3 Up1inks",
+   "specs": [
+    [
+     "Ports",
+     "24x 10/100/1000/2500 BASE-T RJ45 POE | 6x 1G/10G SFP+"
+    ],
+    [
+     "Switching Capacity",
+     "240Gbps"
+    ],
+    [
+     "Forwarding Rate",
+     "178.56Mpps"
+    ],
+    [
+     "Forwarding delay",
+     "<10us"
+    ],
+    [
+     "Operating Temperature",
+     "-10℃ ~ +50℃ (14 to 122℉)"
+    ],
+    [
+     "MTBF",
+     "100,000 Hours"
+    ],
+    [
+     "Mounting Methods",
+     "Desktop"
+    ],
+    [
+     "Power supply",
+     "AC"
+    ],
+    [
+     "Dimensions (HxWxD)",
+     "440*280*44mm"
+    ]
+   ],
+   "img": "fm_p1180707-640x640-s3100-24t6x-p-24-port-ethernet-switch-l3-poe-switch-2.jpg",
+   "intro": ""
+  },
+  {
+   "cat": "enterprise-switches",
+   "href": "/sale-462106-48-port-1g-switch-l3.htm",
+   "title": "1G Switch 48 port with 6x 1G/10G SFP+ L3 Up1inks",
+   "specs": [
+    [
+     "Ports",
+     "48x 10/100/1000BASE-T RJ45 | 6x 1G/10G SFP+"
+    ],
+    [
+     "Switching Capacity",
+     "216Gbps"
+    ],
+    [
+     "Forwarding Rate",
+     "160.7Mpps"
+    ],
+    [
+     "Forwarding delay",
+     "<10us"
+    ],
+    [
+     "Operating Temperature",
+     "-10℃ ~ +50℃ (14 to 122℉)"
+    ],
+    [
+     "MTBF",
+     "100,000 Hours"
+    ],
+    [
+     "Mounting Methods",
+     "Standard Rack Mounted"
+    ],
+    [
+     "Power supply",
+     "AC"
+    ],
+    [
+     "Dimensions (HxWxD)",
+     "440*280*44mm"
+    ]
+   ],
+   "img": "fm_p1180713-640x640-s3100-48t6x-48-port-ethernet-switch-l3-48x-10-100-100.jpg",
+   "intro": ""
+  },
+  {
+   "cat": "enterprise-switches",
+   "href": "/sale-462107-48-port-ethernet-1g-switch.htm",
+   "title": "1G Switch 48 port with 2x 40G SFP+ 4x 1G/10G SFP+",
+   "specs": [
+    [
+     "Ports",
+     "48x 10/100/1000/2500/10G BASE-T RJ45 | 2x 40G SFP+ | 4x 1G/10G SFP+"
+    ],
+    [
+     "Switching Capacity",
+     "880Gbps"
+    ],
+    [
+     "Forwarding Rate",
+     "654Mpps"
+    ],
+    [
+     "Forwarding delay",
+     "<10us"
+    ],
+    [
+     "Operating Temperature",
+     "-10℃ ~ +50℃ (14 to 122℉)"
+    ],
+    [
+     "MTBF",
+     "100,000 Hours"
+    ],
+    [
+     "Mounting Methods",
+     "Standard Rack Mounted"
+    ],
+    [
+     "Power supply",
+     "AC"
+    ],
+    [
+     "Dimensions (HxWxD)",
+     "440*330*44mm"
+    ]
+   ],
+   "img": "fm_p1180719-640x640-s3100-48t2q4x-48-port-ethernet-switch-48x-10-100-1000.jpg",
+   "intro": ""
+  },
+  {
+   "cat": "enterprise-switches",
+   "href": "/sale-462108-24-port-ethernet-1g-switch-l3.htm",
+   "title": "1G Switch 24 port with 6x 1G/10G SFP+ L3 Up1inks",
+   "specs": [
+    [
+     "Ports",
+     "24x 10/100/1000/2500 BASE-T RJ45 POE | 6x 1G/10G SFP+"
+    ],
+    [
+     "Switching Capacity",
+     "240Gbps"
+    ],
+    [
+     "Forwarding Rate",
+     "178.56Mpps"
+    ],
+    [
+     "Forwarding delay",
+     "<10us"
+    ],
+    [
+     "Operating Temperature",
+     "-10℃ ~ +50℃ (14 to 122℉)"
+    ],
+    [
+     "MTBF",
+     "100,000 Hours"
+    ],
+    [
+     "Mounting Methods",
+     "Standard Rack Mounted"
+    ],
+    [
+     "Power supply",
+     "AC"
+    ],
+    [
+     "Dimensions (HxWxD)",
+     "440*280*44mm"
+    ]
+   ],
+   "img": "fm_p1180743-640x640-s3100-24t6x-24-port-ethernet-switch-l3-24x-10-100-100.jpg",
+   "intro": ""
+  },
+  {
+   "cat": "enterprise-switches",
+   "href": "/sale-462109-16-port-1g-poe-switch-l3.htm",
+   "title": "1G POE Switch 16 port with 4x 1G/10G SFP+ L3 Up1inks",
+   "specs": [
+    [
+     "Ports",
+     "16x 10/100/1000BASE-T RJ45| 8x 1G RJ45/SFP Combo | 4x 1G/10G SFP+"
+    ],
+    [
+     "Switching Capacity",
+     "128Gbps"
+    ],
+    [
+     "Forwarding Rate",
+     "95.23Mpps"
+    ],
+    [
+     "Forwarding delay",
+     "<10us"
+    ],
+    [
+     "Operating Temperature",
+     "-10℃ ~ +50℃ (14 to 122℉)"
+    ],
+    [
+     "MTBF",
+     "100,000 Hours"
+    ],
+    [
+     "Mounting Methods",
+     "Desktop"
+    ],
+    [
+     "Power supply",
+     "AC"
+    ],
+    [
+     "Dimensions (HxWxD)",
+     "440*280*44mm"
+    ]
+   ],
+   "img": "fm_p1180737-640x640-s3100-16t8ts4x-p-16-port-ethernet-switch-l3-poe-switc.jpg",
+   "intro": ""
+  },
+  {
+   "cat": "cabling",
+   "href": "/sale-429132-os2-cable-lc-upc-lc-simplex-sm-1m.htm",
+   "title": "Simplex OS2 9/125 LC-LC Single Mode Fiber Optic Cable 1m",
+   "specs": [
+    [
+     "Connector A",
+     "LC UPC"
+    ],
+    [
+     "Fiber type",
+     "OS2 9/125μm Single Mode"
+    ],
+    [
+     "Fiber Count",
+     "Simplex"
+    ],
+    [
+     "Glass Fiber",
+     "Corning ClearCurve®"
+    ],
+    [
+     "Insertion Loss",
+     "≤0.3dB"
+    ],
+    [
+     "Attenuation at 1310nm",
+     "≤0.36 dB/km"
+    ],
+    [
+     "Cable Diameter",
+     "2.0mm"
+    ],
+    [
+     "Fiber Grade",
+     "G.657.A1 (Compatible with G.652.D)"
+    ],
+    [
+     "Operating Temperature",
+     "-20°C to +70°C"
+    ]
+   ],
+   "img": "fm_p920149-640x640-1m-3ft-simplex-os2-single-mode-lc-upc-to-lc-upc-pvc-of.jpg",
+   "intro": ""
+  },
+  {
+   "cat": "cabling",
+   "href": "/sale-429153-os2-cable-lc-upc-sc-simplex-sm-1m.htm",
+   "title": "Simplex OS2 9/125 LC-SC Single Mode Fiber Optic Cable 1m",
+   "specs": [
+    [
+     "Connector A",
+     "LC UPC"
+    ],
+    [
+     "Fiber type",
+     "OS2 9/125μm Single Mode"
+    ],
+    [
+     "Fiber Count",
+     "Simplex"
+    ],
+    [
+     "Glass Fiber",
+     "Corning ClearCurve®"
+    ],
+    [
+     "Insertion Loss",
+     "≤0.3dB"
+    ],
+    [
+     "Attenuation at 1310nm",
+     "≤0.36 dB/km"
+    ],
+    [
+     "Cable Diameter",
+     "2.0mm"
+    ],
+    [
+     "Fiber Grade",
+     "G.657.A1 (Compatible with G.652.D)"
+    ],
+    [
+     "Operating Temperature",
+     "-20°C to +70°C"
+    ]
+   ],
+   "img": "fm_p920164-640x640-1m-3ft-simplex-os2-single-mode-lc-upc-to-sc-upc-pvc-of.jpg",
+   "intro": ""
+  },
+  {
+   "cat": "cabling",
+   "href": "/sale-429168-os2-cable-lc-upc-st-simplex-sm-1m.htm",
+   "title": "Simplex OS2 9/125 LC-ST Single Mode Fiber Optic Cable 1m",
+   "specs": [
+    [
+     "Connector A",
+     "LC UPC"
+    ],
+    [
+     "Fiber type",
+     "OS2 9/125μm Single Mode"
+    ],
+    [
+     "Fiber Count",
+     "Simplex"
+    ],
+    [
+     "Glass Fiber",
+     "Corning ClearCurve®"
+    ],
+    [
+     "Insertion Loss",
+     "≤0.3dB"
+    ],
+    [
+     "Attenuation at 1310nm",
+     "≤0.36 dB/km"
+    ],
+    [
+     "Cable Diameter",
+     "2.0mm"
+    ],
+    [
+     "Fiber Grade",
+     "G.657.A1 (Compatible with G.652.D)"
+    ],
+    [
+     "Operating Temperature",
+     "-20°C to +70°C"
+    ]
+   ],
+   "img": "fm_p920174-640x640-1m-3ft-simplex-os2-single-mode-lc-upc-to-st-upc-pvc-of.jpg",
+   "intro": ""
+  },
+  {
+   "cat": "cabling",
+   "href": "/sale-429182-os2-cable-lc-upc-fc-simplex-sm-1m.htm",
+   "title": "Simplex OS2 9/125 LC-FC Single Mode Fiber Optic Cable 1m",
+   "specs": [
+    [
+     "Connector A",
+     "LC UPC"
+    ],
+    [
+     "Fiber type",
+     "OS2 9/125μm Single Mode"
+    ],
+    [
+     "Fiber Count",
+     "Simplex"
+    ],
+    [
+     "Glass Fiber",
+     "Corning ClearCurve®"
+    ],
+    [
+     "Insertion Loss",
+     "≤0.3dB"
+    ],
+    [
+     "Attenuation at 1310nm",
+     "≤0.36 dB/km"
+    ],
+    [
+     "Cable Diameter",
+     "2.0mm"
+    ],
+    [
+     "Fiber Grade",
+     "G.657.A1 (Compatible with G.652.D)"
+    ],
+    [
+     "Operating Temperature",
+     "-20°C to +70°C"
+    ]
+   ],
+   "img": "fm_p920139-640x640-1m-3ft-simplex-os2-single-mode-lc-upc-to-fc-upc-pvc-of.jpg",
+   "intro": ""
+  },
+  {
+   "cat": "cabling",
+   "href": "/sale-427555-os2-cable-lc-upc-lc-duplex-sm-1m.htm",
+   "title": "Duplex OS2 9/125 LC-LC Single Mode Fiber Optic Cable 1m",
+   "specs": [
+    [
+     "Connector A",
+     "LC UPC"
+    ],
+    [
+     "Fiber Type",
+     "OS2 9/125μm Single Mode"
+    ],
+    [
+     "Fiber Count",
+     "Duplex"
+    ],
+    [
+     "Glass Fiber",
+     "Corning ClearCurve®"
+    ],
+    [
+     "Insertion Loss",
+     "≤0.3dB"
+    ],
+    [
+     "Attenuation at 1310nm",
+     "≤0.36dB/km"
+    ],
+    [
+     "Cable Diameter",
+     "2.0mm"
+    ],
+    [
+     "Fiber Grade",
+     "G.657.A1 (Compatible with G.652.D)"
+    ],
+    [
+     "Operating Temperature",
+     "-20°C to +70°C"
+    ]
+   ],
+   "img": "fm_p916588-640x640-1m-3ft-duplex-os2-single-mode-lc-upc-to-lc-upc-pvc-ofn.jpg",
+   "intro": ""
+  },
+  {
+   "cat": "cabling",
+   "href": "/sale-428575-os2-cable-lc-upc-sc-duplex-sm-1m.htm",
+   "title": "Duplex OS2 9/125 LC-SC Single Mode Fiber Optic Cable 1m",
+   "specs": [
+    [
+     "Connector A",
+     "LC UPC"
+    ],
+    [
+     "Fiber Type",
+     "OS2 9/125μm Single Mode"
+    ],
+    [
+     "Fiber Count",
+     "Duplex"
+    ],
+    [
+     "Glass Fiber",
+     "Corning ClearCurve®"
+    ],
+    [
+     "Insertion Loss",
+     "≤0.3dB"
+    ],
+    [
+     "Attenuation at 1310nm",
+     "≤0.36dB/km"
+    ],
+    [
+     "Cable Diameter",
+     "2.0mm"
+    ],
+    [
+     "Fiber Grade",
+     "G.657.A1 (Compatible with G.652.D)"
+    ],
+    [
+     "Operating Temperature",
+     "-20°C to +70°C"
+    ]
+   ],
+   "img": "fm_p918777-640x640-1m-3ft-duplex-os2-single-mode-lc-upc-to-sc-upc-pvc-ofn.jpg",
+   "intro": ""
+  },
+  {
+   "cat": "cabling",
+   "href": "/sale-428606-os2-cable-lc-upc-st-duplex-sm-1m.htm",
+   "title": "LC UPC to ST UPC Duplex OS2 SM PVC Fiber Optic Cable 1m",
+   "specs": [
+    [
+     "Connector A",
+     "LC UPC"
+    ],
+    [
+     "Fiber Type",
+     "OS2 9/125μm Single Mode"
+    ],
+    [
+     "Fiber Count",
+     "Duplex"
+    ],
+    [
+     "Glass Fiber",
+     "Corning ClearCurve®"
+    ],
+    [
+     "Insertion Loss",
+     "≤0.3dB"
+    ],
+    [
+     "Attenuation at 1310nm",
+     "≤0.36dB/km"
+    ],
+    [
+     "Cable Diameter",
+     "2.0mm"
+    ],
+    [
+     "Fiber Grade",
+     "G.657.A1 (Compatible with G.652.D)"
+    ],
+    [
+     "Operating Temperature",
+     "-20°C to +70°C"
+    ]
+   ],
+   "img": "fm_p918788-640x640-1m-3ft-duplex-os2-single-mode-lc-upc-to-st-upc-pvc-ofn.jpg",
+   "intro": ""
+  },
+  {
+   "cat": "cabling",
+   "href": "/sale-428651-os2-cable-sc-upc-sc-duplex-sm-1m.htm",
+   "title": "Duplex OS2 9/125 SC-SC Single Mode Fiber Optic Cable 1m",
+   "specs": [
+    [
+     "Connector A",
+     "SC UPC"
+    ],
+    [
+     "Fiber Type",
+     "OS2 9/125μm Single Mode"
+    ],
+    [
+     "Fiber Count",
+     "Duplex"
+    ],
+    [
+     "Glass Fiber",
+     "Corning ClearCurve®"
+    ],
+    [
+     "Insertion Loss",
+     "≤0.3dB"
+    ],
+    [
+     "Attenuation at 1310nm",
+     "≤0.36dB/km"
+    ],
+    [
+     "Cable Diameter",
+     "2.0mm"
+    ],
+    [
+     "Fiber Grade",
+     "G.657.A1 (Compatible with G.652.D)"
+    ],
+    [
+     "Operating Temperature",
+     "-20°C to +70°C"
+    ]
+   ],
+   "img": "fm_p918821-640x640-1m-3ft-duplex-os2-single-mode-sc-upc-to-sc-upc-pvc-ofn.jpg",
+   "intro": ""
+  },
+  {
+   "cat": "cabling",
+   "href": "/sale-428749-os2-cable-lc-upc-lc-lszh-duplex-sm-1m.htm",
+   "title": "Duplex OS2 9/125 LC-LC Single Mode LSZH Cable 1m",
+   "specs": [
+    [
+     "Connector A",
+     "LC UPC"
+    ],
+    [
+     "Fiber Type",
+     "OS2 9/125μm Single Mode"
+    ],
+    [
+     "Fiber Count",
+     "Duplex"
+    ],
+    [
+     "Glass Fiber",
+     "Corning ClearCurve®"
+    ],
+    [
+     "Insertion Loss",
+     "≤0.3dB"
+    ],
+    [
+     "Attenuation at 1310nm",
+     "≤0.36dB/km"
+    ],
+    [
+     "Cable Diameter",
+     "2.0mm"
+    ],
+    [
+     "Fiber Grade",
+     "G.657.A1 (Compatible with G.652.D)"
+    ],
+    [
+     "Operating Temperature",
+     "-20°C to +70°C"
+    ]
+   ],
+   "img": "fm_p916588-640x640-1m-3ft-duplex-os2-single-mode-lc-upc-to-lc-upc-lszh-fi.jpg",
+   "intro": ""
+  },
+  {
+   "cat": "cabling",
+   "href": "/sale-428759-os2-cable-lc-upc-sc-lszh-duplex-sm-1m.htm",
+   "title": "Duplex OS2 9/125 LC-SC Single Mode LSZH Cable 1m",
+   "specs": [
+    [
+     "Connector A",
+     "LC UPC"
+    ],
+    [
+     "Fiber Type",
+     "OS2 9/125μm Single Mode"
+    ],
+    [
+     "Fiber Count",
+     "Duplex"
+    ],
+    [
+     "Glass Fiber",
+     "Corning ClearCurve®"
+    ],
+    [
+     "Insertion Loss",
+     "≤0.3dB"
+    ],
+    [
+     "Attenuation at 1310nm",
+     "≤0.36dB/km"
+    ],
+    [
+     "Cable Diameter",
+     "2.0mm"
+    ],
+    [
+     "Fiber Grade",
+     "G.657.A1 (Compatible with G.652.D)"
+    ],
+    [
+     "Operating Temperature",
+     "-20°C to +70°C"
+    ]
+   ],
+   "img": "fm_p918777-640x640-1m-3ft-duplex-os2-single-mode-lc-upc-to-sc-upc-lszh-fi.jpg",
+   "intro": ""
+  },
+  {
+   "cat": "cabling",
+   "href": "/sale-428769-os2-cable-sc-upc-sc-lszh-duplex-sm-1m.htm",
+   "title": "Duplex OS2 9/125 SC-SC Single Mode LSZH Cable 1m",
+   "specs": [
+    [
+     "Connector A",
+     "SC UPC"
+    ],
+    [
+     "Fiber Type",
+     "OS2 9/125μm Single Mode"
+    ],
+    [
+     "Fiber Count",
+     "Duplex"
+    ],
+    [
+     "Glass Fiber",
+     "Corning ClearCurve®"
+    ],
+    [
+     "Insertion Loss",
+     "≤0.3dB"
+    ],
+    [
+     "Attenuation at 1310nm",
+     "≤0.36dB/km"
+    ],
+    [
+     "Cable Diameter",
+     "2.0mm"
+    ],
+    [
+     "Fiber Grade",
+     "G.657.A1 (Compatible with G.652.D)"
+    ],
+    [
+     "Operating Temperature",
+     "-20°C to +70°C"
+    ]
+   ],
+   "img": "fm_p918821-640x640-1m-3ft-duplex-os2-single-mode-sc-upc-to-sc-upc-lszh-fi.jpg",
+   "intro": ""
+  },
+  {
+   "cat": "cabling",
+   "href": "/sale-429196-om3-cable-lc-upc-fc-duplex-mm-1m.htm",
+   "title": "Duplex OM3 50/125 LC-FC Multimode Fiber Optic Cable 1m",
+   "specs": [
+    [
+     "Connector A",
+     "LC UPC"
+    ],
+    [
+     "Fiber Type",
+     "OM3 50/125μm Multimode"
+    ],
+    [
+     "Fiber Count",
+     "Duplex"
+    ],
+    [
+     "Glass Fiber",
+     "Corning ClearCurve®"
+    ],
+    [
+     "Insertion Loss",
+     "≤0.3dB"
+    ],
+    [
+     "Attenuation at 850nm",
+     "3.0dB/km"
+    ],
+    [
+     "Cable Diameter",
+     "2.0mm"
+    ],
+    [
+     "Application",
+     "10G/40G Networks"
+    ],
+    [
+     "Operating Temperature",
+     "-20°C to +70°C"
+    ]
+   ],
+   "img": "fm_p1193495-640x640-1m-3ft-duplex-om3-multimode-lc-upc-to-fc-upc-pvc-ofnr.jpg",
+   "intro": ""
+  },
+  {
+   "cat": "cabling",
+   "href": "/sale-427453-12-fibers-om3-elite-mtp-trunk-cable-1m.htm",
+   "title": "12 Fibers IL Multimode OM3 MTP Trunk Cable 1M",
+   "specs": [
+    [
+     "Connector A",
+     "MTP Female (US Conec)"
+    ],
+    [
+     "Fiber Type",
+     "OM3 50/125μm Multimode"
+    ],
+    [
+     "Fiber Count",
+     "12 Fibers"
+    ],
+    [
+     "Glass Fiber",
+     "Corning ClearCurve®"
+    ],
+    [
+     "Polish Type",
+     "UPC to UPC"
+    ],
+    [
+     "Insertion Loss",
+     "0.35dB Max (0.15dB Typ.)"
+    ],
+    [
+     "Attenuation at 850nm",
+     "≤2.3 dB/km"
+    ],
+    [
+     "Cable Diameter",
+     "3.0mm"
+    ],
+    [
+     "Installation Tensile Load",
+     "66 N"
+    ],
+    [
+     "Operating Temperature",
+     "-10°C to +70°C"
+    ]
+   ],
+   "img": "fm_p915634-640x640-1m-3ft-12-fibers-female-to-female-elite-mtp-trunk-cabl.jpg",
+   "intro": ""
+  },
+  {
+   "cat": "cabling",
+   "href": "/sale-427699-12-fibers-os2-sm-elite-mtp-cables-10m.htm",
+   "title": "12 Fibers OS2 Single Mode Fiber MTP Trunk Cable 1M",
+   "specs": [
+    [
+     "Connector A",
+     "MTP Female (US Conec)"
+    ],
+    [
+     "Fiber Type",
+     "OS2 9/125μm Single Mode"
+    ],
+    [
+     "Fiber Count",
+     "12 Fibers"
+    ],
+    [
+     "Glass Fiber",
+     "Corning ClearCurve®"
+    ],
+    [
+     "Polish Type",
+     "APC to APC"
+    ],
+    [
+     "Insertion Loss",
+     "0.35dB Max (0.15dB Typ.)"
+    ],
+    [
+     "Attenuation at 1310nm",
+     "≤0.32 dB/km"
+    ],
+    [
+     "Cable Diameter",
+     "3.0mm"
+    ],
+    [
+     "Installation Tensile Load",
+     "100 N"
+    ],
+    [
+     "Operating Temperature",
+     "-10°C to +70°C"
+    ]
+   ],
+   "img": "fm_p915654-640x640-1m-3ft-12-fibers-female-to-female-elite-mtp-trunk-cabl.jpg",
+   "intro": ""
+  },
+  {
+   "cat": "cabling",
+   "href": "/sale-427816-8-fibers-mtp-lc-breakout-om4-mm-1m.htm",
+   "title": "8 Fibers MTP to LC Breakout Cable Multimode OM4 1m",
+   "specs": [
+    [
+     "Connector A",
+     "MTP Female (US Conec)"
+    ],
+    [
+     "Fiber Type",
+     "OM4 50/125μm Multimode"
+    ],
+    [
+     "Fiber Count",
+     "8 Fibers"
+    ],
+    [
+     "Glass Fiber",
+     "Corning ClearCurve®"
+    ],
+    [
+     "MTP Connector IL",
+     "0.35dB Max (0.15dB Typ.)"
+    ],
+    [
+     "MTP Connector RL",
+     "≥20dB"
+    ],
+    [
+     "Attenuation at 850nm",
+     "≤2.3 dB/km"
+    ],
+    [
+     "Cable Diameter",
+     "3.0mm"
+    ],
+    [
+     "Fan-Out Diameter",
+     "2.0mm"
+    ],
+    [
+     "Installation Tensile Load",
+     "100 N"
+    ],
+    [
+     "Operating Temperature",
+     "-10°C to +70°C"
+    ]
+   ],
+   "img": "fm_p916082-640x640-1m-3ft-mtp-female-to-4-lc-upc-duplex-om4-50-125-multim.jpg",
+   "intro": ""
+  },
+  {
+   "cat": "cabling",
+   "href": "/sale-427823-8-fibers-mtp-lc-breakout-os2-sm-1m.htm",
+   "title": "8 Fibers MTP to LC Breakout Cable Single Mode OS2 1m",
+   "specs": [
+    [
+     "Connector A",
+     "MTP APC Female (US Conec)"
+    ],
+    [
+     "Fiber Type",
+     "OS2 9/125μm Single Mode"
+    ],
+    [
+     "Fiber Count",
+     "8 Fibers"
+    ],
+    [
+     "Glass Fiber",
+     "Corning ClearCurve®"
+    ],
+    [
+     "MTP Connector IL",
+     "0.35dB Max (0.15dB Typ.)"
+    ],
+    [
+     "MTP Connector RL",
+     "≥60dB"
+    ],
+    [
+     "Attenuation at 1310nm",
+     "≤0.32 dB/km"
+    ],
+    [
+     "Cable Diameter",
+     "3.0mm"
+    ],
+    [
+     "Fan-Out Diameter",
+     "2.0mm"
+    ],
+    [
+     "Installation Tensile Load",
+     "100 N"
+    ],
+    [
+     "Operating Temperature",
+     "-10°C to +70°C"
+    ]
+   ],
+   "img": "fm_p916092-640x640-1m-3ft-mtp-apc-female-to-4-lc-upc-duplex-os2-9-125-sin.jpg",
+   "intro": ""
+  }
+ ],
+ "dahua": [
+  {
+   "cat": "surveillance",
+   "slug": "ipc-hdw3449qm-s-il",
+   "url": "https://www.dahuasecurity.com/products/network-products/network-cameras/wizsense-3-series/smart-dual-light/ipc-hdw3449qm-s-il",
+   "title": "IPC-HDW3449QM-S-IL 4MP Smart Dual Light Eyeball Camera",
+   "specs": [
+    [
+     "Image Sensor",
+     "1/2.9\" CMOS"
+    ],
+    [
+     "Max. Resolution",
+     "2688 (H) × 1520 (V)"
+    ],
+    [
+     "Scanning System",
+     "Progressive"
+    ],
+    [
+     "Electronic Shutter Speed",
+     "Auto/Manual 1/3 s–1/100,000 s"
+    ],
+    [
+     "Min. Illumination",
+     "0.005 lux@F1.4 (Color, 30 IRE) 0.0005 lux@F1.4 (B/W, 30 IRE) 0 lux (Illuminator on)"
+    ],
+    [
+     "S/N Ratio",
+     ">56 dB"
+    ],
+    [
+     "Illumination Distance",
+     "2.8 mm: Up to 30 m (98.43 ft) (IR) Up to 30 m (98.43 ft) (Warm light) 3.6 mm: Up to 40 m (131.23 ft) (IR) Up to 40 m (131.23 ft) (Warm light) 6 mm: Up to 50 m (164.04 ft) (IR) Up to 50 m (164.04 ft) (Warm light)"
+    ],
+    [
+     "Illuminator On/Off Control",
+     "Auto;Manual"
+    ],
+    [
+     "Illuminator Number",
+     "2 (Multi-core (IR + warm) light)"
+    ],
+    [
+     "Angle Adjustment",
+     "Pan: 0°–360° Tilt: 0°–80° Rotation: 0°–360°"
+    ],
+    [
+     "Lens Type",
+     "Fixed-focal"
+    ],
+    [
+     "Lens Mount",
+     "M12"
+    ],
+    [
+     "Focal Length",
+     "2.8 mm; 3.6 mm; 6 mm"
+    ],
+    [
+     "Max. Aperture",
+     "F1.4"
+    ]
+   ],
+   "img": "dh_ipc-hdw3449qm-s-il.png"
+  },
+  {
+   "cat": "surveillance",
+   "slug": "ipc-hfw2449dg-4g-zas-pv-pro-la",
+   "url": "https://www.dahuasecurity.com/products/network-products/network-cameras/wizsense-2-series/4g-camera/ipc-hfw2449dg-4g-zas-pv-pro-la",
+   "title": "IPC-HFW2449DG-4G-ZAS-PV-PRO-LA 4MP 4G Bullet Camera",
+   "specs": [
+    [
+     "Image Sensor",
+     "1/1.8\" CMOS"
+    ],
+    [
+     "Max. Resolution",
+     "2560 (H) × 1440 (V)"
+    ],
+    [
+     "Illumination Distance",
+     "Up to 55 m (180.45 ft) (IR) Up to 50 m (164.04 ft) (Warm light)"
+    ],
+    [
+     "Illuminator Number",
+     "4 (Multi-core (IR + warm) light)"
+    ],
+    [
+     "Angle Adjustment",
+     "Pan: 0° to 360°; Tilt: 0° to 70°"
+    ],
+    [
+     "Lens Type",
+     "Motorized vari-focal"
+    ],
+    [
+     "Focal Length",
+     "2.7 mm–12 mm"
+    ],
+    [
+     "Max. Aperture",
+     "F1.2"
+    ],
+    [
+     "Field of View",
+     "H: 107°–46°; V: 56°–26°; D: 130°–53°"
+    ],
+    [
+     "Human Detection",
+     "Yes"
+    ],
+    [
+     "Vehicle Detection",
+     "Yes"
+    ],
+    [
+     "Video Compression",
+     "H.265"
+    ],
+    [
+     "Video Frame Rate",
+     "Main stream: 2560 × 1440@(1–30 fps)"
+    ],
+    [
+     "Video Bit Rate",
+     "H.265: 32 kbps–4096 kbps"
+    ]
+   ],
+   "img": "dh_ipc-hfw2449dg-4g-zas-pv-pro-la.png"
+  },
+  {
+   "cat": "surveillance",
+   "slug": "ipc-hfw3449e-s-il",
+   "url": "https://www.dahuasecurity.com/products/network-products/network-cameras/wizsense-3-series/smart-dual-light/ipc-hfw3449e-s-il",
+   "title": "IPC-HFW3449E-S-IL 4MP Smart Dual Light Bullet Camera",
+   "specs": [
+    [
+     "Image Sensor",
+     "1/2.9\" CMOS"
+    ],
+    [
+     "Max. Resolution",
+     "2688 (H) × 1520 (V)"
+    ],
+    [
+     "Scanning System",
+     "Progressive"
+    ],
+    [
+     "Electronic Shutter Speed",
+     "Auto/Manual 1/3 s–1/100,000 s"
+    ],
+    [
+     "Min. Illumination",
+     "0.005 lux@F1.4 (Color, 30 IRE) 0.0005 lux@F1.4 (B/W,30 IRE) 0 lux (Illuminator on)"
+    ],
+    [
+     "S/N Ratio",
+     ">56 dB"
+    ],
+    [
+     "Illumination Distance",
+     "2.8 mm: Up to 30 m (98.43 ft) (IR) Up to 30 m (98.43 ft) (Warm light) 3.6 mm: Up to 40 m (131.23 ft) (IR) Up to 40 m (131.23 ft) (Warm light) 6 mm: Up to 60 m (196.85 ft) (IR) Up to 50 m (164.04 ft) (Warm light)"
+    ],
+    [
+     "Illuminator On/Off Control",
+     "Auto;Manual"
+    ],
+    [
+     "Illuminator Number",
+     "2 (Multi-core (IR + warm) light)"
+    ],
+    [
+     "Angle Adjustment",
+     "Pan: 0°–360° Tilt: 0°–90° Rotation: 0°–360°"
+    ],
+    [
+     "Lens Type",
+     "Fixed-focal"
+    ],
+    [
+     "Lens Mount",
+     "M12"
+    ],
+    [
+     "Focal Length",
+     "2.8 mm; 3.6 mm; 6 mm"
+    ],
+    [
+     "Max. Aperture",
+     "F1.4"
+    ]
+   ],
+   "img": "dh_ipc-hfw3449e-s-il.png"
+  },
+  {
+   "cat": "surveillance",
+   "slug": "ipc-hfw3449t1-as-pv-pro",
+   "url": "https://www.dahuasecurity.com/products/network-products/network-cameras/wizsense-3-series/tioc-pro-wizcolor/ipc-hfw3449t1-as-pv-pro",
+   "title": "IPC-HFW3449T1-AS-PV-PRO 4MP WizColor TiOC PRO Bullet Camera",
+   "specs": [
+    [
+     "Image Sensor",
+     "1/1.8\" CMOS"
+    ],
+    [
+     "Max. Resolution",
+     "2688 (H) × 1520 (V)"
+    ],
+    [
+     "Scanning System",
+     "Progressive"
+    ],
+    [
+     "Electronic Shutter Speed",
+     "Auto/Manual 1/3 s–1/100,000 s"
+    ],
+    [
+     "Min. Illumination",
+     "0.0001 lux@F1.0 (Color, 30 IRE) 0.0001 lux@F1.0 (B/W, 30 IRE) 0 lux (Illuminator on)"
+    ],
+    [
+     "S/N Ratio",
+     "＞56 dB"
+    ],
+    [
+     "Illumination Distance",
+     "2.8 mm: Up to 40 m (131.23 ft) (IR); Up to 40 m (131.23 ft) (Warm light) 3.6 mm: Up to 60 m (196.85 ft) (IR) Up to 50 m (164.04 ft) (Warm light)"
+    ],
+    [
+     "Illuminator On/Off Control",
+     "Auto;Manual"
+    ],
+    [
+     "Illuminator Number",
+     "4 (Multi-core (IR + warm) light)"
+    ],
+    [
+     "Angle Adjustment",
+     "Pan: 0°–360°; Tilt: 0°–90°; Rotation: 0°–360°"
+    ],
+    [
+     "Lens Type",
+     "Fixed-focal"
+    ],
+    [
+     "Lens Mount",
+     "M16"
+    ],
+    [
+     "Focal Length",
+     "2.8 mm; 3.6 mm"
+    ],
+    [
+     "Max. Aperture",
+     "F1.0"
+    ]
+   ],
+   "img": "dh_ipc-hfw3449t1-as-pv-pro.png"
+  },
+  {
+   "cat": "surveillance",
+   "slug": "ipc-hfw5459t-ase-il",
+   "url": "https://www.dahuasecurity.com/products/network-products/network-cameras/wizmind-5-series/smart-dual-light/4mp/ipc-hfw5459t-ase-il",
+   "title": "IPC-HFW5459T-ASE-IL 4MP Smart Dual Light WizMind Camera",
+   "specs": [
+    [
+     "Image Sensor",
+     "1/1.8\" CMOS"
+    ],
+    [
+     "Max. Resolution",
+     "2688 (H) × 1520 (V)"
+    ],
+    [
+     "Scanning System",
+     "Progressive"
+    ],
+    [
+     "Electronic Shutter Speed",
+     "Auto/Manual 1/3 s–1/100,000 s"
+    ],
+    [
+     "Min. Illumination",
+     "0.0007 lux@F1.6(Color, 30IRE) 0.0004 lux@F1.6 (B/W, 30IRE) 0 lux (Illuminator on)"
+    ],
+    [
+     "S/N Ratio",
+     ">56 dB"
+    ],
+    [
+     "Illumination Distance",
+     "2.8 mm: Up to 80 m (262.47 ft) (IR) Up to 60 m (196.85 ft) (Warm light) 3.6 mm: Up to 80 m (262.47 ft) (IR) Up to 60 m (196.85 ft) (Warm light) 6 mm: Up to 80 m (262.47 ft) (IR) Up to 60 m (196.85 ft) (Warm light)"
+    ],
+    [
+     "Illuminator On/Off Control",
+     "Auto;Manual"
+    ],
+    [
+     "Illuminator Number",
+     "4 (Multi-core (IR + warm) light)"
+    ],
+    [
+     "Angle Adjustment",
+     "Pan: 0°–360° Tilt: 0°–90° Rotation: 0°–360°"
+    ],
+    [
+     "Lens Type",
+     "Fixed-focal"
+    ],
+    [
+     "Lens Mount",
+     "M12"
+    ],
+    [
+     "Focal Length",
+     "2.8 mm; 3.6 mm; 6 mm"
+    ],
+    [
+     "Max. Aperture",
+     "F1.6"
+    ]
+   ],
+   "img": "dh_ipc-hfw5459t-ase-il.png"
+  },
+  {
+   "cat": "surveillance",
+   "slug": "ipc-hfw3449t1-as-pv=s5",
+   "url": "https://www.dahuasecurity.com/nl/products/network-products/network-cameras/wizsense-3-series/tioc/ipc-hfw3449t1-as-pv=s5",
+   "title": "Dahua IPC-HFW3449T1-AS-PV 4MP Active Deterrence Camera",
+   "specs": [
+    [
+     "Image Sensor",
+     "1/2.7\" CMOS"
+    ],
+    [
+     "Max. Resolution",
+     "2688 (H) × 1520 (V)"
+    ],
+    [
+     "ROM",
+     "256 MB"
+    ],
+    [
+     "RAM",
+     "1 GB"
+    ],
+    [
+     "Scanning System",
+     "Progressive"
+    ],
+    [
+     "Electronic Shutter Speed",
+     "Auto/Manual 1/3 s–1/100,000 s"
+    ],
+    [
+     "Min. Illumination",
+     "0.003 lux@F1.0 (Color, 30 IRE); 0.0003 lux@F1.0 (B/W, 30 IRE); 0 lux (Illuminator on)"
+    ],
+    [
+     "S/N Ratio",
+     "> 56 dB"
+    ],
+    [
+     "Illumination Distance",
+     "Up to 30 m (98.43 ft) (IR) Up to 30 m (98.43 ft) (Warm light)"
+    ],
+    [
+     "Illuminator On/Off Control",
+     "Auto;Manual"
+    ],
+    [
+     "Illuminator Number",
+     "2 (IR LED); 2 (Warm light)"
+    ],
+    [
+     "Angle Adjustment",
+     "Pan: 0°–360° Tilt: 0°–90° Rotation: 0°–360°"
+    ],
+    [
+     "Lens Type",
+     "Fixed-focal"
+    ],
+    [
+     "Lens Mount",
+     "M12"
+    ]
+   ],
+   "img": "dh_ipc-hfw3449t1-as-pv=s5.png"
+  },
+  {
+   "cat": "surveillance",
+   "slug": "ipc-hdbw3441r-as-p",
+   "url": "https://www.dahuasecurity.com/products/network-products/network-cameras/wizsense-3-series/ir/ipc-hdbw3441r-as-p",
+   "title": "IPC-HDBW3441R-AS-P 4MP Wide Angle Dome WizSense Camera",
+   "specs": [
+    [
+     "Image Sensor",
+     "1/2.7\" CMOS"
+    ],
+    [
+     "Max. Resolution",
+     "2880 (H) × 1620 (V)"
+    ],
+    [
+     "Scanning System",
+     "Progressive"
+    ],
+    [
+     "Electronic Shutter Speed",
+     "Auto/Manual 1/3 s–1/100,000 s"
+    ],
+    [
+     "Min. Illumination",
+     "0.01 lux@F2.0 (Color, 30 IRE); 0.001 lux@F2.0 (B/W, 30 IRE); 0 lux (Illuminator on)"
+    ],
+    [
+     "S/N Ratio",
+     ">56 dB"
+    ],
+    [
+     "Illumination Distance",
+     "Up to 15 m (49.21 ft) (IR LED)"
+    ],
+    [
+     "Illuminator On/Off Control",
+     "Auto"
+    ],
+    [
+     "Illuminator Number",
+     "3 (IR LED)"
+    ],
+    [
+     "Angle Adjustment",
+     "Pan: 0°–355° Tilt: 0°–80° Rotation: 0°–355°"
+    ],
+    [
+     "Lens Type",
+     "Fixed-focal"
+    ],
+    [
+     "Lens Mount",
+     "M12"
+    ],
+    [
+     "Focal Length",
+     "2.1 mm"
+    ],
+    [
+     "Max. Aperture",
+     "F2.0"
+    ]
+   ],
+   "img": "dh_ipc-hdbw3441r-as-p.png"
+  },
+  {
+   "cat": "surveillance",
+   "slug": "ipc-hfw5859z-zhe-pv-pro",
+   "url": "https://www.dahuasecurity.com/products/network-products/network-cameras/wizmind-5-series/pro/8mp/ipc-hfw5859z-zhe-pv-pro",
+   "title": "IPC-HFW5859Z-ZHE-PV-PRO 8MP WizColor Vari-focal Camera",
+   "specs": [
+    [
+     "Image Sensor",
+     "1/1.8\" CMOS"
+    ],
+    [
+     "Max. Resolution",
+     "3840 (H) × 2160 (V)"
+    ],
+    [
+     "Scanning System",
+     "Progressive"
+    ],
+    [
+     "Electronic Shutter Speed",
+     "Auto/Manual 1/3 s–1/100,000 s"
+    ],
+    [
+     "Min. Illumination",
+     "0.0006 lux@F1.2 (Color, 30 IRE) 0.0003 lux@F1.2 (B/W, 30 IRE) 0 lux (Illuminator on)"
+    ],
+    [
+     "S/N Ratio",
+     ">56 dB"
+    ],
+    [
+     "Illumination Distance",
+     "Up to 60 m (196.85 ft) (IR) Up to 60 m (196.85 ft) (Warm light)"
+    ],
+    [
+     "Illuminator On/Off Control",
+     "Auto;Manual;Zoomprio"
+    ],
+    [
+     "Illuminator Number",
+     "4 (Multi-core (IR + warm) light)"
+    ],
+    [
+     "Angle Adjustment",
+     "Pan: 0°–360° Tilt: 0°–90° Rotation: 0°–360°"
+    ],
+    [
+     "Lens Type",
+     "Motorized vari-focal"
+    ],
+    [
+     "Lens Mount",
+     "φ16"
+    ],
+    [
+     "Focal Length",
+     "2.7 mm–12 mm"
+    ],
+    [
+     "Max. Aperture",
+     "F1.2"
+    ]
+   ],
+   "img": "dh_ipc-hfw5859z-zhe-pv-pro.png"
+  },
+  {
+   "cat": "surveillance",
+   "slug": "ipc-hdw3649qm-s-il",
+   "url": "https://www.dahuasecurity.com/ceen/products/network-products/network-cameras/wizsense-3-series/smart-dual-light/ipc-hdw3649qm-s-il",
+   "title": "IPC-HDW3649QM-S-IL 6MP Smart Dual Light Eyeball Camera",
+   "specs": [
+    [
+     "Image Sensor",
+     "1/2.7\" CMOS"
+    ],
+    [
+     "Max. Resolution",
+     "3288 (H) × 1850 (V)"
+    ],
+    [
+     "Scanning System",
+     "Progressive"
+    ],
+    [
+     "Electronic Shutter Speed",
+     "Auto/Manual 1/3 s–1/100,000 s"
+    ],
+    [
+     "Min. Illumination",
+     "0.005 lux@F1.4 (Color, 30 IRE) 0.0005 lux@F1.4 (B/W, 30 IRE) 0 lux (Illuminator on)"
+    ],
+    [
+     "S/N Ratio",
+     ">56 dB"
+    ],
+    [
+     "Illumination Distance",
+     "2.8 mm: Up to 30 m (98.43 ft) (IR) Up to 30 m (98.43 ft) (Warm light) 3.6 mm: Up to 40 m (131.23 ft) (IR) Up to 40 m (131.23 ft) (Warm light)"
+    ],
+    [
+     "Illuminator On/Off Control",
+     "Auto;Manual"
+    ],
+    [
+     "Illuminator Number",
+     "2 (Multi-core (IR + warm) light)"
+    ],
+    [
+     "Angle Adjustment",
+     "Pan: 0°–360° Tilt: 0°–80° Rotation: 0°–360°"
+    ],
+    [
+     "Lens Type",
+     "Fixed-focal"
+    ],
+    [
+     "Lens Mount",
+     "M12"
+    ],
+    [
+     "Focal Length",
+     "2.8 mm; 3.6 mm"
+    ],
+    [
+     "Max. Aperture",
+     "F1.4"
+    ]
+   ],
+   "img": "dh_ipc-hdw3649qm-s-il.png"
+  },
+  {
+   "cat": "surveillance",
+   "slug": "ipc-pfw3849s-a180-as-pv",
+   "url": "https://www.dahuasecurity.com/br/products/network-products/network-cameras/wizsense-3-series/tioc/ipc-pfw3849s-a180-as-pv",
+   "title": "Câmera IPC-PFW3849S-A180-AS-PV Panorâmica 180° 8MP",
+   "specs": [
+    [
+     "Image Sensor",
+     "Dual 1/2.7\" CMOS"
+    ],
+    [
+     "Max. Resolution",
+     "4096 (H) × 1860 (V)"
+    ],
+    [
+     "ROM",
+     "128 MB"
+    ],
+    [
+     "RAM",
+     "1 GB"
+    ],
+    [
+     "Scanning System",
+     "Progressive"
+    ],
+    [
+     "Electronic Shutter Speed",
+     "Auto/Manual 1/3 s–1/100,000 s"
+    ],
+    [
+     "Min. Illumination",
+     "0.005 lux@F1.4 (Color, 30 IRE) 0.0005 lux@F1.4 (B/W, 30 IRE) 0 lux (Illuminator on)"
+    ],
+    [
+     "S/N Ratio",
+     ">56 dB"
+    ],
+    [
+     "Illumination Distance",
+     "Up to 25 m (82.02 ft) (IR LED) Up to 20 m (65.62 ft) (Warm light)"
+    ],
+    [
+     "Illuminator On/Off Control",
+     "Auto; Manual"
+    ],
+    [
+     "Illuminator Number",
+     "2 (IR LED); 2 (Warm light)"
+    ],
+    [
+     "Angle Adjustment",
+     "Pan: 0°–360° Tilt: 0°–77° Rotation: 0°–360°"
+    ],
+    [
+     "Lens Type",
+     "Fixed-focal"
+    ],
+    [
+     "Lens Mount",
+     "M12"
+    ]
+   ],
+   "img": "dh_ipc-pfw3849s-a180-as-pv.png"
+  },
+  {
+   "cat": "surveillance",
+   "slug": "ipc-hfw7442h-z-x",
+   "url": "https://www.dahuasecurity.com/products/network-products/network-cameras/wizmind-7-series/ir-series/ipc-hfw7442h-z-x",
+   "title": "IPC-HFW7442H-Z-X",
+   "specs": [
+    [
+     "Image Sensor",
+     "1/1.8\" CMOS"
+    ],
+    [
+     "Max. Resolution",
+     "2688 (H) × 1520 (V)"
+    ],
+    [
+     "ROM",
+     "8 GB"
+    ],
+    [
+     "RAM",
+     "4 GB"
+    ],
+    [
+     "Scanning System",
+     "Progressive"
+    ],
+    [
+     "Electronic Shutter Speed",
+     "Auto/Manual 1/3 s–1/100,000 s"
+    ],
+    [
+     "Min. Illumination",
+     "0.0005 lux@F1.2 (Color, 30 IRE) 0.0002 lux@F1.2 (B/W, 30 IRE) 0 lux (Illuminator on)"
+    ],
+    [
+     "S/N Ratio",
+     ">56dB"
+    ],
+    [
+     "Illumination Distance",
+     "Up to 60 m (196.85 ft) (IR LED)"
+    ],
+    [
+     "Illuminator On/Off Control",
+     "Auto"
+    ],
+    [
+     "Illuminator Number",
+     "4 (IR LED)"
+    ],
+    [
+     "Angle Adjustment",
+     "Pan: 0-360° Tilt: 0-90° Rotation: 0-360°"
+    ],
+    [
+     "Lens Type",
+     "Motorized vari-focal"
+    ],
+    [
+     "Lens Mount",
+     "φ16"
+    ]
+   ],
+   "img": "dh_ipc-hfw7442h-z-x.png"
+  },
+  {
+   "cat": "surveillance",
+   "slug": "ipc-hum4431s-l5=s3",
+   "url": "https://www.dahuasecurity.com/products/network-products/network-cameras/special-series/covert-pinhole-series/4-mp/ipc-hum4431s-l5=s3",
+   "title": "IPC-HUM4431S-L5 4MP Fixed-focal Pinhole Network Camera",
+   "specs": [
+    [
+     "Image Sensor",
+     "1/3\" CMOS"
+    ],
+    [
+     "Max. Resolution",
+     "2688 (H) × 1520 (V)"
+    ],
+    [
+     "ROM",
+     "128 MB"
+    ],
+    [
+     "RAM",
+     "128 MB"
+    ],
+    [
+     "Scanning System",
+     "Progressive"
+    ],
+    [
+     "Electronic Shutter Speed",
+     "Auto/Manual 1/3 s–1/100,000 s"
+    ],
+    [
+     "Min. Illumination",
+     "0.01 lux@F1.6 (Color, 30 IRE) 0.001 lux@F1.6 (B/W, 30 IRE)"
+    ],
+    [
+     "S/N Ratio",
+     ">56 dB"
+    ],
+    [
+     "Lens Type",
+     "Fixed-focal"
+    ],
+    [
+     "Lens Mount",
+     "M12"
+    ],
+    [
+     "Focal Length",
+     "2.0 mm; 2.8 mm; 3.6 mm; 8 mm"
+    ],
+    [
+     "Max. Aperture",
+     "F1.6"
+    ],
+    [
+     "Field of View",
+     "L5-2.0 mm: Horizontal: 129°; Vertical: 69°; Diagonal: 154° L5-2.8 mm: Horizontal: 95°; Vertical: 52°; Diagonal: 114° L5-3.6 mm: Horizontal: 78°; Vertical: 41°; Diagonal: 94° L5-8 mm: Horizontal: 40°; Vertical: 23°; Diagonal: 45°"
+    ],
+    [
+     "Iris Control",
+     "Fixed"
+    ]
+   ],
+   "img": "dh_ipc-hum4431s-l5=s3.png"
+  },
+  {
+   "cat": "surveillance",
+   "slug": "nvr5208-ei",
+   "url": "https://www.dahuasecurity.com/products/network-products/network-recorders/wizsense-series/nvr-5-ei-series/nvr5208-ei",
+   "title": "Dahua NVR5208-EI 8-Channel 1U Network Video Recorder",
+   "specs": [
+    [
+     "Main Processor",
+     "Industrial-grade processor"
+    ],
+    [
+     "Operating System",
+     "Embedded Linux"
+    ],
+    [
+     "Operating Interface",
+     "Web, Local GUI"
+    ],
+    [
+     "AI by Recorder",
+     "Face detection; face recognition; perimeter protection; SMD Plus"
+    ],
+    [
+     "AI by Camera",
+     "Face detection; face recognition; video metadata (human, motor vehicles, and non-motor vehicles); perimeter protection; SMD; stereo analysis; crowd distribution; people counting; ANPR; vehicle density; heat map; PPE detection; smart object detection; smart sound detection"
+    ],
+    [
+     "AcuPick Performance of AI by Camera (Number of Channels)",
+     "Max. 8-channel, 1 combined event per channel/s"
+    ],
+    [
+     "Perimeter Performance AI by Recorder (Number of Channels)",
+     "4 channels, 10 IVS rules for each channel"
+    ],
+    [
+     "Perimeter Performance of AI by Camera (Number of Channels)",
+     "All channels (8 targets/s)"
+    ],
+    [
+     "Face Attributes",
+     "Gender; age group; glasses; expressions; face mask; beard"
+    ]
+   ],
+   "img": "dh_nvr5208-ei.png"
+  },
+  {
+   "cat": "surveillance",
+   "slug": "nvr5464-ei",
+   "url": "https://www.dahuasecurity.com/products/network-products/network-recorders/wizsense-series/nvr-5-ei-series/nvr5464-ei",
+   "title": "Dahua NVR5464-EI 64CH 4HDD 1.5U Network Video Recorder",
+   "specs": [
+    [
+     "Main Processor {v.name} -->",
+     "Industrial-grade processor"
+    ],
+    [
+     "Operating System {v.name} -->",
+     "Embedded Linux"
+    ],
+    [
+     "Operating Interface {v.name} -->",
+     "Web, Local GUI"
+    ],
+    [
+     "AI by Recorder {v.name} -->",
+     "Face detection; face recognition; perimeter protection; SMD Plus"
+    ],
+    [
+     "AI by Camera {v.name} -->",
+     "Face detection; face recognition; video metadata (human, motor vehicles, and non-motor vehicles); perimeter protection; SMD Plus; stereo analysis; crowd distribution; people counting; ANPR; vehicle density; heat map"
+    ],
+    [
+     "AcuPick AI by Camera + Recorder {v.name} -->",
+     "Max. 32-channel, 1 combined event per channel/s"
+    ],
+    [
+     "Face Attributes {v.name} -->",
+     "Gender; age group; glasses; expressions; face mask; beard"
+    ],
+    [
+     "Face Database Capacity {v.name} -->",
+     "Up to 20 face databases with 20,000 images, with a total capacity of 2.5 G. Name, gender, birthday, address, credential type, credential No., countries & regions and state can be added to each face image."
+    ],
+    [
+     "SMD Plus by Recorder {v.name} -->",
+     "8 channels: Secondary filtering for human and motor vehicle , reducing false alarms caused by leaves, rain and lighting condition change"
+    ],
+    [
+     "SMD Plus by Camera {v.name} -->",
+     "All channels (32 targets/s)"
+    ],
+    [
+     "Human Attributes {v.name} -->",
+     "Top color, top type, bottom color, bottom type, hat, bag, age, gender and umbrella"
+    ],
+    [
+     "Motor Vehicle Attributes {v.name} -->",
+     "License plate, plate color, vehicle body, vehicle model, vehicle logo, calling, seatbelt, vehicle interior, vehicle registration location."
+    ],
+    [
+     "Non-motor Vehicle Attributes {v.name} -->",
+     "Vehicle model, vehicle color, number of persons, helmet."
+    ],
+    [
+     "ANPR by Camera (Number of Channels) {v.name} -->",
+     "All channels (8 targets/s)"
+    ]
+   ],
+   "img": "dh_nvr5464-ei.png"
+  },
+  {
+   "cat": "surveillance",
+   "slug": "nvr5864-ei2",
+   "url": "https://www.dahuasecurity.com/products/network-products/network-recorders/wizsense-series/nvr-5-ei2-series/nvr5864-ei2",
+   "title": "NVR5864-EI2 64CH 2U WizSense Network Video Recorder",
+   "specs": [
+    [
+     "Main Processor",
+     "Industrial-grade processor"
+    ],
+    [
+     "Operating System",
+     "Embedded Linux"
+    ],
+    [
+     "Operating Interface",
+     "Web, Local GUI"
+    ],
+    [
+     "AI by Recorder",
+     "Face detection; face recognition; video metadata (human, motor vehicles, and non-motor vehicles); perimeter protection; SMD Plus; AcuPick; WizSeek; Text-Defined Alarm"
+    ],
+    [
+     "AI by Camera",
+     "Face detection; face recognition; video metadata (human, motor vehicles, and non-motor vehicles); perimeter protection; SMD; stereo analysis; crowd distribution; people counting; ANPR; vehicle density; heat map; PPE detection; smart object detection; smart sound detection; AcuPick"
+    ],
+    [
+     "AcuPick Performance of AI by Recorder (Number of Channels)",
+     "4 channels"
+    ],
+    [
+     "AcuPick Performance of AI by Camera (Number of Channels)",
+     "All channels (32 targets/s)"
+    ],
+    [
+     "Performance",
+     "1. Compatible with cameras that support AcuPick/IVS/Metadata, it can meet full-channel WizSeek （Max 4 targets per sec） 2. Modeling capability: up to 345,600 targets per day"
+    ],
+    [
+     "Search Language",
+     "English;TradChinese;Italian;Spanish;Japanese;Russian;French;German;Portugal;Turkey;Poland;Romanian;Hungarian;Finnish;Korean;Dansk;Czechish;Bulgaria;Slovenia;Dutch;Greek;Ukrainian;Swedis;Serbian;Arabic;Thai;Hebrew;Norwegian;SpanishEU;Indonesian;PortugalBR;Vietnam;Cambodia"
+    ],
+    [
+     "Perimeter Performance AI by Recorder (Number of Channels)",
+     "8 channels, 10 IVS rules for each channel"
+    ],
+    [
+     "Perimeter Performance of AI by Camera (Number of Channels)",
+     "All channels (32 targets/s)"
+    ]
+   ],
+   "img": "dh_nvr5864-ei2.png"
+  },
+  {
+   "cat": "surveillance",
+   "slug": "nvr5216-16p-ei2",
+   "url": "https://www.dahuasecurity.com/products/network-products/network-recorders/wizsense-series/nvr-5-ei2-series/nvr5216-16p-ei2",
+   "title": "NVR5216-16P-EI2 16CH 16PoE WizSense Network Video Recorder",
+   "specs": [
+    [
+     "Main Processor",
+     "Industrial-grade processor"
+    ],
+    [
+     "Operating System",
+     "Embedded Linux"
+    ],
+    [
+     "Operating Interface",
+     "Web, Local GUI"
+    ],
+    [
+     "AI by Recorder",
+     "Face detection; face recognition; video metadata (human, motor vehicles, and non-motor vehicles); perimeter protection; SMD Plus; AcuPick; WizSeek; Text-Defined Alarm"
+    ],
+    [
+     "AI by Camera",
+     "Face detection; face recognition; video metadata (human, motor vehicles, and non-motor vehicles); perimeter protection; SMD; stereo analysis; crowd distribution; people counting; ANPR; vehicle density; heat map; PPE detection; smart object detection; smart sound detection; AcuPick"
+    ],
+    [
+     "AcuPick Performance of AI by Recorder (Number of Channels)",
+     "4 channels"
+    ],
+    [
+     "AcuPick Performance of AI by Camera (Number of Channels)",
+     "All channels (32 targets/s)"
+    ],
+    [
+     "Performance",
+     "1. Compatible with cameras that support AcuPick/IVS/Metadata, it can meet full-channel WizSeek （Max 4 targets per sec） 2. Modeling capability: up to 345,600 targets per day"
+    ],
+    [
+     "Search Language",
+     "English;TradChinese;Italian;Spanish;Japanese;Russian;French;German;Portugal;Turkey;Poland;Romanian;Hungarian;Finnish;Korean;Dansk;Czechish;Bulgaria;Slovenia;Dutch;Greek;Ukrainian;Swedis;Serbian;Arabic;Thai;Hebrew;Norwegian;SpanishEU;Indonesian;PortugalBR;Vietnam;Cambodia"
+    ],
+    [
+     "Perimeter Performance AI by Recorder (Number of Channels)",
+     "8 channels, 10 IVS rules for each channel"
+    ],
+    [
+     "Perimeter Performance of AI by Camera (Number of Channels)",
+     "All channels (32 targets/s)"
+    ]
+   ],
+   "img": "dh_nvr5216-16p-ei2.png"
+  },
+  {
+   "cat": "surveillance",
+   "slug": "nvr5216-ei",
+   "url": "https://www.dahuasecurity.com/products/network-products/network-recorders/wizsense-series/nvr-5-ei-series/nvr5216-ei",
+   "title": "Dahua NVR5216-EI 16-Channel 1U Network Video Recorder",
+   "specs": [
+    [
+     "Main Processor",
+     "Industrial-grade processor"
+    ],
+    [
+     "Operating System",
+     "Embedded Linux"
+    ],
+    [
+     "Operating Interface",
+     "Web, Local GUI"
+    ],
+    [
+     "AI by Recorder",
+     "Face detection; face recognition; perimeter protection; SMD Plus"
+    ],
+    [
+     "AI by Camera",
+     "Face detection; face recognition; video metadata (human, motor vehicles, and non-motor vehicles); perimeter protection; SMD; stereo analysis; crowd distribution; people counting; ANPR; vehicle density; heat map; PPE detection; smart object detection; smart sound detection"
+    ],
+    [
+     "AcuPick Performance of AI by Camera (Number of Channels)",
+     "Max. 16-channel, 1 combined event per channel/s"
+    ],
+    [
+     "Perimeter Performance AI by Recorder (Number of Channels)",
+     "4 channels, 10 IVS rules for each channel"
+    ],
+    [
+     "Perimeter Performance of AI by Camera (Number of Channels)",
+     "All channels (16 targets/s)"
+    ],
+    [
+     "Face Attributes",
+     "Gender; age group; glasses; expressions; face mask; beard"
+    ]
+   ],
+   "img": "dh_nvr5216-ei.png"
+  },
+  {
+   "cat": "surveillance",
+   "slug": "dhi-nvr5432-ei",
+   "url": "https://www.dahuasecurity.com/in/products/network-products/network-recorders/wizsense-series/nvr-5-ei-series/4hdd/dhi-nvr5432-ei",
+   "title": "NVR5432-EI",
+   "specs": [
+    [
+     "Main Processor",
+     "Industrial-grade processor"
+    ],
+    [
+     "Operating System",
+     "Embedded Linux"
+    ],
+    [
+     "Operating Interface",
+     "Web, Local GUI"
+    ],
+    [
+     "AI by Recorder",
+     "Face detection; face recognition; perimeter protection; SMD Plus"
+    ],
+    [
+     "AI by Camera",
+     "Face detection; face recognition; video metadata (human, motor vehicles, and non-motor vehicles); perimeter protection; SMD Plus; stereo analysis; crowd distribution; people counting; ANPR; vehicle density; heat map"
+    ],
+    [
+     "AcuPick AI by Camera + Recorder",
+     "Max. 16-channel, 1 combined event per channel/s"
+    ],
+    [
+     "Perimeter Performance AI by Recorder (Number of Channels)",
+     "4 channels, 10 IVS rules for each channel"
+    ],
+    [
+     "Perimeter Performance of AI by Camera (Number of Channels)",
+     "16 channels"
+    ],
+    [
+     "Face Attributes",
+     "Gender; age group; glasses; expressions; face mask; beard"
+    ],
+    [
+     "Face Database Capacity",
+     "Up to 20 face databases with 20,000 images, with a total capacity of 2.5 G. Name, gender, birthday, address, credential type, credential No., countries & regions and state can be added to each face image."
+    ],
+    [
+     "SMD Plus by Recorder",
+     "8 channels: Secondary filtering for human and motor vehicle , reducing false alarms caused by leaves, rain and lighting condition change"
+    ],
+    [
+     "SMD Plus by Camera",
+     "16 channels"
+    ],
+    [
+     "Metadata Performance of AI by Camera (Number of Channels)",
+     "8 channels"
+    ],
+    [
+     "Human Attributes",
+     "Top color, top type, bottom color, bottom type, hat, bag, age, gender and umbrella"
+    ]
+   ],
+   "img": "dh_dhi-nvr5432-ei.png"
+  }
+ ],
+ "huawei": [
+  {
+   "cat": "network-security",
+   "fam": "usg6500e",
+   "title": "HiSecEngine USG6500E Series | Huawei Enterprise",
+   "specs": [
+    [
+     "Model",
+     "USG6525E: USG6525E | USG6555E: USG6555E | USG6565E: USG6565E"
+    ],
+    [
+     "Fixed Interfaces",
+     "USG6525E: 2 x 10GE (SFP+) + 8 x GE Combo + 2 x GE WAN | USG6555E: 16×GE (RJ45)+ 8×GE Combo+ 2×10GE(SFP+)"
+    ],
+    [
+     "Product Model",
+     "1U"
+    ],
+    [
+     "Local Storage",
+     "USG6525E: Optional, SSD (M.2) card supported, 64 GB/240 GB | USG6555E: Optional, SSD (M.2) card supported, 240 GB | USG6565E: Optional SSD(1×2.5 inch)supported, 240GB, HDD1TB"
+    ],
+    [
+     "Integrated Protection",
+     "Provides firewall, VPN, intrusion prevention, antivirus, data leak prevention, bandwidth management, anti-DDoS, URL filtering, and anti-spam functions."
+    ],
+    [
+     "Application Identification and Control",
+     "Identifies more than 6,000 applications with the access control granularity to application functions, for example, distinguishing between WeChat text and voice. Combines application identification with intrusion detection, antivirus, and data filtering, improving detection performance and accuracy."
+    ],
+    [
+     "Bandwidth Management",
+     "Manages per-user and per-IP bandwidth in addition to identifying service applications to ensure the network access experience of key services and users. Control methods include limiting the maximum bandwidth, ensuring the minimum bandwidth, applying PBR, and changing application forwarding prioritie"
+    ],
+    [
+     "Intrusion Prevention",
+     "Obtains the latest threat information in a timely manner for accurate detection and defense against vulnerability-based attacks."
+    ],
+    [
+     "APT",
+     "Interworks with the local sandbox to detect and block malicious files. Encrypted traffic does not need to be decrypted. It can associate with the big data analysis platform HiSec NDR to detect threats in encrypted traffic. It proactively responds to malicious scanning behavior and associates with th"
+    ],
+    [
+     "Cloud Management Mode",
+     "Initiates authentication and registration to the cloud management platform to implement plug-and-play and simplify network creation and deployment. Remote service configuration management, device monitoring, and fault management are used to implement cloud-based management of mass devices."
+    ],
+    [
+     "Cloud Application Security Awareness",
+     "Controls enterprise cloud applications in a refined and differentiated manner to meet enterprises’ requirements for cloud application management."
+    ],
+    [
+     "Model",
+     "USG6510E: USG6510E | USG6530E: USG6530E"
+    ],
+    [
+     "Fixed Interfaces",
+     "USG6510E: 2 x GE (SFP) + 10 x GE | USG6530E: 2 x 10 GE (SFP+) + 10 x GE"
+    ],
+    [
+     "Product Model",
+     "Desktop"
+    ]
+   ],
+   "img": "hw_usg6500e.png"
+  },
+  {
+   "cat": "network-security",
+   "fam": "usg6500f",
+   "title": "HiSecEngine USG6500F Series AI Firewalls - Huawei Enterprise",
+   "specs": [
+    [
+     "Model",
+     "USG6525F: USG6525F | USG6555F: USG6555F | USG6565F: USG6565F"
+    ],
+    [
+     "Dimensions (W × D × H) mm",
+     "442 × 420 × 43.6"
+    ],
+    [
+     "Form Factor/Height",
+     "1 U"
+    ],
+    [
+     "Fixed Interface",
+     "USG6525F: 2*GE RJ45 + 8*GE COMBO + 2*10GE SFP+ | USG6555F: 16*GE RJ45 + 8*GE COMBO + 2*10GE SFP+"
+    ],
+    [
+     "Integrated protection",
+     "Integrates firewall, VPN, intrusion prevention, antivirus, bandwidth management, Anti-DDoS, URL filtering; provides a global configuration view; manages policies in a unified manner."
+    ],
+    [
+     "Application identification and control",
+     "Identifies over 6000 applications and supports the access control granularity down to application functions; combines application identification with intrusion detection, antivirus, and data filtering, improving detection performance and accuracy."
+    ],
+    [
+     "Intrusion prevention",
+     "Obtains the latest threat information in a timely manner for accurate detection and defense against vulnerability-based attacks. Supports coverage of tens of thousands of Common Vulnerabilities and Exposures (CVE). Detects malicious traffic, such as vulnerability attack traffic, botnets, remote cont"
+    ],
+    [
+     "Antivirus",
+     "Supports intelligent, heuristic antivirus engine that can detect hundreds of millions of virus variants. And supports the detection of files compressed in 100 layers."
+    ],
+    [
+     "Bandwidth management",
+     "Manages per-user and per-IP bandwidth based on service application identification, ensuring the network experience of key services and users. The management and control can be implemented by limiting the maximum bandwidth, guaranteeing the minimum bandwidth, and changing the application forwarding p"
+    ],
+    [
+     "URL filtering",
+     "Provides a URL category database with over 560 million URLs and accelerates access to specific categories of websites, improving access experience of high-priority websites. Supports DNS filtering, in which accessed web pages are filtered based on domain names. Supports the anti-phishing URL filter."
+    ],
+    [
+     "Intelligent uplink selection",
+     "Supports service-specific PBR and intelligent uplink selection based on multiple load balancing algorithms (for example, based on bandwidth ratio and link health status) in multi-egress scenarios."
+    ],
+    [
+     "Asset management",
+     "Provides asset-based threat visualization, which supports associating IPS and Antivirus threat logs with user assets and displaying asset risk assessment results."
+    ],
+    [
+     "Model",
+     "USG6510F-D: USG6510F-D | USG6530F-D: USG6530F-D | USG6560F-D: USG6560F-D"
+    ],
+    [
+     "Dimensions (W × D × H) mm",
+     "USG6510F-D: 250 x 210 x 43.6 | USG6530F-D: 320 x 220 x 43.6"
+    ]
+   ],
+   "img": "hw_usg6500f.png"
+  },
+  {
+   "cat": "network-security",
+   "fam": "usg6600f",
+   "title": "HiSecEngine USG6600F Series AI Firewalls - Huawei Enterprise",
+   "specs": [
+    [
+     "Parameters",
+     "USG6615F: USG6615F | USG6625F: USG6625F | USG6635F: USG6635F"
+    ],
+    [
+     "Fixed Interfaces",
+     "USG6615F: 8 x GE COMBO + 4 x GE (RJ45) + 4 x GE (SFP) + 6 x 10 GE (SFP+) | USG6625F: 8 x GE COMBO + 4 x GE (RJ45) + 4 x GE (SFP) + 6 x 10 GE (SFP+) | USG6635F: 8 x GE COMBO + 4 x GE (RJ45) + 10 x 10 GE (SFP+)"
+    ],
+    [
+     "Form Factor/Height",
+     "1U"
+    ],
+    [
+     "Integrated Protection",
+     "Provides firewall, VPN, intrusion prevention, antivirus, bandwidth management, anti-DDoS, URL filtering, and more."
+    ],
+    [
+     "Application Identification and Control",
+     "Identifies over 6000 applications and supports the access control granularity down to application functions. Combines application identification with intrusion detection, antivirus, and data filtering, improving detection performance and accuracy."
+    ],
+    [
+     "Intrusion Prevention and Web Protection",
+     "Rapidly obtains the latest threat information for accurate detection and defense against vulnerability-based attacks. The device can defend against web-specific attacks, including SQL injection and XSS attacks."
+    ],
+    [
+     "DDoS Attack Mitigation",
+     "Uses technologies such as source IP address detection, fingerprint detection, and dynamic traffic limiting to defend against over 10 common DDoS attacks and over 20 single-packet attacks, such as SYN flood, UDP flood, ICMP flood, HTTP flood, HTTPS flood, DNS flood, and SIP flood attacks, and support"
+    ],
+    [
+     "Antivirus",
+     "Supports intelligent antivirus engine that can detect hundreds of millions of virus variants."
+    ]
+   ],
+   "img": "hw_usg6600f.png"
+  },
+  {
+   "cat": "network-security",
+   "fam": "usg6700e",
+   "title": "USG6700E Series Next-Gen Firewall | Huawei Enterprise",
+   "specs": [
+    [
+     "Model",
+     "USG6712E: USG6712E | USG6716E: USG6716E"
+    ],
+    [
+     "Fixed Interfaces",
+     "2 x 100G (QSFP28) + 2 x 40G (QSFP+) + 20 x 10 GE (SFP+) + 2 x 10 GE (SFP+) HA + 1 x USB 3.0"
+    ],
+    [
+     "Product Model",
+     "1U"
+    ],
+    [
+     "Local Storage",
+     "Optional, SSD (1 x 2.5-inch) supported, 240 GB/HDD (1 x 2.5-inch) supported, 1 TB"
+    ],
+    [
+     "Integrated Protection",
+     "Provides firewall, VPN, intrusion prevention, antivirus, data leak prevention, bandwidth management, anti-DDoS, URL filtering, and anti-spam functions."
+    ],
+    [
+     "Application Identification and Control",
+     "Identifies more than 6,000 applications with the access control granularity to application functions, for example, distinguishing between WeChat text and voice. Combines application identification with intrusion detection, antivirus, and data filtering, improving detection performance and accuracy."
+    ],
+    [
+     "Bandwidth Management",
+     "Manages per-user and per-IP bandwidth in addition to identifying service applications to ensure the network access experience of key services and users. Control methods include limiting the maximum bandwidth, ensuring the minimum bandwidth, applying PBR, and changing application forwarding prioritie"
+    ],
+    [
+     "Intrusion Prevention",
+     "Obtains the latest threat information in a timely manner for accurate detection and defense against vulnerability-based attacks."
+    ],
+    [
+     "APT",
+     "Collaborates with the local sandbox to detect and block malicious files. Supports the flow probe information collection function to collect traffic information and send the collected information to the Cybersecurity Intelligence System (HiSec NDR) for analysis, evaluation, and identification of thre"
+    ],
+    [
+     "Cloud Management Mode",
+     "Initiates authentication and registration to the cloud management platform to implement plug-and-play and simplify network creation and deployment. Remote service configuration management, device monitoring, and fault management are used to implement cloud-based management of mass devices."
+    ],
+    [
+     "Cloud Application Security Awareness",
+     "Controls enterprise cloud applications in a refined and differentiated manner to meet enterprises’ requirements for cloud application management."
+    ]
+   ],
+   "img": "hw_usg6700e.png"
+  },
+  {
+   "cat": "network-security",
+   "fam": "ekit-usg6000e-s03",
+   "title": "HUAWEI eKit USG6000E-S03-AC Host",
+   "specs": [
+    [
+     "Reference Number of Subscribers",
+     "400"
+    ],
+    [
+     "Firewall Throughput IPv4(1518/512/64-byte, UDP)",
+     "5/5/3 Gbit/s"
+    ],
+    [
+     "Latency",
+     "8us"
+    ],
+    [
+     "Maximum number of concurrent connections(HTTP1.1)",
+     "500,000"
+    ],
+    [
+     "Number of new connections per second (HTTP1.1)",
+     "30000"
+    ],
+    [
+     "FW + SA Throughput (HTTP 100 KB pages)",
+     "1.6 Gbit/s"
+    ],
+    [
+     "FW + SA + IPS + Antivirus Throughput(Realworld)",
+     "650 Mbit/s"
+    ],
+    [
+     "IPSecThroughput (AES-256 + SHA256, 1420-byte)",
+     "3 Gbps"
+    ],
+    [
+     "Number of IPsec VPN tunnels",
+     "2000"
+    ],
+    [
+     "SSL VPN Throughput",
+     "300 Mbit/s"
+    ],
+    [
+     "Number of concurrent SSL VPN users (Default/Maximum)",
+     "100/500"
+    ],
+    [
+     "Maximum security policy",
+     "3000"
+    ],
+    [
+     "Virtual Firewall",
+     "20"
+    ],
+    [
+     "Fixed interface",
+     "2*10GE(SFP+) +10*GE+1*console+1*USB+SD card"
+    ]
+   ],
+   "img": "hw_ekit-usg6000e-s03.png"
+  },
+  {
+   "cat": "network-security",
+   "fam": "ekit-usg6000e-s13",
+   "title": "HUAWEI eKit USG6000E-S13-AC Host",
+   "specs": [
+    [
+     "Reference Number of Subscribers",
+     "700"
+    ],
+    [
+     "Firewall Throughput IPv4(1518/512/64-byte, UDP)",
+     "5/5/4 Gbit/s"
+    ],
+    [
+     "Latency",
+     "8us"
+    ],
+    [
+     "Maximum number of concurrent connections(HTTP1.1)",
+     "3500,000"
+    ],
+    [
+     "Number of new connections per second (HTTP1.1)",
+     "80000"
+    ],
+    [
+     "FW + SA Throughput (HTTP 100 KB pages)",
+     "3 Gbit/s"
+    ],
+    [
+     "FW + SA + IPS+ Antivirus Throughput Throughput(Real-world)",
+     "1.2 Gbit/s"
+    ],
+    [
+     "IPSecThroughput (AES-256 + SHA256, 1420-byte)",
+     "3 Gbps"
+    ],
+    [
+     "Number of IPsec VPN tunnels",
+     "4000"
+    ],
+    [
+     "SSL VPN Throughput",
+     "300 Mbit/s"
+    ],
+    [
+     "Number of concurrent SSL VPN users (Default/Maximum)",
+     "100/900"
+    ],
+    [
+     "Maximum security policy",
+     "15000"
+    ],
+    [
+     "Virtual Firewall",
+     "100"
+    ],
+    [
+     "Fixed interface",
+     "2*10GE(SFP+) +8*GE Combo+2*GE+1*MGMT+1*console+2*USB+SSD M.2"
+    ]
+   ],
+   "img": "hw_ekit-usg6000e-s13.png"
+  }
+ ],
+ "quantum": [
+  {
+   "cat": "tape-library",
+   "slug": "superloader-3",
+   "title": "Quantum SuperLoader 3 Tape Autoloader",
+   "specs": [
+    [
+     "Scalability / Density",
+     "Highest scalability of autoloaders"
+    ],
+    [
+     "Slot Capacity",
+     "8-16"
+    ],
+    [
+     "Capacity-on-Demand (CoD)",
+     "8 or 16"
+    ],
+    [
+     "Tape Drive Type and Capacity",
+     "1 Half-Height Tape Drive"
+    ],
+    [
+     "80 Plus Efficiency Rating",
+     "Not Rated"
+    ]
+   ],
+   "img": "q_superloader-3.jpg",
+   "intro": "Manage Data Growth Reduce Storage Costs Prepare Data for AI Protect Critical Data Secure Data from Ransomware Process & Analyze Video Industries Education Energy US Federal Financial Services Gaming & Hospitality Government Life Science and Research Manufacturing Media & Entertainment Retail Hyperscale Cloud Providers Managed Service Providers Products & Services Products Autonomous Data Management StorNext File System ActiveScale Object Storage Unified Surveillance Platform Network Video Recording Servers Scalar Tape Libraries DXi Backup Appliances LTO Tape Drives LTO Media CatDV Media Asset Management Cloud-Based Analytics Professional Services Managed Services Resources Customer Success Stories White Papers, eBooks & More Webinars Video Gallery Events & Tradeshows Support Submit a Ticket Stand Alone Drive Requests LTO Media Warranty Services Product Registration Documentation Compatib"
+  },
+  {
+   "cat": "tape-library",
+   "slug": "scalar-i3",
+   "title": "Quantum Scalar i3 Tape Library",
+   "specs": [
+    [
+     "Scalability / Density",
+     "Best slot density and slot capacity in class"
+    ],
+    [
+     "Slot Capacity",
+     "25-800"
+    ],
+    [
+     "Capacity-on-Demand (CoD)",
+     "25 - slot increments"
+    ],
+    [
+     "Tape Drive Type and Capacity",
+     "1-24 Half-Height Tape Drives"
+    ],
+    [
+     "80 Plus Efficiency Rating",
+     "Gold"
+    ]
+   ],
+   "img": "q_scalar-i3.jpg",
+   "intro": "Manage Data Growth Reduce Storage Costs Prepare Data for AI Protect Critical Data Secure Data from Ransomware Process & Analyze Video Industries Education Energy US Federal Financial Services Gaming & Hospitality Government Life Science and Research Manufacturing Media & Entertainment Retail Hyperscale Cloud Providers Managed Service Providers Products & Services Products Autonomous Data Management StorNext File System ActiveScale Object Storage Unified Surveillance Platform Network Video Recording Servers Scalar Tape Libraries DXi Backup Appliances LTO Tape Drives LTO Media CatDV Media Asset Management Cloud-Based Analytics Professional Services Managed Services Resources Customer Success Stories White Papers, eBooks & More Webinars Video Gallery Events & Tradeshows Support Submit a Ticket Stand Alone Drive Requests LTO Media Warranty Services Product Registration Documentation Compatib"
+  },
+  {
+   "cat": "tape-library",
+   "slug": "scalar-i6",
+   "title": "Quantum Scalar i6 Tape Library",
+   "specs": [
+    [
+     "Scalability / Density",
+     "Best slot density and slot capacity in class"
+    ],
+    [
+     "Slot Capacity",
+     "50-800"
+    ],
+    [
+     "Capacity-on-Demand (CoD)",
+     "25 - slot increments"
+    ],
+    [
+     "Tape Drive Type and Capacity",
+     "1-24 Half-Height Tape Drives"
+    ],
+    [
+     "80 Plus Efficiency Rating",
+     "Gold"
+    ]
+   ],
+   "img": "q_scalar-i6.jpg",
+   "intro": "Manage Data Growth Reduce Storage Costs Prepare Data for AI Protect Critical Data Secure Data from Ransomware Process & Analyze Video Industries Education Energy US Federal Financial Services Gaming & Hospitality Government Life Science and Research Manufacturing Media & Entertainment Retail Hyperscale Cloud Providers Managed Service Providers Products & Services Products Autonomous Data Management StorNext File System ActiveScale Object Storage Unified Surveillance Platform Network Video Recording Servers Scalar Tape Libraries DXi Backup Appliances LTO Tape Drives LTO Media CatDV Media Asset Management Cloud-Based Analytics Professional Services Managed Services Resources Customer Success Stories White Papers, eBooks & More Webinars Video Gallery Events & Tradeshows Support Submit a Ticket Stand Alone Drive Requests LTO Media Warranty Services Product Registration Documentation Compatib"
+  },
+  {
+   "cat": "tape-library",
+   "slug": "scalar-i6000",
+   "title": "Quantum Scalar i6000 Tape Library",
+   "specs": [
+    [
+     "Scalability / Density",
+     "Competitive density and scalability"
+    ],
+    [
+     "Slot Capacity",
+     "100-14,100"
+    ],
+    [
+     "Capacity-on-Demand (CoD)",
+     "100-slot increments"
+    ],
+    [
+     "Tape Drive Type and Capacity",
+     "1-192 Full-Height Tape Drives"
+    ],
+    [
+     "80 Plus Efficiency Rating",
+     "Gold"
+    ]
+   ],
+   "img": "q_scalar-i6000.jpg",
+   "intro": "Manage Data Growth Reduce Storage Costs Prepare Data for AI Protect Critical Data Secure Data from Ransomware Process & Analyze Video Industries Education Energy US Federal Financial Services Gaming & Hospitality Government Life Science and Research Manufacturing Media & Entertainment Retail Hyperscale Cloud Providers Managed Service Providers Products & Services Products Autonomous Data Management StorNext File System ActiveScale Object Storage Unified Surveillance Platform Network Video Recording Servers Scalar Tape Libraries DXi Backup Appliances LTO Tape Drives LTO Media CatDV Media Asset Management Cloud-Based Analytics Professional Services Managed Services Resources Customer Success Stories White Papers, eBooks & More Webinars Video Gallery Events & Tradeshows Support Submit a Ticket Stand Alone Drive Requests LTO Media Warranty Services Product Registration Documentation Compatib"
+  },
+  {
+   "cat": "tape-library",
+   "slug": "scalar-i7-raptor",
+   "title": "Quantum Scalar i7 RAPTOR Tape Library",
+   "specs": [
+    [
+     "Scalability / Density",
+     "Best slot density and single cabinet slot capacity in industry"
+    ],
+    [
+     "Slot Capacity",
+     "100-2,016"
+    ],
+    [
+     "Capacity-on-Demand (CoD)",
+     "100-slot increments"
+    ],
+    [
+     "Tape Drive Type and Capacity",
+     "1-20 Full-Height Tape Drives"
+    ],
+    [
+     "80 Plus Efficiency Rating",
+     "Titanium"
+    ]
+   ],
+   "img": "q_scalar-i7-raptor.jpg",
+   "intro": "Manage Data Growth Reduce Storage Costs Prepare Data for AI Protect Critical Data Secure Data from Ransomware Process & Analyze Video Industries Education Energy US Federal Financial Services Gaming & Hospitality Government Life Science and Research Manufacturing Media & Entertainment Retail Hyperscale Cloud Providers Managed Service Providers Products & Services Products Autonomous Data Management StorNext File System ActiveScale Object Storage Unified Surveillance Platform Network Video Recording Servers Scalar Tape Libraries DXi Backup Appliances LTO Tape Drives LTO Media CatDV Media Asset Management Cloud-Based Analytics Professional Services Managed Services Resources Customer Success Stories White Papers, eBooks & More Webinars Video Gallery Events & Tradeshows Support Submit a Ticket Stand Alone Drive Requests LTO Media Warranty Services Product Registration Documentation Compatib"
+  }
+ ]
+}

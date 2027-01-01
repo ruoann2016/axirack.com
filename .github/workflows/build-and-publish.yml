@@ -1,0 +1,267 @@
+name: Axirack 重建 · 审计 · 收录 · 发布
+
+# ============================================================================
+# 流水线：内容/数据更新 → 自动重建 → audit → gen-llms → sitemap → IndexNow
+#         → 提交产物回 main → Cloudflare 自动重建发布
+#
+# 仓库布局说明（重要）：
+#   本仓库的**仓库根目录就是站点根目录**（GitHub Pages 以仓库根为发布目录），
+#   所以 index.html / products/ / assets/ / ru/ / fa/ 都在根下。
+#   而 tools/rebuild.py 约定 ROOT/site 是站点目录，因此 CI 会先搭一个
+#   构建工作区：$BUILD_DIR/{tools,ref,site}，其中 site/ 是仓库根的镜像。
+#
+# 安全约束：
+#   · 全流程不出现任何明文 PAT / token，push 用 GITHUB_TOKEN（contents: write）；
+#   · IndexNow key 只从 secrets.INDEXNOW_KEY 读，缺省回落到公开验证 key
+#     01999dcebdb745b3（IndexNow key 本就是公开验证值，不是密码）；
+#   · 仓库里不写入任何密钥文件，key 文件只有公开的 key 文本。
+# ============================================================================
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'tools/**'
+      - 'ref/**'
+      - '.github/**'
+      - 'requirements.txt'
+      - '**/*.html'
+      - 'assets/**'
+      - 'sitemap.xml'
+      - 'llms.txt'
+      - 'llms-full.txt'
+      - 'robots.txt'
+      - 'ai-robots.txt'
+  schedule:
+    # 每日 UTC 03:17（北京时间 11:17）
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+    inputs:
+      rebuild:
+        description: '是否全量重建（false = 只刷新审计与收录推送）'
+        type: boolean
+        default: true
+      publish:
+        description: '是否把产物提交并推回 main（触发 Cloudflare 发布）'
+        type: boolean
+        default: true
+      indexnow:
+        description: '是否推送 IndexNow'
+        type: boolean
+        default: true
+
+# 同一时间只跑一条流水线，避免并发写同一个分支
+concurrency:
+  group: axirack-build-publish
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: 重建 · 审计 · 收录 · 发布
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      BUILD_DIR: ${{ runner.temp }}/axirack-build
+      PYTHON_VERSION: '3.11'
+      # IndexNow 公开验证 key（非机密）：缺省值，将来换 key 只需在
+      # Repository secrets 里加一个同名 secret，不必改代码
+      INDEXNOW_PUBLIC_KEY: '01999dcebdb745b3'
+    steps:
+      # ------------------------------------------------------------------
+      - name: 检出仓库（完整历史）
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: true
+
+      - name: 安装 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+
+      - name: 安装依赖
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      # ------------------------------------------------------------------
+      - name: 准备构建工作区（仓库根 = 站点根）
+        run: |
+          set -euo pipefail
+          rm -rf "$BUILD_DIR"
+          mkdir -p "$BUILD_DIR/site"
+          # 站点产物 = 仓库根（排除仓库自身的工程目录）
+          rsync -a \
+                --exclude='.git/' --exclude='.github/' \
+                --exclude='tools/' --exclude='ref/' \
+                "$GITHUB_WORKSPACE/" "$BUILD_DIR/site/"
+          # 构建工具与 ref 元数据（不含原始爬取大图，CI 用镜像方式补齐）
+          cp -a "$GITHUB_WORKSPACE/tools" "$BUILD_DIR/tools"
+          cp -a "$GITHUB_WORKSPACE/ref"    "$BUILD_DIR/ref"
+          echo "工作区：$BUILD_DIR"
+          du -sh "$BUILD_DIR/site" "$BUILD_DIR/ref"
+
+      - name: 重建站点（ci_build 适配器 → 唯一入口 tools/rebuild.py）
+        if: ${{ inputs.rebuild != false }}
+        working-directory: ${{ env.BUILD_DIR }}
+        run: |
+          python tools/ci_build.py
+
+      # ------------------------------------------------------------------
+      - name: SEO/GEO 全站审计（BLOCK > 0 即中止，坏产物不上线）
+        working-directory: ${{ env.BUILD_DIR }}
+        run: |
+          mkdir -p ref/seo-geo/reports
+          python tools/seo_geo_automation.py --site-dir "$BUILD_DIR/site" \
+            audit --out-json ref/seo-geo/reports/audit-ci.json
+
+      - name: GEO 体检（只读，失败不阻断发布）
+        continue-on-error: true
+        working-directory: ${{ env.BUILD_DIR }}
+        run: python tools/seo_geo_automation.py --site-dir "$BUILD_DIR/site" geo-check
+
+      - name: 刷新 llms.txt / llms-full.txt / ai-robots.txt
+        working-directory: ${{ env.BUILD_DIR }}
+        run: python tools/seo_geo_automation.py --site-dir "$BUILD_DIR/site" gen-llms --update-robots
+
+      - name: 校验并重写 sitemap.xml
+        working-directory: ${{ env.BUILD_DIR }}
+        run: python tools/seo_geo_automation.py --site-dir "$BUILD_DIR/site" sitemap --force
+
+      - name: sitemap lastmod 保护（URL 集合未变则还原已提交版本）
+        working-directory: ${{ env.BUILD_DIR }}
+        run: |
+          python tools/ci_sitemap_guard.py \
+            --site "$BUILD_DIR/site" --committed "$GITHUB_WORKSPACE/sitemap.xml"
+
+      # ------------------------------------------------------------------
+      - name: 同步产物回仓库工作区
+        if: ${{ inputs.publish != false }}
+        run: |
+          set -euo pipefail
+          rsync -a --delete \
+                --exclude='.git/' --exclude='.github/' \
+                --exclude='tools/' --exclude='ref/' \
+                "$BUILD_DIR/site/" "$GITHUB_WORKSPACE/"
+          git -C "$GITHUB_WORKSPACE" status --porcelain | head -40
+
+      - name: 提交并推送产物
+        id: publish
+        if: ${{ inputs.publish != false }}
+        run: |
+          set -euo pipefail
+          cd "$GITHUB_WORKSPACE"
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          # 只有 sitemap.xml 变化 = 本次没有实质内容变更 → 不提交、不触发 Cloudflare 重建
+          CHANGED=$(git diff --cached --name-only | grep -v '^sitemap.xml$' || true)
+          if [ -z "$CHANGED" ]; then
+            git reset --quiet
+            echo "无实质变更（仅 sitemap lastmod 差异），不提交、不发布。"
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git commit -m "ci: 重建站点产物 [skip ci]"
+          git pull --rebase --autostash origin main || true
+          git push origin HEAD:main
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      # ------------------------------------------------------------------
+      # 顺序铁律：发布 → 等 key 文件可访问 → 才推送 IndexNow
+      # key 文件没上线时推送会被服务端判校验失败。
+      #
+      # 变更集语义（**关键**）：
+      #   推送集合 = 本次「发布提交」里真正改动过的 HTML 对应的 URL，
+      #   由 git diff 得出（--from-git HEAD~1），**不是** mtime。
+      #   原因：actions/checkout 会把所有文件的 mtime 刷成 checkout 时刻，
+      #   而 --since-last / --hours 依赖 mtime → 会退化成 4692 条全站推送，
+      #   把 IndexNow 变成「每日全站重抓」的噪音。
+      #   只有 inputs.publish != false 且真的产生了提交时才会走到这里。
+      - name: 等待 IndexNow key 文件上线
+        id: keywait
+        if: ${{ inputs.indexnow != false && steps.publish.outputs.changed == 'true' }}
+        run: |
+          KEY_URL="https://axirack.com/${{ env.INDEXNOW_PUBLIC_KEY }}.txt"
+          for i in $(seq 1 30); do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "$KEY_URL" || echo 000)
+            if [ "$code" = "200" ]; then
+              echo "key 文件已上线（第 ${i} 次探测）"
+              echo "key_online=true" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            echo "  探测 ${i}: HTTP $code（Cloudflare 重建中）"
+            sleep 10
+          done
+          echo "::warning::key 文件 5 分钟内未上线，跳过本次 IndexNow 推送"
+          echo "key_online=false" >> "$GITHUB_OUTPUT"
+
+      - name: 列出本次发布实际变更的 URL（可观测）
+        id: changed
+        if: ${{ inputs.indexnow != false && steps.publish.outputs.changed == 'true' }}
+        run: |
+          set -euo pipefail
+          cd "$GITHUB_WORKSPACE"
+          git diff --name-only HEAD~1 HEAD -- '*.html' > "$RUNNER_TEMP/changed_html.txt" || true
+          COUNT=$(grep -c '\.html$' "$RUNNER_TEMP/changed_html.txt" 2>/dev/null || echo 0)
+          echo "本次发布改动的 HTML 文件数：$COUNT"
+          head -20 "$RUNNER_TEMP/changed_html.txt" || true
+          echo "count=$COUNT" >> "$GITHUB_OUTPUT"
+
+      - name: IndexNow 批量推送（只推本次实际变更的 URL）
+        id: indexnow
+        if: ${{ inputs.indexnow != false && steps.publish.outputs.changed == 'true' && steps.keywait.outputs.key_online == 'true' }}
+        continue-on-error: true
+        working-directory: ${{ env.BUILD_DIR }}
+        env:
+          # secret 优先；没有 secret 时回落到公开验证 key
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY || env.INDEXNOW_PUBLIC_KEY }}
+          INDEXNOW_KEY_FILE: ${{ env.BUILD_DIR }}/site/${{ env.INDEXNOW_PUBLIC_KEY }}.txt
+        run: |
+          # --from-git：变更集来自 git diff（HEAD~1..HEAD = 刚才那次发布提交），
+          # 与 checkout 后的 mtime 无关。仓库根 == 站点根，所以路径即 URL 路径。
+          # 注意：--site-dir 是**全局参数**，必须写在子命令 indexnow 之前。
+          # 变更集为空时工具会直接 [SKIP]，不会发任何请求。
+          # IndexNow 限流/抖动是常态 → 失败重试 2 次（间隔 60s），仍失败不阻断发布。
+          for attempt in 1 2 3; do
+            echo "::group::IndexNow 推送（第 ${attempt}/3 次尝试）"
+            if python tools/seo_geo_automation.py --site-dir "$BUILD_DIR/site" indexnow \
+                 --from-git HEAD~1 \
+                 --git-root "$GITHUB_WORKSPACE"; then
+              echo "::endgroup::"
+              echo "pushed=true" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            echo "::endgroup::"
+            echo "::warning::第 ${attempt} 次 IndexNow 推送失败，60 秒后重试"
+            [ "$attempt" = "3" ] || sleep 60
+          done
+          echo "pushed=false" >> "$GITHUB_OUTPUT"
+          exit 0
+
+      # ------------------------------------------------------------------
+      - name: 上传审计报告
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: seo-geo-reports
+          path: |
+            ${{ env.BUILD_DIR }}/ref/seo-geo/reports/
+          if-no-files-found: ignore
+          retention-days: 30
+
+      - name: 发布摘要
+        if: always()
+        run: |
+          {
+            echo "### Axirack CI 结果"
+            echo ""
+            echo "- 提交产物：${{ steps.publish.outputs.changed || 'skipped' }}"
+            echo "- 本次变更 HTML 数：${{ steps.changed.outputs.count || '0' }}"
+            echo "- key 文件上线：${{ steps.keywait.outputs.key_online || 'n/a' }}"
+            echo "- IndexNow：${{ steps.indexnow.outcome || 'skipped' }}（推送结果：${{ steps.indexnow.outputs.pushed || 'n/a' }}）"
+          } >> "$GITHUB_STEP_SUMMARY"

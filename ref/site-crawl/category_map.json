@@ -1,0 +1,152 @@
+{
+ "cat_names": {
+  "supplier-4818873-thinksystem-server": "ThinkSystem Server manufacturer from China",
+  "supplier-4818892-dell-server": "Dell Server manufacturer from China",
+  "supplier-4825006-product-accessories": "Product Accessories manufacturer from China",
+  "supplier-4825761-hpe-server": "HPE server manufacturer from China",
+  "supplier-4832482-server": "Server manufacturer from China",
+  "supplier-4832483-storage": "Storage manufacturer from China",
+  "supplier-4832484-netapp-storage": "Netapp Storage manufacturer from China",
+  "supplier-4832485-dell-storage": "supplier-4832485-dell-storage.html",
+  "supplier-4832486-thinksystem-storage": "ThinkSystem Storage manufacturer from China",
+  "supplier-4832487-supermicro-server": "Supermicro Server manufacturer from China",
+  "supplier-4832488-xfusion-server": "Xfusion Server manufacturer from China",
+  "supplier-4832489-switch": "supplier-4832489-switch.html",
+  "supplier-4832490-cisco-switch": "supplier-4832490-cisco-switch.html",
+  "supplier-4832491-huawei-switch": "supplier-4832491-huawei-switch.html",
+  "supplier-4832492-brocade-switch": "supplier-4832492-brocade-switch.html",
+  "supplier-4832788-ibm-storage": "IBM Storage manufacturer from China",
+  "supplier-4832792-roycom-server": "supplier-4832792-roycom-server.html",
+  "supplier-4832805-ruijie-switch": "supplier-4832805-ruijie-switch.html",
+  "supplier-4832807-aff-a-series": "AFF A-Series manufacturer from China",
+  "supplier-4832810-fas-series": "FAS Series manufacturer from China",
+  "supplier-4894184-gooxi-server": "Gooxi Server manufacturer from China"
+ },
+ "cat_map": {
+  "sale-55154738-thinksystem-sr680a-v4-gpu-server.html": [
+   "supplier-4818873-thinksystem-server",
+   "supplier-4832482-server",
+   "supplier-4832483-storage",
+   "supplier-4832484-netapp-storage"
+  ],
+  "sale-55154526-thinksystem-sr650-v4-2u-rack-server.html": [
+   "supplier-4818873-thinksystem-server",
+   "supplier-4832482-server"
+  ],
+  "sale-55154627-thinksystem-sr665-v3-rack-server-amd-server.html": [
+   "supplier-4818873-thinksystem-server",
+   "supplier-4832482-server"
+  ],
+  "sale-54809865-sr635-v3-1u-server-1-socket-support-customize.html": [
+   "supplier-4818873-thinksystem-server",
+   "supplier-4832482-server"
+  ],
+  "sale-54907107-sr645-v3-2-socket-1u-server-support-customize.html": [
+   "supplier-4818873-thinksystem-server",
+   "supplier-4832482-server"
+  ],
+  "sale-54809796-sr630-v4-1u-server-2-socket-support-customize.html": [
+   "supplier-4818873-thinksystem-server",
+   "supplier-4832482-server"
+  ],
+  "sale-54928425-poweredge-r760-2-socket-2u-rack-server-2-x-5th-generation-intel-xeon-scalable-processor-32-x-256-gb-.html": [
+   "supplier-4818892-dell-server"
+  ],
+  "sale-54928524-poweredge-r670-is-a-1u-two-socket-rack-server.html": [
+   "supplier-4818892-dell-server"
+  ],
+  "sale-54928316-poweredge-r770-2u-2-x-intel-xeon-6-6700p-6500p-6700e-processors-32-x-256-gb-ddr5-8tb.html": [
+   "supplier-4818892-dell-server"
+  ],
+  "sale-54130182-for-hpe-sas-15-36t-7-68t-3-84t-1643-1643a-pm1633a-ssd-850333-p15848-p02763-ssd-p08736-001-p02435-001.html": [
+   "supplier-4825006-product-accessories"
+  ],
+  "sale-54130186-for-hpe-u-3-1-92t-3-84t-7-68t-nvme-ssd-kcm6xrul7t68-p21840-004-kcm6xrul3t84-p21840-003-kcm6xrul1t92-.html": [
+   "supplier-4825006-product-accessories"
+  ],
+  "sale-54130185-for-872481-b21-872483-008-872738-001-server-hard-drive-1-8t-sas-10k-12gb.html": [
+   "supplier-4825006-product-accessories"
+  ],
+  "sale-54130184-for-hpe-u-3-800g-1-6t-3-2t-6-4t-pm1735-nvme-p22266-002-p16497-b21-p22266-003-p22266-004-ssd.html": [
+   "supplier-4825006-product-accessories"
+  ],
+  "sale-54130183-for-hpe-u-3-cm6-12-8t-3-84tb-3-2tb-kcm6xrul3t84-p21840-003-kcm6xvul3t20-p21841-003-kcm6xvul12t8-p218.html": [
+   "supplier-4825006-product-accessories"
+  ],
+  "sale-54130167-0f4jxt-st8000nm012a-8tb-sata-7-2k-enterprise-grade-server-hard-drives.html": [
+   "supplier-4825006-product-accessories"
+  ],
+  "sale-54130166-0rwr8f-01d0f5-2-4tb-sas-st2400mm0159-2-5inch-10k-hard-drives.html": [
+   "supplier-4825006-product-accessories"
+  ],
+  "sale-54130165-0fr6w6-st1200mm0198-1-2tb-sas-12g10k-2-5inch-fr6w6-server-hard-drive.html": [
+   "supplier-4825006-product-accessories"
+  ],
+  "sale-54130150-0fchxf-4tb-sas-12g-3-5-fchxf-sed-st4000nm0135-0hy1f8-mtfddak960tdn-960g-hard-drives.html": [
+   "supplier-4825006-product-accessories"
+  ],
+  "sale-54130149-04wxv5-8tb-sata-mg05aca800ey-0krdkk-8tb-sas-huh721008al5200-09d0gn-10tb-sata-mg06aca10tey-0rvfr2-har.html": [
+   "supplier-4825006-product-accessories"
+  ],
+  "sale-54948905-proliant-dl380-gen12-2u-server.html": [
+   "supplier-4825761-hpe-server"
+  ],
+  "sale-54948471-proliant-dl380-gen11-2u-server.html": [
+   "supplier-4825761-hpe-server"
+  ],
+  "sale-55417532-syr6108g-g5-amd-ai-server-8-gpus-with-600w-tdp-in-dual-width-2-5-width-or-3-3-width-configurations.html": [
+   "supplier-4832482-server",
+   "supplier-4894184-gooxi-server"
+  ],
+  "sale-55417623-sl201-d12r-nv-g5-2u-intel-6th-processor-server.html": [
+   "supplier-4832482-server",
+   "supplier-4894184-gooxi-server"
+  ],
+  "sale-55417449-sy8108g-d12r-g4-intel-ai-server-8-gpu-server.html": [
+   "supplier-4832482-server",
+   "supplier-4894184-gooxi-server"
+  ],
+  "sale-55154874-thinksystem-dm5200f-all-flash-array.html": [
+   "supplier-4832483-storage",
+   "supplier-4832486-thinksystem-storage"
+  ],
+  "sale-55154826-thinksystem-dm7200f-all-flash-array.html": [
+   "supplier-4832483-storage",
+   "supplier-4832486-thinksystem-storage"
+  ],
+  "sale-55091832-ibm-ts4300-tape-library.html": [
+   "supplier-4832483-storage",
+   "supplier-4832788-ibm-storage"
+  ],
+  "sale-55091793-ibm-ts4500-tape-library.html": [
+   "supplier-4832483-storage",
+   "supplier-4832788-ibm-storage"
+  ],
+  "sale-55091653-ibm-storage-flashsystem-5600-7600-9600.html": [
+   "supplier-4832483-storage",
+   "supplier-4832788-ibm-storage"
+  ],
+  "sale-55091525-netapp-fas-storage.html": [
+   "supplier-4832483-storage",
+   "supplier-4832484-netapp-storage",
+   "supplier-4832810-fas-series"
+  ],
+  "sale-55091476-netapp-aff-a-series.html": [
+   "supplier-4832483-storage",
+   "supplier-4832484-netapp-storage",
+   "supplier-4832807-aff-a-series"
+  ],
+  "sale-55084281-ssg-542b-e1cr60-01-g2-4u-gold-series-storage-server.html": [
+   "supplier-4832487-supermicro-server"
+  ],
+  "sale-55084165-sys-212gb-fnr-01-g2-2u-gold-series-gpu-server.html": [
+   "supplier-4832487-supermicro-server"
+  ],
+  "sale-55084096-as-2015cs-tnr-01-g2-2u-gold-series-clouddc-a-server.html": [
+   "supplier-4832487-supermicro-server"
+  ],
+  "sale-55090188-2288-v8-rack-server.html": [
+   "supplier-4832488-xfusion-server"
+  ]
+ }
+}

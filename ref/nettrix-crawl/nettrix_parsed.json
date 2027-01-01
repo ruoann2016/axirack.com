@@ -1,0 +1,1504 @@
+[
+ {
+  "id": "1576",
+  "lang": "zh",
+  "specs": [
+   [
+    "形态",
+    "2U机架服务器"
+   ],
+   [
+    "处理器",
+    "支持2颗第四代/第五代英特尔® 至强® 可扩展处理器，TDP 385W"
+   ],
+   [
+    "内存",
+    "32个DDR5内存插槽，最高5600MHz, 支持内存镜像、内存热备、内存故障隔离等多种保护模式，支持通过CXL额外扩展16个内存槽位"
+   ],
+   [
+    "存储控制器",
+    "支持直通、RAID0、1、10、5、50、6、60 等多种存储方案 配置RAID控制器时，可支持4G/8G Cache超级电容保护，提供RAID级别迁移、磁盘漫游、自诊断、Web 远程设置等功能，支持RAID卡安全启动，支持国密算法，支持串口远程Debug"
+   ],
+   [
+    "本地存储",
+    "最大支持20个3.5寸或43个2.5寸硬盘，最大兼容36个NVMe硬盘 最大支持36个E1.s或36个E3.s槽位 内置支持2个SATA/PCIe M.2，1个板载eMMC芯片 板载最大支持16个SATA硬盘，无需外接控制器"
+   ],
+   [
+    "网络接口",
+    "OCP 3.0网卡，具备NCSI功能，可选配 2*1GE、2*10GE、2*25GE、2*100GE、2*200GE等多种接口"
+   ],
+   [
+    "PCIe扩展",
+    "最大可配置17个PCIe 5.0扩展插槽，以及2个OCP插槽"
+   ],
+   [
+    "其他接口",
+    "机箱后部：1个RJ45管理接口，2个USB 3.0接口，1个VGA接口 机箱前部：可选配2个USB 3.0+VGA或者USB 2.0 机箱内部：内置1个USB 3.0接口"
+   ],
+   [
+    "电源",
+    "可选 800W/1300W/2000W/2700W CRPS 高效铂金/钛金热插拔电源， 支持 1+1 冗余， 电压范围 100-240Vac( 请以主机铭牌标签上的电源输入值为准 )"
+   ],
+   [
+    "风扇模块",
+    "6个热插拔风扇模组，最大支持N+2冗余"
+   ],
+   [
+    "管理功能",
+    "集成BMC芯片，对外提供1个1Gbps RJ45管理口，支持Redfish、SNMP、IPMI 2.0等标准接口，基于iKVM/HTML5的远程管理界面，提供全面的故障诊断、自动化运维、远程管理的功能，支持BMC双flash冗余备份；最大支持2GB故障日志及故障录像存储，支持BMC Linux kernel dump日志下载用于故障诊断"
+   ],
+   [
+    "操作系统",
+    "Microsoft Windows Server、RedHat Enterprise Linux、SUSE Linux Enterprise Server、CentOS、Ubuntu、VMware EXSi、Kylin、Redflag 等"
+   ],
+   [
+    "工作温度",
+    "5 ℃ ～45 ℃( 详情请咨询宁畅公司 )"
+   ],
+   [
+    "机箱尺寸",
+    "770mm（长）*446mm（宽）（不含箱耳）*87mm（高） 770mm（长）*482mm（宽）（含箱耳）*87mm（高）"
+   ],
+   [
+    "整机净重",
+    "最大40KG（以实际配置为准）"
+   ]
+  ],
+  "intro": "宁畅R620 G50是一款基于第四代/第五代英特尔® 至强® 可扩展处理器的高端2U机架式服务器。可根据业务需求对资源进行灵活配置，满足各种各行业应用需求。完美适用于云计算、高性能计算、云存储、大数据、虚拟化、办公系统等应用场景。",
+  "applications": "云计算、高性能计算、云存储、大数据、虚拟化、办公系统等",
+  "features": "极致性能灵活扩展 支持2颗第四代/第五代英特尔® 至强® 可扩展处理器，单CPU最高64核心，计算性能强劲 支持多达32个DDR5内存，最大频率5600MHz，内存带宽提升75% 支持20个3.5寸或43个2.5寸硬盘，兼容NVMe SSD，实现存储资源的个性化选择 灵活扩展OCP网卡以及PCIe插卡，按需配置网络资源，全面支持PCIe 5.0协议，传输速率提升100% 极简运维智能管理 免工具维护设计，外围部件实现快速拆装，大大缩短运维时间 带外可视化管理，可远程精准定位物理设备位置信息，进一步优化运维效率 宕机自动记录，支持宕机日志在线查看及下载，精准定位故障 提供关键部件的健康状态监控和上报功能，实现产品全生命周期的智能服务 极度冷静绿色节能 全新结构设计，进风面积增加15%，散热性能提升8% 双状态三重调速机制，使整机散热根据环境温度以及负载真实状况进行动态调节，达到绿色节能的效果 专利定制风扇，风量提升30%，功耗降低15%，噪音下降10%，风冷亦可冷·静",
+  "model": "R620 G50",
+  "images": [
+   "p1576_2bd4847907774fbc802b8f7d3562ebb8.png",
+   "p1576_6693d02817618d444c58d4321393fe80.png",
+   "p1576_7b91500cb963dc9847b4193c35c18b82.png",
+   "p1576_941d3787d248f31223b621adae1e254a.png",
+   "p1576_9fcd461476682babdc121f475220a09e.png",
+   "p1576_a107e7d4586353c71e14e763615f44f2.png",
+   "p1576_b94cd2fa258f98bb956353a72b21ba99.png",
+   "p1576_d441d691325fc07716d24cc568722681.png",
+   "p1576_deabec49307f112c1e994dec90c76ca7.png"
+  ]
+ },
+ {
+  "id": "1577",
+  "lang": "zh",
+  "specs": [
+   [
+    "形态",
+    "1U机架服务器"
+   ],
+   [
+    "处理器",
+    "支持2颗第四代/第五代英特尔® 至强® 可扩展处理器"
+   ],
+   [
+    "内存",
+    "32个DDR5内存插槽，最高5600MHz, 支持内存镜像、内存热备、内存故障隔离等多种保护模式，支持通过CXL额外扩展16个内存槽位"
+   ],
+   [
+    "存储控制器",
+    "支持直通、RAID0、1、10、5、50、6、60 等多种存储方案 配置RAID控制器时，可支持Cache超级电容保护，提供RAID级别迁移、磁盘漫游、自诊断、Web 远程设置等功能，支持RAID卡安全启动"
+   ],
+   [
+    "本地存储",
+    "最大支持4个3.5寸或10个2.5寸硬盘，兼容NVMe硬盘，支持热插拔 内置：最大2个SATA/PCIe M.2，1个板载EMMC芯片"
+   ],
+   [
+    "网络接口",
+    "网卡：1个OCP 3.0，具备NCSI功能 OCP3.0可选配 2*1GE、2*10GE、2*25GE、2*100GE、2*200GE等多种接口"
+   ],
+   [
+    "PCIe扩展",
+    "最大可配置2个PCIe 5.0扩展插槽，以及1个OCP3.0插槽"
+   ],
+   [
+    "其他接口",
+    "机箱后部：1个RJ-45管理接口，2个USB 3.0接口，1个VGA接口 机箱前部：2个USB 3.0 机箱内部：内置1个USB 3.0接口"
+   ],
+   [
+    "电源",
+    "可选1300W/2000W/2200W CRPS高效白金热插拔电源，支持1+1冗余，电压范围100-240Vac( 请以主机铭牌标签上的电源输入值为准 )"
+   ],
+   [
+    "风扇模块",
+    "8个热插拔风扇模组，支持N+1冗余"
+   ],
+   [
+    "管理功能",
+    "集成BMC芯片，对外提供1个1Gbps RJ45管理口，支持Redﬁsh、SNMP、IPMI2.0等标准接口；基于iKVM/HTML5的远程管理界面，提供全面的故障诊断、自动化运维、远程管理的功能；支持BMC双flash冗余备份"
+   ],
+   [
+    "操作系统",
+    "Microsoft Windows Server、 RedHat Enterprise Linux 、 SUSE Linux Enterprise Server、 CentOS、 Ubuntu、 VMware EXSI 等"
+   ],
+   [
+    "工作温度",
+    "5 ℃ ～45 ℃( 详情请咨询宁畅公司 )"
+   ],
+   [
+    "机箱尺寸",
+    "796mm（长）*435mm（宽）*43mm（高）"
+   ],
+   [
+    "整机净重",
+    "最大25KG（以实际配置为准）"
+   ]
+  ],
+  "intro": "宁畅R610 G50是一款1U双路高密度型机架服务器，搭载第四代/第五代英特尔® 至强® 可扩展处理器，实现了性能、密度和扩展能力的高度融合，使数据中心的计算密度和空间使用率翻倍，大大降低客户的运维成本，广泛应用于云计算和数据处理等场景。",
+  "applications": "云计算、数据处理",
+  "features": "极致性能超高密度 1U高度，单位空间内算力翻倍 支持2颗第四代/第五代英特尔® 至强® 可扩展处理器，单CPU最高64核心，计算性能强劲 支持多达32个DDR5内存，最大频率5600MHz，内存带宽提升75% 灵活扩展OCP网卡以及PCIe插卡，按需配置网络资源，全面支持PCIe 5.0协议，传输速率提升100% 极简运维智能管理 免工具维护设计，外围部件实现快速拆装，大大缩短运维时间 带外可视化管理，可远程精准定位物理设备位置信息，进一步优化运维效率 宕机自动记录，支持宕机日志在线查看及下载，精准定位故障 提供关键部件的健康状态监控和上报功能，实现产品全生命周期的智能服务 极度冷静绿色节能 面向大规模数据中心部署， 提供开放的管理平台， 全面覆盖 RedFish、 IPMI、SNMP等多种管理协议 双状态三重调速机制，使整机散热根据环境温度以及负载真实状况进行动态调节，达到绿色节能的效果",
+  "model": "R610 G50",
+  "images": [
+   "p1577_2bbaedc0f8160c4427b2247dea91fbeb.png",
+   "p1577_2bd4847907774fbc802b8f7d3562ebb8.png",
+   "p1577_3c0a74b5752fa924305767bf93145057.png",
+   "p1577_6693d02817618d444c58d4321393fe80.png",
+   "p1577_a107e7d4586353c71e14e763615f44f2.png",
+   "p1577_b55d4f89d6691788965d926e337565eb.png",
+   "p1577_b94cd2fa258f98bb956353a72b21ba99.png",
+   "p1577_c3a61ffdbe8ca1049d7c707d98f0d0e1.png",
+   "p1577_d441d691325fc07716d24cc568722681.png"
+  ]
+ },
+ {
+  "id": "1594",
+  "lang": "zh",
+  "specs": [
+   [
+    "形态",
+    "2U机架服务器"
+   ],
+   [
+    "处理器",
+    "最大支持2颗第四代/第五代英特尔® 至强® 可扩展处理器，最高270W"
+   ],
+   [
+    "内存",
+    "最大支持16个DDR5 5600MHz内存，支持内存镜像、内存热备、内存故障隔离等多种保护模式"
+   ],
+   [
+    "存储控制器",
+    "支持直通、RAID0、1、10、5、50等多种存储方案 配置RAID控制时，可支持Cache超级电容保护，提供RAID级别迁移、磁盘漫游、自诊断、Web远程设置等功能，支持RAID安全启动"
+   ],
+   [
+    "本地存储",
+    "最大支持12个3.5寸硬盘或者14个2.5寸硬盘，最大兼容12个NVMe，支持热插拔 支持2个M.2"
+   ],
+   [
+    "网络接口",
+    "板载2个千兆RJ45接口以及1个OCP 3.0，支持NCSI"
+   ],
+   [
+    "PCIe扩展",
+    "最大支持7个PCIe 扩展插槽，包含1个OCP专属插槽，支持5个PCIe 5.0标准插槽"
+   ],
+   [
+    "其他接口",
+    "机箱前部：可选配2个USB 3.0+VGA或者两个USB 2.0接口 机箱后部：标配1个RJ45管理接口，2个USB 3.0接口和1个VGA接口；可额外支持扩展2个USB接口"
+   ],
+   [
+    "电源",
+    "可选800W/1300W/2000W/2200W CRPS 高效白金热插拔电源，支持1+1冗余 电压范围100V-240Vac（请以主机铭牌标签上的电源输入值为准）"
+   ],
+   [
+    "风扇模块",
+    "支持3个8038/8056风扇模组"
+   ],
+   [
+    "管理功能",
+    "集成BMC芯片，提供1个1Gbps RJ45管理口，支持Redfish、SNMP、IPMI 2.0等标准接口，提供全面的故障诊断、自动化运维、远程管理等功能"
+   ],
+   [
+    "操作系统",
+    "Microsoft Windows Server 、Red Hat Enterprise Linux 、 SUSE Linux Enterprise Server 、CentOS、 Ubuntu、 VMware ESXI 等"
+   ],
+   [
+    "工作温度",
+    "5°C~45°C"
+   ],
+   [
+    "机箱尺寸",
+    "680mm（长）466mm（宽）87mm（高）（不含箱耳） 723mm（长）482mm（宽）87mm（高）（含箱耳）"
+   ],
+   [
+    "整机净重",
+    "最大40KG(以实际配置为准)"
+   ]
+  ],
+  "intro": "宁畅R420 G50是一款搭载第四代/第五代英特尔® 至强® 可扩展处理器的2U机架服务器。在满足众多客户的需求前提下，充分考量了性能和成本平衡性。适用云计算、虚拟化、大数据处理、办公系统等应用场景",
+  "applications": "适用云计算、虚拟化、大数据处理、办公系统等应用场景",
+  "features": "性能卓越，高性价比 支持2颗第四代/第五代英特尔® 至强® 可扩展处理器，内置加速器为多种业务提供强劲性能 支持16根 DDR5内存，最大频率高达5600MHz，内存带宽提升62% 兼容12个3.5寸或14个2.5寸硬盘，兼容12个NVMe SSD，满足多种存储搭配 提供2个千兆网口、1个OCP 3.0、6个PCIe扩展槽位，扩展灵活 配置灵活，运维方便 硬件解耦，实现计算、网络、存储随心配置，满足不同业务需求 板载支持PCIe插槽，按需随时进行灵活扩展 高效节能，极致冷静 全新结构设计，进风面积增加15%，散热性能提升8% 专属定制风扇，风量提升30%，功耗降低15% BMC定制调速，针对多着配置和负载动态调节，节约能耗",
+  "model": "R420 G50",
+  "images": [
+   "p1594_26cdc7179e21a8b25a861e73b328bf19.png",
+   "p1594_2bd4847907774fbc802b8f7d3562ebb8.png",
+   "p1594_58e7bbef4a9b140c6b3aef57287c6a49.png",
+   "p1594_6693d02817618d444c58d4321393fe80.png",
+   "p1594_66996430b95b6b3cbdf1474d63aaecfe.png",
+   "p1594_a107e7d4586353c71e14e763615f44f2.png",
+   "p1594_a2afd70212e4a89cba752334e7d629c6.png",
+   "p1594_b94cd2fa258f98bb956353a72b21ba99.png",
+   "p1594_d441d691325fc07716d24cc568722681.png"
+  ]
+ },
+ {
+  "id": "1616",
+  "lang": "zh",
+  "specs": [
+   [
+    "处理器",
+    "支持1颗英特尔®至强®6系列处理器，TDP 550W"
+   ],
+   [
+    "内 存",
+    "12个DDR5内存插槽，支持RDIMM/MRDIMM，最高支持8800MHz。支持通过CXL额外扩展16个内存槽位。"
+   ],
+   [
+    "存储控制器",
+    "支持直通、RAID0、1、10、5、50、6、60 等多种存储方案 配置RAID控制器时，可支持Cache超级电容保护，提供RAID级别迁移、磁盘漫游、自诊断、Web 远程设置等功能，支持RAID卡安全启动"
+   ],
+   [
+    "本地存储",
+    "最大支持20个3.5寸或45个2.5寸硬盘，最大兼容23个NVMe硬盘 最大支持22个E1.s/E3.s SSD 内置支持1个PCIe M.2，1个板载eMMC芯片"
+   ],
+   [
+    "网络接口",
+    "2个OCP 3.0接口，可选配 2*1GE、2*10GE、2*25GE、2*100GE、2*200GE等多种接口"
+   ],
+   [
+    "PCIe扩展",
+    "最大可配置10个PCIe 5.0扩展插槽 最大可配置4个双宽FHFL GPU或6个单宽FHFL GPU卡或8个单宽HHHL GPU卡"
+   ],
+   [
+    "其他接口",
+    "机箱后部： 1个Type-C接口，1个RJ45管理接口，2个USB 3.0接口，1个VGA接口 机箱前部：可选配2个USB 3.0+VGA +1个Type-C接口 机箱内部：内置1个USB 3.0接口"
+   ],
+   [
+    "电源",
+    "可选 800W/1300W/2000W/2700W/3200W CRPS 高效白金热插拔电源， 支持 1+1 冗余， 电压范围 100-240Vac( 请以主机铭牌标签上的电源输入值为准 )"
+   ],
+   [
+    "风扇模块",
+    "6个热插拔风扇模组，支持N+2冗余"
+   ],
+   [
+    "管理功能",
+    "集成BMC芯片，对外提供1个1Gbps RJ45管理口，支持Redfish、SNMP、IPMI 2.0等标准接口，基于iKVM/HTML5的远程管理界面，提供全面的故障诊断、自动化运维、远程管理的功能，支持BMC双flash冗余备份"
+   ],
+   [
+    "操作系统",
+    "Microsoft Windows Server、RedHat Enterprise Linux、SUSE Linux Enterprise Server、CentOS、Ubuntu、VMware EXSi、Kylin、Redflag、openEuler等"
+   ],
+   [
+    "工作温度",
+    "5 ℃ ～45 ℃( 详情请咨询宁畅公司 )"
+   ],
+   [
+    "机箱尺寸",
+    "850mm（长）x 446mm（宽）（不含箱耳）x 87mm（高） 850mm（长）x 482mm（宽）（含箱耳）x 87mm（高）"
+   ],
+   [
+    "包装尺寸",
+    "1095mm（长） x 600mm（宽）x 288mm（高）"
+   ],
+   [
+    "整机净重",
+    "最大40KG（以实际配置为准）"
+   ]
+  ],
+  "intro": "宁畅R320 G65是一款基于英特尔® 至强® 6系列处理器的高端2U单路机架式服务器。可根据业务需求对资源进行灵活配置。完美适用于云计算、高性能计算、大数据、虚拟化、AI训练推理等应用场景。",
+  "applications": "",
+  "features": "全新架构 性能升级 支持1颗英特尔® 至强® 6系列处理器，单CPU最高128核心，计算性能提升200% 支持多达12个DDR5内存，最大频率8800MHz，内存带宽显著提升 支持4个双宽GPU，全新拓扑设计，灵活配置IO资源 支持E3.s、CXL等业内领先技术 单路设计 稳定运行 降低CPU内存间访问延迟，提升整体性能 爆炸半径减小，提高容错率，运维成本降低 风冷550W支持，更大的散热通道，散热效率提升15% 智能管理 高效运维 内置AI超级智能管理工具，集成多年积淀的运维场景和复杂操作，并拆分原子化，通过赋能UI，可支持70多项控制操作，极大降低操作难度，提升运维效率 开局巡检和持续监控，支持自定义模式，一机一模型，稳定高效保障设备运行安全 无感升级，打破传统软件思维，工具自我换新，实现软件可定制性和超高灵活度",
+  "model": "R320 G65",
+  "images": [
+   "p1616_0b065b608cc5ee8f4c3203bb0bf7afc6.png",
+   "p1616_2bd4847907774fbc802b8f7d3562ebb8.png",
+   "p1616_421fd0e6f146dcc8cff3b10cc78e3fbf.png",
+   "p1616_6693d02817618d444c58d4321393fe80.png",
+   "p1616_a107e7d4586353c71e14e763615f44f2.png",
+   "p1616_a1e80ab7e1b65ccb0e37f6b68bb7ecae.png",
+   "p1616_b94cd2fa258f98bb956353a72b21ba99.png",
+   "p1616_d441d691325fc07716d24cc568722681.png",
+   "p1616_dc422d55ba3455c42d992c47e2ddb4f7.png"
+  ]
+ },
+ {
+  "id": "1551",
+  "lang": "zh",
+  "specs": [
+   [
+    "形 态",
+    "2U机架服务器"
+   ],
+   [
+    "处 理 器",
+    "最大支持2颗第三代英特尔®至强®可扩展处理器"
+   ],
+   [
+    "芯 片 组",
+    "支持 Intel C62x系列芯片组"
+   ],
+   [
+    "内 存",
+    "最大支持32个DDR4内存插槽, 支持RDIMM/LRDIMM，支持内存 ECC、内存镜像、内存热备等多种保护模式 最大兼容16个DCPMM内存，最高 3200MHz"
+   ],
+   [
+    "存 储 控 制 器",
+    "支持直通、RAID0、1、10、5、50、6、60 等多种存储方案 配置RAID控制器时，可支持Cache超级电容保护，提供RAID级别迁移、磁盘漫游、自诊断、Web 远程设置等功能，支持RAID卡安全启动"
+   ],
+   [
+    "本 地 存 储",
+    "最大支持16个3.5寸或32个2.5寸硬盘，兼容NVMe 内置支持2个SATA/PCIe M.2， 1个板载EMMC芯片"
+   ],
+   [
+    "网 络 接 口",
+    "网卡：1个OCP3.0，具备NCSI功能 OCP3.0可选配 2*1GE、2*10GE、2*25GE、2*100GE、2*200GE等多种接口"
+   ],
+   [
+    "P C I - E 扩 展",
+    "最大可配置10个PCIe 4.0扩展插槽，包括1个硬盘控制器专用插槽和1个OCP插槽（以实际配置为准）"
+   ],
+   [
+    "其 他 接 口",
+    "1个RJ-45 管理接口，位于机箱后部 2个 USB 3.0 接口位于机箱后部，机箱前部可选配2个USB3.0或者USB2.0 1个 VGA 接口，位于机箱后部，可选配支持前置 VGA 可选配1个串口，位于机箱后部"
+   ],
+   [
+    "电 源",
+    "可选 800W/1300W/1600W CRPS 高效白金热插拔电源， 支持 1+1 冗余， 电压范围 100-240Vac( 请以主机铭牌标签上的电源输入值为准 )"
+   ],
+   [
+    "风 扇 模 块",
+    "4个热插拔风扇模组，支持N+1冗余"
+   ],
+   [
+    "管 理 功 能",
+    "集成BMC芯片，不依赖主机操作系统进行远程操作。对外提供1个1Gbps RJ45管理口，支持Redﬁsh、SNMP、IPMI2.0等标准接口；提供远程监控图形化界面，可实现对服务器的完全控制，包括远程开关机、重启、更新Firmware，虚拟KVM，虚拟软驱，虚拟光驱、虚拟介质重定向等操作，支持IPv4/IPv6；支持BIOS中文界面显示；支持批量安全擦除"
+   ],
+   [
+    "显 卡",
+    "集成显示控制器，分辨率1920x1080"
+   ],
+   [
+    "操 作 系 统",
+    "Microsoft Windows Server、 RedHat Enterprise Linux 、 SUSE Linux Enterprise Server、 CentOS、 Ubuntu、 VMware ESXI 等"
+   ],
+   [
+    "工 作 温 度",
+    "5 ℃ ～45 ℃( 详情请咨询宁畅公司 )"
+   ]
+  ],
+  "intro": "宁畅R620 G40在有限的空间内，充分利用了计算资源、存储资源以及网络资源，可根据业务需求对资源进行弹性配置，达到优异的性价比和能耗比，广泛适用于互联网、金融、通信、交通等各个行业，满足不同业务模型的需求",
+  "applications": "",
+  "features": "全新平台极致性能 支持英特尔® 至强® 可扩展处理器 计算性能强劲，全新3 UPI 互联架构，总线带宽高达11.2 GT/s 支持DDR4 3200MHz内存频率，内存带宽相比较上一代提升45% 全面支持PCIe 4.0，传输速率提升100% 配置灵活随心选择 硬件模块解耦化，实现计算、网络、存储随心配置，满足不同业务需求 支持16个3.5寸/32个2.5寸硬盘，兼容NVMe SSD，全面实现存储资源的个性化选择 灵活扩展OCP网卡以及PCIe插卡，按需配置网络资源 智能管理绿色节能 面向大规模数据中心部署，提供开放的管理平台，全面覆盖 Redfish、IPMI、SNMP等多种管理协议 进一步优化运维效率，提供关键部件的健康状态监控和上报功能，实现产品全生命周期的智能运维服务 拥抱绿色节能的业务诉求，全新加入高效节能智能调速设计，使整机散热根据环境温度以及负载的真实状况，在不影响负载性能的前提下节省整机功耗，达到绿色节能的效果",
+  "model": "R620 G40",
+  "images": [
+   "p1551_2bd4847907774fbc802b8f7d3562ebb8.png",
+   "p1551_6693d02817618d444c58d4321393fe80.png",
+   "p1551_a107e7d4586353c71e14e763615f44f2.png",
+   "p1551_aae06dde8dc0d267474b3258b9f06a2a.png",
+   "p1551_b94cd2fa258f98bb956353a72b21ba99.png",
+   "p1551_ca9ae0805a422aad7eb0601a80dabda7.png",
+   "p1551_d441d691325fc07716d24cc568722681.png",
+   "p1551_e74f7e39ad04c576fa91cae81ed5ba97.png",
+   "p1551_fc9c1f9214111087fd388dacfcfa477c.png"
+  ]
+ },
+ {
+  "id": "1552",
+  "lang": "zh",
+  "specs": [
+   [
+    "形 态",
+    "1U机架服务器"
+   ],
+   [
+    "处 理 器",
+    "支持2颗第三代智能英特尔®至强®可扩展处理器"
+   ],
+   [
+    "芯 片 组",
+    "Intel C621A系列芯片组"
+   ],
+   [
+    "内 存",
+    "32个DDR4内存插槽，最高3200MHz, 支持内存 ECC、内存镜像、内存热备等多种保护模式 最大兼容16个DCPMM内存，最高 3200MHz"
+   ],
+   [
+    "存 储 控 制 器",
+    "支持直通、RAID0、1、10、5、50、6、60 等多种存储方案 配置RAID控制器时，可支持Cache超级电容保护，提供RAID级别迁移、磁盘漫游、自诊断、Web 远程设置等功能"
+   ],
+   [
+    "本 地 存 储",
+    "前置：最大支持4个3.5寸或10个2.5寸硬盘，最大兼容8个NVMe 硬盘 后置：最大支持2个2.5寸硬盘 内置：2个SATA M.2，1个板载EMMC芯片"
+   ],
+   [
+    "网 络 接 口",
+    "网卡：1个OCP3.0，具备NCSI功能 OCP3.0可选配 2*1GE、2*10GE、2*25GE、2*100GE、2*200GE等多种接口"
+   ],
+   [
+    "P C I - E 扩 展",
+    "最大可配置5个PCIe扩展插槽，包括1个硬盘控制器专用插槽和1个OCP 插槽，支持3个PCIe4.0标准插槽"
+   ],
+   [
+    "其 他 接 口",
+    "1个RJ-45 管理接口，位于机箱后部 4个USB3.0接口 ， 2 个位于机箱后部 ，2个位于机箱前部 1个 VGA 接口，位于机箱后部，可选配支持前置 VGA 可选配 1 个串口，位于机箱后部"
+   ],
+   [
+    "电 源",
+    "可选800W/1200W CRPS 高效白金热插拔电源， 支持 1+1 冗余， 电压范围 100-240Vac( 请以主机铭牌标签上的电源输入值为准 )"
+   ],
+   [
+    "风 扇 模 块",
+    "8个热插拔风扇模组，支持N+1冗余"
+   ],
+   [
+    "管 理 功 能",
+    "集成 BMC芯片，对外提供1个1Gbps RJ45管理口，支持Redﬁsh、SNMP、IPMI2.0等标准接口；基于IKVM/HTML5的远程管理界面，提供全面的故障诊断、自动化运维、远程管理的功能"
+   ],
+   [
+    "显 卡",
+    "集成显示控制器，分辨率 1920x1080"
+   ],
+   [
+    "操 作 系 统",
+    "Microsoft Windows Server、 RedHat Enterprise Linux 、 SUSE Linux Enterprise Server、 CentOS、 Ubuntu、 Vmware EXSI 等"
+   ],
+   [
+    "工 作 温 度",
+    "5 ℃ ～45 ℃( 详情请咨询宁畅公司 )"
+   ]
+  ],
+  "intro": "宁畅R610 G40是一款高密度型机架服务器，搭载英特尔®至强®可扩展处理器，实现了性能、密度和扩展能力的高度融合，提升数据中心的部署密度和空间使用率，降低客户的运维成本，广泛适用于互联网、通信、云计算等对部署密度要求严苛的行业。",
+  "applications": "",
+  "features": "全新平台极致性能 支持第三代智能英特尔® 至强® 可扩展处理器 计算性能强劲，全新3 UPI 互联架构，总线带宽高达11.2 GT/s 支持DDR4 3200MHz内存频率，内存带宽相比较上一代提升45% 全面支持PCIe 4.0，传输速率提升100% 超高密度灵活扩展 1U空间的结构设计，在同等空间内提供更多的计算核心 支持4个3.5寸或12个2.5寸硬盘，兼容NVMe SSD，全面实现存储资源的个性化选择 灵活扩展OCP网卡以及PCI-E插卡，按需配置网络资源 智能管理绿色节能 面向大规模数据中心部署，提供开放的管理平台，全面覆盖 RedFish、IPMI、 SNMP等多种管理协议 进一步优化运维效率，提供关键部件的健康状态监控和上报功能，实现产品全生命周期的智能运维服务 拥抱绿色节能的业务诉求，全新加入高效节能智能调速设计，使整机散热根据环境温度以及负载的真实状况，在不影响负载性能的前提下节省整机功耗，达到绿色节能的效果",
+  "model": "R610 G40",
+  "images": [
+   "p1552_2bd4847907774fbc802b8f7d3562ebb8.png",
+   "p1552_520e359f9d373a9c8511f7a389e003de.png",
+   "p1552_6693d02817618d444c58d4321393fe80.png",
+   "p1552_a107e7d4586353c71e14e763615f44f2.png",
+   "p1552_ac92b76c9ae180f7a4efcc2031703bbb.png",
+   "p1552_adca8328c4ba6c4d86a2b17e84add814.png",
+   "p1552_b94cd2fa258f98bb956353a72b21ba99.png",
+   "p1552_c222e4d7b23bbd68d956180d668e3583.png",
+   "p1552_d441d691325fc07716d24cc568722681.png"
+  ]
+ },
+ {
+  "id": "1580",
+  "lang": "zh",
+  "specs": [
+   [
+    "形态",
+    "4U机架服务器"
+   ],
+   [
+    "处理器",
+    "支持2颗第四代/第五代英特尔® 至强® 可扩展处理器，TDP 385W"
+   ],
+   [
+    "内存",
+    "32个DDR5内存插槽，最高5600MHz, 支持内存镜像、内存热备、内存故障隔离等多种保护模式，支持通过CXL额外扩展16个内存槽位"
+   ],
+   [
+    "存储控制器",
+    "支持直通、RAID0、1、10、5、50、6、60 等多种存储方案 配置RAID控制器时，可支持Cache超级电容保护，提供RAID级别迁移、磁盘漫游、自诊断、Web 远程设置等功能，支持RAID卡安全启动"
+   ],
+   [
+    "本地存储",
+    "前置：最大支持24个3.5寸硬盘，兼容NVMe硬盘，支持热插拔 后置：最大支持16个3.5寸硬盘和4个2.5寸硬盘 内置：最大2个SATA/PCIe M.2，1个板载eMMC芯片"
+   ],
+   [
+    "网络接口",
+    "OCP 3.0网卡，具备NCSI功能，可选配 2*1GE、2*10GE、2*25GE、2*100GE、2*200GE等多种接口"
+   ],
+   [
+    "PCIe扩展",
+    "最大可配置10个PCIe 5.0扩展插槽，包括1个OCP插槽"
+   ],
+   [
+    "其他接口",
+    "机箱后部：1个RJ45管理接口，2个USB 3.0接口，1个VGA接口 机箱前部：2个USB 3.0+1个VGA 机箱内部：1个USB 3.0"
+   ],
+   [
+    "电源",
+    "可选 800W/1300W/2000W/2200W CRPS 高效白金热插拔电源， 支持 1+1 冗余， 电压范围 100-240Vac( 请以主机铭牌标签上的电源输入值为准 )"
+   ],
+   [
+    "风扇模块",
+    "4个热插拔风扇模组"
+   ],
+   [
+    "管理功能",
+    "集成BMC芯片，对外提供1个1Gbps RJ45管理口，支持Redfish、SNMP、IPMI2.0等标准接口；基于iKVM/HTML5的远程管理界面，提供全面的故障诊断、自动化运维、远程管理的功能；支持BMC双flash冗余备份"
+   ],
+   [
+    "操作系统",
+    "Microsoft Windows Server、 RedHat Enterprise Linux 、 SUSE Linux Enterprise Server、 CentOS、 Ubuntu、 VMware EXSi 等"
+   ],
+   [
+    "工作温度",
+    "5 ℃ ～45 ℃( 详情请咨询宁畅公司 )"
+   ],
+   [
+    "机箱尺寸",
+    "175.5mm( 高 ) ×446mm （ 宽 ） ×798mm （ 深 ）"
+   ],
+   [
+    "整机净重",
+    "最大58 KG（以实际配置为准）"
+   ]
+  ],
+  "intro": "宁畅R640 G50是一款基于第四代英特尔® 至强® 可扩展处理器的高端4U机架式高密存储服务器，具备海量的存储空间，同时拥有卓越的计算性能和 多样的IO扩展能力，轻松应对大容量、强性能、可扩展、高可靠的苛刻应用需求，为关键业务的稳定运行保驾护航。",
+  "applications": "",
+  "features": "极致性能 灵活扩展 支持2颗第四代/第五代英特尔® 至强® 可扩展处理器，单CPU最高64核心，计算性能强劲 支持多达32个DDR5内存，最大频率5600MHz，内存带宽提升75% 支持40个3.5寸及4个2.5寸硬盘，兼容NVMe SSD，存储介质支持大容量SATA，提供超大容量的本地存储扩展能力 灵活扩展OCP网卡以及PCIe插卡，按需配置网络资源，全面支持PCIe 5.0协议，传输速率提升100% 极简运维 智能管理 免工具维护设计，外围部件实现快速拆装，大大缩短运维时间 带外可视化管理，可远程精准定位物理设备位置信息，进一步优化运维效率 宕机自动记录，支持宕机日志在线查看及下载，精准定位故障 提供关键部件的健康状态监控和上报功能，实现产品全生命周期的智能服务 极度冷静 绿色节能 全新结构设计，进风面积增加15%，散热性能提升8% 双状态三重调速机制，使整机散热根据环境温度以及负载真实状况进行动态调节，达到绿色节能的效果 专利定制风扇，风量提升30%，功耗降低15%，噪音下降10%，风冷亦可冷·静",
+  "model": "R640 G50",
+  "images": [
+   "p1580_160f4d4490677617d6a558cb699035ab.png",
+   "p1580_16ddc0432d23d35ed359c7d01c37491b.png",
+   "p1580_2bd4847907774fbc802b8f7d3562ebb8.png",
+   "p1580_5c55cc0e9d2d54d79cf38d8c129fefa3.png",
+   "p1580_6693d02817618d444c58d4321393fe80.png",
+   "p1580_6a3d1e118a1ebf5c40f21f48db8e9de6.png",
+   "p1580_a107e7d4586353c71e14e763615f44f2.png",
+   "p1580_b94cd2fa258f98bb956353a72b21ba99.png",
+   "p1580_d441d691325fc07716d24cc568722681.png"
+  ]
+ },
+ {
+  "id": "1583",
+  "lang": "zh",
+  "specs": [
+   [
+    "形态",
+    "机塔互换"
+   ],
+   [
+    "处理器",
+    "支持2颗第三代英特尔®至强®可扩展处理器，最高270W"
+   ],
+   [
+    "内存",
+    "32个DDR4内存插槽，最高3200MHz, 支持内存ECC、内存镜像、内存热备等多种保护模式"
+   ],
+   [
+    "存储控制器",
+    "支持直通、RAID0、1、10、5、50、6、60 等多种存储方案 配置RAID控制器时，可支持Cache超级电容保护，提供RAID级别迁移、磁盘漫游、自诊断、Web 远程设置等功能"
+   ],
+   [
+    "本地存储",
+    "前置：最大支持24个3.5寸硬盘 后置：最大支持12个3.5寸硬盘和4个2.5寸硬盘，最大可支持8个NVMe硬盘 内置：最大2个SATA M.2，1个板载eMMC芯片"
+   ],
+   [
+    "网络接口",
+    "网卡：1个OCP 3.0，具备NCSI功能 OCP 3.0可选配 2*1GE、2*10GE、2*25GE、2*100GE、2*200GE等多种接口"
+   ],
+   [
+    "PCIe扩展",
+    "最大可配置10个PCIe扩展插槽，包括1个硬盘控制器专用插槽和1个OCP插槽 支持4个单宽GPU"
+   ],
+   [
+    "其他接口",
+    "机箱后部：1个RJ45管理接口，2个USB 3.0接口，1个VGA接口 机箱前部：2个USB 3.0+1个VGA"
+   ],
+   [
+    "电源",
+    "可选 800W/1200W/1300W CRPS 高效白金热插拔电源， 支持 1+1 冗余， 电压范围 100-240Vac( 请以主机铭牌标签上的电源输入值为准 )"
+   ],
+   [
+    "风扇模块",
+    "4个热插拔风扇模组"
+   ],
+   [
+    "管理功能",
+    "集成 BMC芯片，对外提供1个1Gbps RJ45管理口，支持Redﬁsh、SNMP、IPMI2.0等标准接口；基于iKVM/HTML5的远程管理界面，提供全面的故障诊断、自动化运维、远程管理的功能"
+   ],
+   [
+    "操作系统",
+    "Microsoft Windows Server、 RedHat Enterprise Linux 、 SUSE Linux Enterprise Server、 CentOS、 Ubuntu、 VMware EXSi 等"
+   ],
+   [
+    "工作温度",
+    "5 ℃ ～40 ℃( 详情请咨询宁畅公司 )"
+   ],
+   [
+    "机箱尺寸",
+    "175.5mm( 高 ) ×446mm （ 宽 ） ×797mm （ 深 ）"
+   ],
+   [
+    "整机净重",
+    "最大58 KG（以实际配置为准）"
+   ]
+  ],
+  "intro": "宁畅R640 G40是一款基于第三代英特尔®至强®可扩展处理器的高端机塔互换高密存储服务器，具备海量的存储空间，同时拥有卓越的计算性能和 多样的IO扩展能力，轻松应对大容量、强性能、可扩展、高可靠的苛刻应用需求，为关键业务的稳定运行保驾护航。",
+  "applications": "",
+  "features": "均衡性能高性价比 支持第三代智能英特尔® 至强® 可扩展处理器 计算性能强劲，全新3 UPI 互联架构，总线带宽高达11.2 GT/s 支持32根DDR4 3200MHz内存频率，内存带宽相比较上一代提升45% 全面支持PCIe 4.0，传输速率提升100% 高密存储海量数据 4U空间内可提供36块 3 .5寸硬盘和4 块 2 .5 寸硬 盘, 兼容NVMe，存储介质支持大 容量SATA，提供超大容量的本地存储扩展能力 配置灵活智能管理 存储配置方案灵活选择，根据业务需求选择存储控制器数量，达到价格和性能的最优选择 拥抱绿色节能的业务诉求，全新加入高效节能调速设计，使整机散热根据环境温度以及负载的真实状况，在不影响负载性能的前提下节省整机功耗，达到绿色节能的效果",
+  "model": "R640 G40",
+  "images": [
+   "p1583_15f2fbb23419c4d117ffa34ed2792b1d.png",
+   "p1583_2bd4847907774fbc802b8f7d3562ebb8.png",
+   "p1583_3c768ae54ad4b816b8539a84cb3d46f1.png",
+   "p1583_6693d02817618d444c58d4321393fe80.png",
+   "p1583_a107e7d4586353c71e14e763615f44f2.png",
+   "p1583_b94cd2fa258f98bb956353a72b21ba99.png",
+   "p1583_bb229fcd1c88bd5d8ca8d7e1de181421.png",
+   "p1583_d441d691325fc07716d24cc568722681.png",
+   "p1583_fcb7bcea88c12c05f780815c28729a55.png"
+  ]
+ },
+ {
+  "id": "1547",
+  "lang": "en",
+  "specs": [],
+  "intro": "Nettrix R620 G30 makes full use of computing resource, memory resource and network resource within a limited space and is available for flexible configuration of resources based on business needs, leading to excellent cost-effectiveness and energy consumption rate. The product is suitable for industries such as Internet, finance, communication, transportation and other and can meet the needs of different business models.",
+  "applications": "",
+  "features": "1. Outstanding performance 2. Configurations available for your business needs",
+  "model": "R620 G30",
+  "images": [
+   "p1547_0f7cf075a4feb9419ed161eaa7353e70.jpg",
+   "p1547_18ae43dec7238ec0b6bcb0e73b604c34.png",
+   "p1547_39e015581efee1d50090250cf29249b3.png",
+   "p1547_91c69e70a5d49f9fa0e2470c615f95e3.png",
+   "p1547_a70f6d09237fd78261e989642c3168e5.png"
+  ]
+ },
+ {
+  "id": "1546",
+  "lang": "en",
+  "specs": [
+   [
+    "Model",
+    "1U rack server"
+   ],
+   [
+    "Processor",
+    "Available for two 2nd Gen Intel® Xeon® scalable processors"
+   ],
+   [
+    "Chipset",
+    "Intel C620 Series Chipset"
+   ],
+   [
+    "Memory",
+    "Twenty-four DDR4 memory slots, 2933 MHz; available for memory ECC, memory mirroring, memory sparing and other protected modes; compatible with twelve DCPMM memories, 2666 MHz"
+   ],
+   [
+    "Storage controller",
+    "Available for directed mode, RAID0, RAID1, RAID10, RAID5, RAID50, RAID6, RAID60 and other storage modes When the RAID controller is used, super capacitor of Cache protection and features as RAID level migration, disk roaming, self-diagnosis and Web remote setup are available"
+   ],
+   [
+    "Local storage",
+    "Front: available for four 3.5-inch or eight 2.5-inch hard drives and compatible with four NVMe hard drives Built-in: one SATA/PCI-EM.2 + one PCI-EM.2, two SD cards"
+   ],
+   [
+    "Network interface",
+    "On-board NIC: 2 GE interfaces and 1 OCP, with NCSI function OCP can be configured with many interfaces, such as 2*GE, 2*10GE and 2*25GE"
+   ],
+   [
+    "PCI-Eexpandability",
+    "Available for expansion to five PCI-E 3.0 expansion slots, including one special slot for hard drive controller and one OCP slot"
+   ],
+   [
+    "Other interfaces",
+    "One RJ-45 management interface at the rear of the cabinet Four USB 3.0 interfaces, including two at the rear of the cabinet and two at the front of the cabinet One VGA interface at the rear of the cabinet, front VGA optional One optional serial port at the rear of the cabinet Two SD card slots inside the cabinet"
+   ],
+   [
+    "Power supply",
+    "550W/1200W high-efficiency platinum hot-plug power supply, available for 1+1 power supply redundancy, voltage range: 100-240 V AC (Please refer to the power input value on the nameplate label of the computer host)"
+   ],
+   [
+    "Fan module",
+    "8 hot-plug fan modules, available for N+1 fan redundancy"
+   ],
+   [
+    "Management",
+    "Integrated BMC chip with external one 1Gbps RJ45 management interface, available for Redfish, SNMP, IPMI 2.0 and other standard interfaces; remote management inter face based on IKVM/HTML 5, with functions of comprehensive fault diagnosis, auto mated O&M, and remote management"
+   ],
+   [
+    "Graphic card",
+    "Integrated display control unit, resolution: 1920x1080"
+   ],
+   [
+    "Operating system",
+    "Microsoft® Windows Server, Red Hat Enterprise Linux, SUS ELinux Enterprise Server, CentOS, Ubuntu Vmware EXSI and others. Please call Nettrix hotline 400-898-1688 for more information"
+   ],
+   [
+    "Working temperature",
+    "5℃-45℃ when working (please contact Nettrix for more information)"
+   ],
+   [
+    "Product certification",
+    "CCC and others"
+   ],
+   [
+    "Cabinet size",
+    "43.5mm (height)x432mm (width)x803.5mm (depth) 43.5mm (height)x482 (including lugs) mm(width)x814 (including hand screws) mm (depth)"
+   ],
+   [
+    "Weight under full configuration",
+    "27kg (excluding guide rail)"
+   ]
+  ],
+  "intro": "Nettrix R610 G30 is a high-density rack server. Equipped with Intel® Xeon® scalable processors, the server enables sound integration of performance, density and expandability with more intensive deployment and effective space utilization of data centers. The server applies to industries demand\u0002ing on density of deployment, e.g., Internet, communication or cloud computing.",
+  "applications": "",
+  "features": "1. Intensive deployment 2. Lower data center O&M cost",
+  "model": "R610 G30",
+  "images": [
+   "p1546_0f7cf075a4feb9419ed161eaa7353e70.jpg",
+   "p1546_2978823d3f985b77fa1b9bf82100df04.png",
+   "p1546_9f34e17a53acb0948bb0f19ab1ccafdb.png",
+   "p1546_c440cda7c5d2234a42250061619083ec.png",
+   "p1546_fadccf3c94edca89bcde2e8663a9a2f9.png"
+  ]
+ },
+ {
+  "id": "1545",
+  "lang": "en",
+  "specs": [
+   [
+    "Model",
+    "2U rack server"
+   ],
+   [
+    "processor",
+    "Available for two 2nd Gen Intel® Xeon® scalable processors"
+   ],
+   [
+    "Chipset",
+    "Intel C620 Series Chipset"
+   ],
+   [
+    "Memory",
+    "Sixteen DDR4 memory slots, 2933 MHz; available for memory ECC, memory mirror- ing, memory sparing and other protected modes; compatible with four DCPMM memories, 2666 MHz"
+   ],
+   [
+    "Storage controller",
+    "Available for directed mode, RAID0, RAID1, RAID10, RAID5, RAID50, RAID6, RAID60 and other storage modes When the RAID controller is used, super capacitor of Cache protection and features as RAID level migration, disk roaming, self-diagnosis and Web remote setup are available"
+   ],
+   [
+    "Local storage",
+    "Front: available for twelve 3.5-inch or 2.5-inch hard drives and compatible with eight NVMe hard drives Rear: available for two 2.5-inch hard drives Built-in: one SATA/PCI-EM.2 and one SD card"
+   ],
+   [
+    "Network interface",
+    "On-board NIC: 2 GE interfaces and 1 OCP, with NCSI function OCP can be configured with many interfaces, such as 2*GE, 2*10GE and 2*25GE"
+   ],
+   [
+    "PCI-Eexpandability",
+    "Available for expansion to six PCI-E 3.0 expansion slots, including one special slot for hard drive controller and one OCP slot"
+   ],
+   [
+    "Other interfaces",
+    "One RJ-45 management interface at the rear of the cabinet Two USB 3.0 interfaces at the rear of the cabinet, two optional USB 3.0/ USB 2.0 interfaces at the front of the cabinet One VGA interface at the rear of the cabinet, front VGA optional One optional serial port at the rear of the cabinet One Micro SD card slot inside the cabinet"
+   ],
+   [
+    "Power supply",
+    "550W/1200W high-efficiency platinum hot-plug power supply, available for 1+1 power supply redundancy, voltage range: 100-240 V AC (Please refer to the power input value on the nameplate label of the computer host)"
+   ],
+   [
+    "Fan module",
+    "3 hot-plug fan modules"
+   ],
+   [
+    "Management",
+    "Integrated BMC chip with external one 1GbpsRJ45 management interface, available for Redfish, SNMP, IPMI 2.0 and other standard interfaces; remote management interface based on IKVM/HTML 5, with functions of comprehensive fault diagnosis, automated O&M, and remote management"
+   ],
+   [
+    "Graphic card",
+    "Integrated display control unit, resolution: 1920x1080"
+   ],
+   [
+    "Operating system",
+    "Microsoft® Windows Server, Red Hat Enterprise Linux, SUS ELinux Enterprise Server, CentOS, Ubuntu Vmware EXSI and others. Please call Nettrix hotline 400-898-1688 for more information"
+   ],
+   [
+    "Product certification",
+    "CCC and others"
+   ],
+   [
+    "Cabinet size",
+    "87.8mm (height)x448mm (width)x729.8mm (depth) 87.8mm (height)x482 (including lugs) mm(width)x729.8mm (depth)"
+   ],
+   [
+    "Weight under full configuration",
+    "35kg (excluding guide rail)"
+   ]
+  ],
+  "intro": "Nettrix R420 G30 is a cost-effective dual-channel rack server. While meeting the computing demand, the server fulfills ultimate cost optimization.Besides, it is available for flexible configura\u0002tion of memory and network resources. Applicable to a broad range of business scenarios, e.g., big data, virtualization or database, the server brings high ROI for clients.",
+  "applications": "",
+  "features": "1. High cost performance 2. Higher ROI",
+  "model": "R420 G30",
+  "images": [
+   "p1545_0d044a2b7d327131f4beb0b19036a9a9.png",
+   "p1545_0f7cf075a4feb9419ed161eaa7353e70.jpg",
+   "p1545_121dc5f223ce880ce4f27f2491ca33ea.png",
+   "p1545_c3128b420e0033dcca9524fa4161058a.png",
+   "p1545_d1a6e066228168be855f88626b647245.png"
+  ]
+ },
+ {
+  "id": "1543",
+  "lang": "en",
+  "specs": [
+   [
+    "Model",
+    "4U rack server"
+   ],
+   [
+    "Processor",
+    "Available for four 2nd Gen Intel® Xeon® scalable processors"
+   ],
+   [
+    "Chipset",
+    "Intel C620 Series Chipset"
+   ],
+   [
+    "Memory",
+    "Forty-eight DDR4 memory slots, 2933 MHz; available for memory ECC, memory mirroring, memory sparing and other protected modes; compatible with twen ty-four DCPMM memories, 2666MHz"
+   ],
+   [
+    "Storage controller",
+    "Available for directed mode, RAID0, RAID1, RAID10, RAID5, RAID50, RAID6, RAID60 and other storage modes When the RAID controller is used, super capacitor of Cache protection and features as RAID level migration, disk roaming, self-diagnosis and Web remote setup are available"
+   ],
+   [
+    "Local storage",
+    "Available for twenty-four 2.5-inch hard drives and compatible with eight NVMe hard drives; Built-in: one SATA/PCI-E M.2 + one PCI-E M.2, two SD cards"
+   ],
+   [
+    "Network interface",
+    "Integrated 1G dual-port RJ45 and 10G dual-port optical fiber network interfaces"
+   ],
+   [
+    "PCI-Eexpandability",
+    "Available for expansion to fourteen PCI-E 3.0 expansion slots"
+   ],
+   [
+    "Other interfaces",
+    "One RJ-45 management interface at the rear of the cabinet; Four USB 3.0 interfaces in the rear of the cabinet, two optional USB 2.0 interfaces at the front of the cabinet; One VGA interface at the rear of the cabinet, front VGA optional; One optional serial port at the rear of the cabinet; Two Micro SD card slots inside the cabinet;"
+   ],
+   [
+    "Power supply",
+    "550W/1200W high-efficiency platinum hot-plug power supply, available for 1+1 power supply redundancy, voltage range: 100-240 V AC (Please refer to the power input value on the nameplate label of the computer host)"
+   ],
+   [
+    "Fan module",
+    "4 hot-plug fan modules, available for N+1 fan redundancy"
+   ],
+   [
+    "Management",
+    "Integrated BMC chip with external one 1Gbps RJ45 management interface, available for Redfish, SNMP, IPMI 2.0 and other standard interfaces; remote management interface based on IKVM/HTML 5, with functions of comprehensive fault diagnosis, automated O&M, and remote management."
+   ],
+   [
+    "Graphic card",
+    "Integrated display control unit, resolution: 1920x1080"
+   ],
+   [
+    "Operating system",
+    "Microsoft® Windows Server, Red Hat Enterprise Linux, SUS ELinux Enterprise Server, CentOS, Ubuntu Vmware EXSI and others. Please call Nettrix hotline 400-898-1688 for more information"
+   ],
+   [
+    "Working temperature",
+    "5℃-40℃ when working (please contact Nettrix for more information)"
+   ],
+   [
+    "Product certification",
+    "CCC and others"
+   ],
+   [
+    "Cabinet size",
+    "175.5mm (height) x 447mm (width) (excluding lugs) x793mm (depth)"
+   ],
+   [
+    "Weight under full configuration",
+    "50kg (excluding guide rail)"
+   ]
+  ],
+  "intro": "Nettrix R840 G30 Server is a high-end 4U server product tailored for mission-critical workloads. Arranged with such mission-critical models as database, virtualization, big data, cloud computing and U2L, the server renders incomparable reliability and sound quality to users based on amazing computing and expanding capabilities.",
+  "applications": "",
+  "features": "1. Focused on enterprise-level mission-critical application 2. High reliability and performance, expansibility and manageability",
+  "model": "R840 G30",
+  "images": [
+   "p1543_0a40128f8842101e2d508fda0656f493.png",
+   "p1543_0f7cf075a4feb9419ed161eaa7353e70.jpg",
+   "p1543_1624d28904a0d5efee492f4ef597e021.png",
+   "p1543_e17550f9019d256dafab3f6911a115c9.png",
+   "p1543_ef8adfd4b458216dd0e5d3b6d663560d.png"
+  ]
+ },
+ {
+  "id": "1590",
+  "lang": "zh",
+  "specs": [
+   [
+    "形态",
+    "8U机架服务器"
+   ],
+   [
+    "处理器",
+    "支持2颗第四代/第五代英特尔® 至强® 可扩展处理器，TDP 350W"
+   ],
+   [
+    "内存",
+    "32个DDR5内存插槽，最高5600MHz, 支持内存 ECC、内存镜像、内存热备等多种保护模式"
+   ],
+   [
+    "存储控制器",
+    "支持直通、RAID0、1、10、5、50、6、60 等多种存储方案 配置RAID控制器时，可支持Cache超级电容保护 提供RAID级别迁移、磁盘漫游、自诊断、Web 远程设置等功能，支持RAID卡安全启动"
+   ],
+   [
+    "本地存储",
+    "前置：支持12个3.5寸(含4个NVMe) + 8个2.5寸NVMe，支持热插拔 内置：最大2个M.2"
+   ],
+   [
+    "网络接口",
+    "网卡：1个OCP3.0，具备NCSI功能 OCP3.0可选配多种接口"
+   ],
+   [
+    "PCI-E扩展",
+    "最大可配置9个PCIe 5.0 1个OCP 1个 RAID卡专用插槽 支持智能网卡"
+   ],
+   [
+    "GPU",
+    "支持NVLink GPU 8个"
+   ],
+   [
+    "电源",
+    "可选6* 3000W/3300W 54V 高效热插拔电源 同时支持2* 2700W电源， 支持54V 3+3冗余，12V 1+1冗余 电压范围 100-240Vac( 请以主机铭牌标签上的电源输入值为准 )"
+   ],
+   [
+    "风扇模块",
+    "14个热插拔风扇模组，支持N+1冗余"
+   ],
+   [
+    "操作系统",
+    "RedHat Enterprise Linux 、 SUSE Linux Enterprise Server、 CentOS、 Ubuntu、 Vmware EXSi 等"
+   ],
+   [
+    "工作温度",
+    "5 ℃ ～35 ℃( 详情请咨询宁畅公司 )"
+   ],
+   [
+    "宁畅 风液CDU 运营商批量部署",
+    "某运营商智算中心项目，建设千卡集群，AI算力1076PFLOPS。其中40台8U液冷GPU服务器，搭配风液CDP实现1：1配比解决方案。"
+   ]
+  ],
+  "intro": "宁畅X680 G55 是一款基于第四代/第五代英特尔® 至强® 可扩展处理器的高端8U机架式服务器。配置NVlink专业GPU AI加速卡，满足超高密度AI算力应用需求，适用于大规模集群部署。",
+  "applications": "AI 大模型集群训练",
+  "features": "极致性能灵活扩展 支持2颗第四代/第五代英特尔® 至强® 可扩展处理器，单CPU最高64核心 支持32个DDR5，1DPC支持5600MHz内存频率，内存带宽提升75% 可支持12个3.5寸加8个2.5寸硬盘 全面支持PCIe 5.0协议，传输速率提升100% 极简运维智能管理 带外可视化管理，可远程精准定位物理设备位置信息，进一步优化运维效率 宕机自动记录，支持宕机日志在线查看及下载，精准定位故障 提供关键部件的健康状态监控和上报功能，实现产品全生命周期的智能服务 极度冷静绿色节能 8个GPU实现高性能在线训练和推理：8个专业卡互连 优化深度学习训练的GPU Direct效率",
+  "model": "X680 G55",
+  "images": [
+   "p1590_2bd4847907774fbc802b8f7d3562ebb8.png",
+   "p1590_459b21bc6df64657ec6217f631a3efda.png",
+   "p1590_6693d02817618d444c58d4321393fe80.png",
+   "p1590_6d6a2f4e64c56fbadaf6cf79d75c091a.png",
+   "p1590_a107e7d4586353c71e14e763615f44f2.png",
+   "p1590_a9550774c3dd5b36cc90a9c8296f3fcd.png",
+   "p1590_b94cd2fa258f98bb956353a72b21ba99.png",
+   "p1590_d441d691325fc07716d24cc568722681.png",
+   "p1590_e0a4752479f6e3ab56050fce988b9072.png"
+  ]
+ },
+ {
+  "id": "1591",
+  "lang": "zh",
+  "specs": [
+   [
+    "形态",
+    "4U机架服务器"
+   ],
+   [
+    "处理器",
+    "支持2颗第四代/第五代智能英特尔® 至强® 可扩展处理器，TDP 350W"
+   ],
+   [
+    "内存",
+    "32个DDR5内存插槽，最高5600MHz, 支持内存 ECC、内存镜像、内存热备等多种保护模式"
+   ],
+   [
+    "存储控制器",
+    "支持直通、RAID0、1、10、5、50、6、60 等多种存储方案 配置RAID控制器时，可支持Cache超级电容保护，提供RAID级别迁移、磁盘漫游、自诊断、Web 远程设置等功能，支持RAID卡安全启动"
+   ],
+   [
+    "本地存储",
+    "前置：最大支持24个3.5/2.5寸 硬盘 最大支持16个NVMe，支持热插拔 内置：最大2个M.2，1个板载EMMC芯片"
+   ],
+   [
+    "网络接口",
+    "网卡：1个OCP3.0，具备NCSI功能 OCP3.0可选配 2*1GE、2*10GE、2*25GE、2*100GE、2*200GE等多种接口"
+   ],
+   [
+    "PCI-E扩展",
+    "内置支持1张RAID卡专用插槽 支持12个PCIe5.0扩展插槽（不含RAID卡、OCP专用） 最大支持10个双宽GPU"
+   ],
+   [
+    "其他接口",
+    "机箱后部：1个RJ-45管理接口，2个USB 3.0接口，1个VGA接口 机箱前部：可选配2个USB3.0+VGA"
+   ],
+   [
+    "电源",
+    "可选2700W CRPS 高效白金热插拔电源， 支持 2+2冗余， 电压范围 100-240Vac( 请以主机铭牌标签上的电源输入值为准 )"
+   ],
+   [
+    "风扇模块",
+    "8个热插拔风扇模组，最大支持风扇N+1冗余"
+   ],
+   [
+    "管理功能",
+    "集成 BMC芯片，对外提供1个1Gbps RJ45管理口，支持Redﬁsh、SNMP、IPMI2.0等标准接口；基于IKVM/HTML5的远程管理界面，提供全面的故障诊断、自动化运维、远程管理的功能，支持双flash冗余备份。BIOS支持中文界面。"
+   ],
+   [
+    "操作系统",
+    "Microsoft Windows Server、 RedHat Enterprise Linux 、 SUSE Linux Enterprise Server、 CentOS、 Ubuntu、 Vmware EXSi 等"
+   ],
+   [
+    "工作温度",
+    "5 ℃ ～35 ℃( 详情请咨询宁畅公司 )"
+   ]
+  ],
+  "intro": "宁畅X640 G50 是一款基于第四代/第五代英特尔® 至强® 可扩展处理器的高端4U机架式服务器。配置最大10张双宽全高全长专业GPU AI加速卡，满足超高密度AI算力应用需求，适用于大规模集群部署。",
+  "applications": "AI大模型集群训练",
+  "features": "极致性能灵活扩展 支持2颗第四代/第五代智能英特尔® 至强® 可扩展处理器，单CPU最高64核心 支持32个DDR5，1DPC支持5600MHz内存频率，内存带宽提升75% 最大支持24个3.5寸硬盘，兼容NVMe SSD 全面支持PCIe 5.0协议，传输速率提升100% 极简运维智能管理 带外可视化管理，可远程精准定位物理设备位置信息，进一步优化运维效率 宕机自动记录，支持宕机日志在线查看及下载，精准定位故障 提供关键部件的健康状态监控和上报功能，实现产品全生命周期的智能服务 极度冷静绿色节能 8个GPU实现高性能在线推理：8个专业卡互连 优化深度学习训练的GPU Direct效率",
+  "model": "X640 G50",
+  "images": [
+   "p1591_2bd4847907774fbc802b8f7d3562ebb8.png",
+   "p1591_5156401a72f3c0c2b71e0fd0cc2e604c.png",
+   "p1591_58d0f39db87930d1c39753b2fd4132bd.png",
+   "p1591_6693d02817618d444c58d4321393fe80.png",
+   "p1591_9d1f6da3c359c0de6b391b79551d4d65.png",
+   "p1591_a107e7d4586353c71e14e763615f44f2.png",
+   "p1591_b0f4ff95250ecc58802e347470799b9d.png",
+   "p1591_b94cd2fa258f98bb956353a72b21ba99.png",
+   "p1591_d441d691325fc07716d24cc568722681.png"
+  ]
+ },
+ {
+  "id": "1575",
+  "lang": "zh",
+  "specs": [
+   [
+    "形态",
+    "2U机架服务器"
+   ],
+   [
+    "处理器",
+    "支持2颗第四代/第五代英特尔® 至强® 可扩展处理器，TDP 385W"
+   ],
+   [
+    "内存",
+    "32个DDR5内存插槽，最高5600MHz, 支持内存镜像、内存热备、内存故障隔离等多种保护模式"
+   ],
+   [
+    "存储控制器",
+    "支持直通、RAID0、1、10、5、50、6、60 等多种存储方案 配置RAID控制器时，可支持4G/8G Cache超级电容保护，提供RAID级别迁移、磁盘漫游、自诊断、Web 远程设置等功能，支持RAID卡安全启动，支持国密算法，支持串口远程Debug"
+   ],
+   [
+    "本地存储",
+    "前置：最大支持12个3.5寸硬盘，支持热插拔; 最大支持24个2.5寸硬盘，兼容24个NVMe硬盘，支持热插拔 内置：最大2个SATA/PCIe M.2，1个板载eMMC芯片"
+   ],
+   [
+    "网络接口",
+    "OCP 3.0网卡，具备NCSI功能，可选配 2*1GE、2*10GE、2*25GE、2*100GE、2*200GE等多种接口"
+   ],
+   [
+    "PCIe扩展",
+    "最大可配置9个PCIe 5.0扩展插槽，包含1个OCP插槽 最大支持4个双宽GPU或6个单宽GPU"
+   ],
+   [
+    "其他接口",
+    "机箱后部：1个RJ45管理接口，2个USB 3.0接口，1个VGA接口 机箱前部：可选配2个USB 3.0+VGA或者USB 2.0 机箱内部：内置1个USB 3.0接口"
+   ],
+   [
+    "电源",
+    "可选 2000W/2700W/3200W CRPS 高效铂金/钛金热插拔电源， 支持 1+1 冗余， 电压范围 100-240Vac( 请以主机铭牌标签上的电源输入值为准 )"
+   ],
+   [
+    "风扇模块",
+    "6个6056热插拔风扇模组，支持N+2冗余"
+   ],
+   [
+    "管理功能",
+    "集成BMC芯片，对外提供1个1Gbps RJ45管理口，支持Redfish、SNMP、IPMI 2.0等标准接口，基于iKVM/HTML5的远程管理界面，提供全面的故障诊断、自动化运维、远程管理的功能，支持BMC双flash冗余备份；最大支持2GB故障日志及故障录像存储，支持BMC Linux kernel dump日志下载用于故障诊断"
+   ],
+   [
+    "操作系统",
+    "Microsoft Windows Server、RedHat Enterprise Linux、SUSE Linux Enterprise Server、CentOS、Ubuntu、Oracle、VMware ESXI、Debian 、Rocky、Kylin、Redflag、OpenAnolis、OpenEuler 等"
+   ],
+   [
+    "工作温度",
+    "5 ℃ ～35 ℃( 详情请咨询宁畅公司 )"
+   ],
+   [
+    "机箱尺寸",
+    "770mm（长）*446mm（宽）（不含箱耳）*87mm（高） 770mm（长）*482mm（宽）（含箱耳）*87mm（高）"
+   ],
+   [
+    "整机净重",
+    "最大45KG（以实际配置为准）"
+   ]
+  ],
+  "intro": "宁畅X620 G50是一款基于第四代/第五代英特尔® 至强® 可扩展处理器的高端2U机架式服务器。可根据业务需求对资源进行灵活配置，满足各种各行业应用需求，完美适用于机器学习、AI推理、云计算、高性能计算、云存储、大数据、虚拟化、办公系统等应用场景。",
+  "applications": "机器学习、AI推理、云计算、高性能计算、云存储、大数据、虚拟化、办公系统等",
+  "features": "极致性能灵活扩展 支持2颗第四代/第五代英特尔® 至强® 可扩展处理器，单CPU最高64核心，计算性能强劲 支持多达32个DDR5，最大频率5600MHz，内存带宽提升75% 支持12个3.5寸或24个2.5寸硬盘，兼容NVMe SSD，实现存储资源的个性化选择 灵活扩展OCP网卡以及PCIe插卡，按需配置网络资源，全面支持PCIe 5.0协议，传输速率提升100% 简运维智能管理 免工具维护设计，外围部件实现快速拆装，大大缩短运维时间 带外可视化管理，可远程精准定位物理设备位置信息，进一步优化运维效率 宕机自动记录，支持宕机日志在线查看及下载，精准定位故障 提供关键部件的健康状态监控和上报功能，实现产品全生命周期的智能服务 极度冷静绿色节能 全新结构设计，进风面积增加15%，散热性能提升8% 双状态三重调速机制，使整机散热根据环境温度以及负载真实状况进行动态调节，达到绿色节能的效果 专利定制风扇，风量提升30%，功耗降低15%，噪音下降10%，风冷亦可冷·静",
+  "model": "X620 G50",
+  "images": [
+   "p1575_21438207ee461c3294fddc09a59aada8.png",
+   "p1575_24a9513f7bd7532093895fa3db4bdea8.png",
+   "p1575_2bd4847907774fbc802b8f7d3562ebb8.png",
+   "p1575_3c7bf1bf6f4fc939985683aa9eb3ff4f.png",
+   "p1575_6693d02817618d444c58d4321393fe80.png",
+   "p1575_a107e7d4586353c71e14e763615f44f2.png",
+   "p1575_b94cd2fa258f98bb956353a72b21ba99.png",
+   "p1575_d441d691325fc07716d24cc568722681.png",
+   "p1575_f791e7aff7e6f6c456d7d239184859b1.png"
+  ]
+ },
+ {
+  "id": "1556",
+  "lang": "zh",
+  "specs": [
+   [
+    "形态",
+    "6U机架式服务器机箱"
+   ],
+   [
+    "处理器",
+    "支持2颗第三代智能英特尔®至强®可扩展处理器"
+   ],
+   [
+    "芯片组",
+    "IntelC621A系列芯片组"
+   ],
+   [
+    "内存",
+    "32个DDR4内存插槽3200MHz,支持内存ECC"
+   ],
+   [
+    "本地存储",
+    "CPU仓：最大支持12x 3.5/2.5寸硬盘； GPU仓：最大支持8x 2.5 寸 GPU 直连U.2 硬盘（可选0/4/8盘） 2x M.2"
+   ],
+   [
+    "网络",
+    "可选万兆双口RJ45、25G双口光纤、万兆双口光纤等多种网络接口"
+   ],
+   [
+    "PCI-E扩展",
+    "最大支持10个PCI-E4.0插槽（支持1个OCP）"
+   ],
+   [
+    "GPU扩展",
+    "8个NVIDIA SXM4 GPU"
+   ],
+   [
+    "其他端口",
+    "支持1个独立IPMI管理口、1个串口、2个前置USB3.0接口、2个后置USB3.0接口、1个前置VGA接口、1个后置VGA接口"
+   ],
+   [
+    "电源",
+    "可选54V 3000W或3500W CRPS高效白金电源，可选3+1或者2+2冗余电压范围100-240Vac(请以主机铭牌标签上的电源输入值为准)"
+   ],
+   [
+    "管理功能",
+    "集成双BMC芯片，支持IPMI2.0、SOL、KVMOverIP、虚拟媒介等高级管理功能，对外提供1个1GbpsRJ45管理口，可支持NCSI功能"
+   ],
+   [
+    "显卡",
+    "集成显示控制器，分辨率1920x1080"
+   ],
+   [
+    "操作系统",
+    "Microsoft®WindowsServer、RedHatEnterpriseLinux、SUSELinuxEnterpriseServer、Ubuntu等详情请咨询宁畅热线400-898-1688"
+   ],
+   [
+    "工作温度",
+    "工作时5℃～35℃(详情请咨询宁畅公司)"
+   ],
+   [
+    "机箱规格",
+    "263.5mm(高)x481mm(宽)x798mm(深)"
+   ],
+   [
+    "满配重量",
+    "105KG"
+   ]
+  ],
+  "intro": "X660 G45是专门为深度学习训练开发的高性能计算平台，采用最新的英特尔®至强®可扩展处理器为GPU计算提供强大平台支持，搭载8个NVIDIA® SXM4 GPU。性能卓越，算力超群，为深度学习用户提供接电即用的开发支持。",
+  "applications": "",
+  "features": "高性能计算架构 满配8颗NVIDIA® SXM4 GPU，通过 NVIDIA®NVLINK™互联互通。 最大支持8颗GPU搭配各自专属用途的200G网络和U.2存储。让信息交互更快捷易用 为庞大计算集群而生 最大支持8x Nvlink GPU + 200G急速网络通信。配合200G网络交换设备实现网络部署，搭建GPU高速集群。完成海量的并发在线数据处理同时将结果分发到用户终端。 自主设计，支持全功能定制 服务器所有主要部件和BIOS，BMC软件全部自主设计可为用户提供按需定制功能在批量部署时满足用户机房特殊规格和管理需求",
+  "model": "X660 G45",
+  "images": [
+   "p1556_01b7dbae2fb705d7b3cc46ec6b29d50b.png",
+   "p1556_2bd4847907774fbc802b8f7d3562ebb8.png",
+   "p1556_6693d02817618d444c58d4321393fe80.png",
+   "p1556_a107e7d4586353c71e14e763615f44f2.png",
+   "p1556_b3629d21f88d18aac37de7c7e759926c.png",
+   "p1556_b69365d7f3352f746527dbec483d963b.png",
+   "p1556_b94cd2fa258f98bb956353a72b21ba99.png",
+   "p1556_d441d691325fc07716d24cc568722681.png",
+   "p1556_d9c5782b0c444667fb04f7e9cf16c418.png"
+  ]
+ },
+ {
+  "id": "1555",
+  "lang": "zh",
+  "specs": [
+   [
+    "形态",
+    "4U机架式服务器机箱"
+   ],
+   [
+    "处理器",
+    "支持2颗第三代智能英特尔®至强®可扩展处理器"
+   ],
+   [
+    "芯片组",
+    "IntelC621A系列芯片组"
+   ],
+   [
+    "内存",
+    "支持32个 DDR4 内存插槽3200MHz ECC RDIMM/LRDIMM类型内存"
+   ],
+   [
+    "本地存储",
+    "支持24个3.5寸硬盘；支持16个U.2 SSD 支持2个M.2 SATA SSD"
+   ],
+   [
+    "网络",
+    "可选千兆双口RJ45、25G双 口光纤、万兆双口光纤，IB等多种网络接口，支持网络唤醒-"
+   ],
+   [
+    "PCI-E扩展",
+    "支持12个PCI-E4.0插槽 -（支持一个OCP网卡，支持≥4个PCIe 4.0全高全长扩展插槽，其中PCIe X16插槽8个）"
+   ],
+   [
+    "GPU扩展",
+    "包 含 但 不 限 于 ： NVIDIA® A800 NVIDIA® A40 NVIDIA® A10 NVIDIA® Tesla® T4 NVIDIA® RTX 8000/6000/5000/4000 其 他 G PU 请 咨 询 宁 畅 热 线 4 00-898-1688"
+   ],
+   [
+    "其他端口",
+    "端口：支持1个独立IPMI管理口、1个串口、2个前置USB3.0接口、2个后置USB3.0接口、1个前置VGA接口、1个后置VGA接口"
+   ],
+   [
+    "电源",
+    "可选1200W/1600W/2000W CRPS高效白金电源，可选3+1或者2+2冗余电压范围100-240Vac(请以主机铭牌标签上的电源输入值为准)"
+   ],
+   [
+    "管理功能",
+    "集成双BMC芯片，支持IPMI2.0、SOL、KVMOverIP、虚拟媒介等高级管理功能，对外提供1个1GbpsRJ45管理口，可支持NCSI功能"
+   ],
+   [
+    "显卡",
+    "集成显示控制器，分辨率1920x1080"
+   ],
+   [
+    "操作系统",
+    "Microsoft®WindowsServer、RedHatEnterpriseLinux、SUSELinuxEnterpriseServer、Ubuntu等详情请咨询宁畅热线400-898-1688"
+   ],
+   [
+    "工作温度",
+    "工作时5℃～35℃(详情请咨询宁畅公司)"
+   ],
+   [
+    "机箱规格",
+    "175.8mm(高)x432mm(宽)x798mm(深)"
+   ],
+   [
+    "满配重量",
+    "84KG"
+   ]
+  ],
+  "intro": "宁畅X640 G40兼备训练与推理功能的全能型GPU服务器。采用最新一代双路英特尔®至强®可扩展处理器，支持多达8个训练GPU，专为高密度GPU计算提供全方位的性能支持。产品支持多种不同的GPU拓扑结构， 针对不同的应用和模型进行GPU互联优化，是高效全能的计算平台。同时对市面主流GPU进行了适配，完美兼容多种GPU类型。满足客户的灵活需求。",
+  "applications": "",
+  "features": "灵活配置，优化性能 8个GPU实现高性能在线推理：8个专业卡互连，优化深度学习训练的GPU Direct效率，高密度码流处理：8个NVIDIA® Tesla® T4同时接入，实现百路以上高清处理 高性价比HPC 丰富扩展，优化管理 支持高速网络，存储和其他I O扩展，16个 U.2硬盘。为高端 计算平台提供高速传输和数据存储能力， 同时进 一 步优化运维效率 ， 拥有专业管理平台能够实现对市面主流的各类G PU实 现识别， 监控，风扇调速支持，故障报警等功能 支持高强度GPU计算 支持第三代智能英特尔®至强®可扩展处理器，提供强大的X86处理平台针对训练应用，支持8个NVIDIA® A800/ NVIDIA® A40全速7*24h工作，针对推理应用，支持8个NVIDIA® A10/T4 提供在线大数据处理",
+  "model": "X640 G40",
+  "images": [
+   "p1555_2bd4847907774fbc802b8f7d3562ebb8.png",
+   "p1555_6693d02817618d444c58d4321393fe80.png",
+   "p1555_a107e7d4586353c71e14e763615f44f2.png",
+   "p1555_a6d3dd046d0ca892de2282f15bdbe358.png",
+   "p1555_b48eb375223c01e4e3709ff49c840808.png",
+   "p1555_b94cd2fa258f98bb956353a72b21ba99.png",
+   "p1555_d441d691325fc07716d24cc568722681.png",
+   "p1555_dafc8952eaf605a8637389bdc6a95cbe.png",
+   "p1555_faefc4b90a66e219332f135eec8a09ef.png"
+  ]
+ },
+ {
+  "id": "1553",
+  "lang": "zh",
+  "specs": [
+   [
+    "形态",
+    "2U机架式服务器机箱"
+   ],
+   [
+    "处理器",
+    "支持2颗第三代智能英特尔®至强®可扩展处理器"
+   ],
+   [
+    "芯片组",
+    "IntelC621A系列芯片组"
+   ],
+   [
+    "内存",
+    "支持32个 DDR4 内存插槽3200MHz ECC RDIMM/LRDIMM类型内存"
+   ],
+   [
+    "存储控制器",
+    "板载支持1个PCI-E4.0x8插槽，用于SAS/RAID卡扩展，支持RAID0、1、5、6"
+   ],
+   [
+    "本地存储",
+    "前置：最大支持12个3.5寸硬盘，最大兼容8个NVMe硬盘，支持热插拔 后置：最大支持4个2.5寸硬盘，最大兼容4个NVMe硬盘，支持热插拔 支持2个M.2 SATA SSD"
+   ],
+   [
+    "网络",
+    "可选万兆双口RJ45、25G双口光纤、万兆双口光纤等多种网络接口"
+   ],
+   [
+    "PCIe扩展",
+    "最大支持10个PCIe 4.0 x16插槽（包含1个OCP网卡），支持PCIe 4.0全高全长扩展插槽"
+   ],
+   [
+    "GPU扩展",
+    "支持双宽GPU 包 含 但 不 限 于 ： NVIDIA® A800/L20 NVIDIA® A40 NVIDIA® A10 NVIDIA® Tesla® T4/L2 其 他 G PU 请 咨 询 宁 畅 热 线 4 00-898-1688"
+   ],
+   [
+    "其他端口",
+    "1个独立IPMI管理口 2个前置USB2.0接口 2个后置USB3.0接口 1个后置VGA接口"
+   ],
+   [
+    "电源",
+    "可选2000W或2200W CRPS高效白金电源，支持1+1冗余 电压范围100-240Vac(请以主机铭牌标签上的电源输入值为准)"
+   ],
+   [
+    "管理功能",
+    "集成BMC芯片，不依赖主机操作系统进行远程操作。对外提供1个1Gbps RJ45管理口，支持Redﬁsh、SNMP、IPMI2.0等标准接口；提供远程监控图形化界面，可实现对服务器的完全控制，包括远程开关机、重启、更新Firmware，虚拟KVM，虚拟软驱，虚拟光驱、虚拟介质重定向等操作，支持IPv4/IPv6；支持BIOS中文界面显示；支持批量安全擦除"
+   ],
+   [
+    "显卡",
+    "集成显示控制器，分辨率1920x1080"
+   ],
+   [
+    "操作系统",
+    "Microsoft Windows Server 2016及以上、Red Hat Enterprise Linux 7及以上、SUSE Linux Enterprise Server 11及以上、Vmware ESXI 6.7及以上、银河麒麟V10及以上"
+   ],
+   [
+    "工作温度",
+    "工作时5℃～35℃(详情请咨询宁畅公司)"
+   ]
+  ],
+  "intro": "宁畅X620 G40 采用最新一代英特尔®至强®可扩展处理器为平台，性能提升的同时支持PCIe 4.0高速总线技术，完美支持 NVIDIA®各类最新型GPU加速服务 。 是最为理想的AI推理平台。同时X620 G40还完全胜任 桌面虚拟化 ， 云游戏 ， 视频流转码的多用途需求。是一专多能的最佳代名词",
+  "applications": "",
+  "features": "性能强大灵活扩展 支持第三代智能英特尔®至强®可扩展处理器 全新升级的高速PCIe 4.0总线，充分发挥GPU算力 12个3.5寸/2.5寸扩展盘位提供单机百T以上存储能力 多种应用完美支持 大容量存储 + 个NVIDIA® Tesla® T4加速，为AI线上推理提供综合处理能力 高速NVME +NVIDIA® A800，支持GPU辅助CAE和科学计算 高主频处理器 + NVIDIA® A40，支持几十个设计云桌面并发和渲染 支持各类云游戏，视频流转码专业GPU加速方案 智能管理绿色节能 面向大规模数据中心部署 ， 提供开放的管理平台 ， 全面覆盖 RedFish、IPMI、 SNMP等多种管理协议 关键部件健康状态监控和上报功能，为数据中心运维保驾护航 绿色 节能设计 ，高效节 能智 能调速， 尤其针对 GPU的不同运行特性和环境提供优化超频，功耗平衡，绿色节能等多种工作模式 - 服务器支持异构拓扑配置和一键切换，可根据应用需要通过软件切换无需开箱",
+  "model": "X620 G40",
+  "images": [
+   "p1553_2bd4847907774fbc802b8f7d3562ebb8.png",
+   "p1553_3f40fd1af7cd6a3f0bb6f9610abd6551.png",
+   "p1553_6693d02817618d444c58d4321393fe80.png",
+   "p1553_a107e7d4586353c71e14e763615f44f2.png",
+   "p1553_ab0e93f5780bca773e2bed0f4905f53c.png",
+   "p1553_b94cd2fa258f98bb956353a72b21ba99.png",
+   "p1553_d441d691325fc07716d24cc568722681.png",
+   "p1553_e4347e17a20a4ec708ca698825865650.png",
+   "p1553_e8540dc7010a6602346f45a758761016.png"
+  ]
+ },
+ {
+  "id": "1541",
+  "lang": "en",
+  "specs": [
+   [
+    "Model",
+    "4U rack server cabinet"
+   ],
+   [
+    "Processor",
+    "Available for two 2nd Gen Intel® Xeon® scalable processors"
+   ],
+   [
+    "Chipset",
+    "Intel C620 Series Chipset"
+   ],
+   [
+    "Memory",
+    "Sixteen DDR4 memory slots, 2933 MHz; available for memory ECC, with expansion to 2TB memory at most"
+   ],
+   [
+    "Storage controller",
+    "Available for directed mode, RAID0, RAID1, RAID10, RAID5, RAID50, RAID6, RAID60- and other storage modes; when the RAID controller is used, super capacitor of Cache protection and features as RAID level migration, disk roaming, self-diagno sis and Web remote setup are available"
+   ],
+   [
+    "Local storage",
+    "Front: available for twenty-four 2.5-inch hard drives; Available for four U.2SSDs and two M.2 SATA SSDs"
+   ],
+   [
+    "Network",
+    "Integrated 1G dual-port RJ45, various optional interfaces of 10G dual-port RJ45, 25G dual-port optical, 10G dual-port optical, etc."
+   ],
+   [
+    "PCI-Eexpandability",
+    "Available for twelve or twenty-two PCI-E expansion slots, expandable to OCP NIC (Including one special slot for RAID NIC)"
+   ],
+   [
+    "GPUexpandability",
+    "Configuration 1: available for eight FHFL (full-height and full-length) dual-width GPUs or sixteen HHHL (half-height and half-length) single-width GPUs Configuration 2: available for four FHFL (full-height and full-length) dual-width GPUs or eight HHHL (half-height and half-length) single-width GPUs"
+   ],
+   [
+    "List of available GPUs",
+    "Including but not limited to: NVIDIA® Tesla® V100/ NVIDIA® Tesla® V100S NVIDIA® Tesla® T4 NVIDIA Quadro® RTX 6000/8000 passive NVIDIA Quadro® P400/ P620/ P1000/ P2200/RTX 4000/ RTX 5000.SYNCII Please call Nettrix hotline 400-898-1688 for other GPUs"
+   ],
+   [
+    "Other interfaces",
+    "One RJ-45 management interface at the rear of the cabinet Two USB3.0 interfaces at the front of the cabinet Two USB3.0 interfaces at the rear of the cabinet One VGA interface at the front of the cabinet One VGA interface at the rear of the cabinet One serial port at the rear of the cabinet"
+   ],
+   [
+    "Power supply",
+    "1600W/2000W CRPS high-efficiency platinum hot-plug power supply, available for 3+1/2+2 power supply redundancy, voltage range: 100-240 V AC (Please refer to the power input value on the nameplate label of the computer host)"
+   ],
+   [
+    "Fan module",
+    "4 hot-plug fan modules, available for N+1 fan redundancy"
+   ],
+   [
+    "Management",
+    "Integrated BMC chip, available for advanced management of IPMI2.0, SOL, KVMOv er IP, virtual media, etc. with external one 1Gbps RJ45 management interface for enabling the NSCI function"
+   ],
+   [
+    "Graphic card",
+    "Integrated display control unit, resolution: 1920x1080"
+   ],
+   [
+    "Operating system",
+    "Microsoft® Windows Server, Red Hat Enterprise Linux, SUS ELinux Enterprise Server, CentOS, Ubuntu Vmware EXSI and others. Please call Nettrix hotline 400-898-1688 for more information"
+   ],
+   [
+    "Working temperature",
+    "5℃-35℃ when working (please contact Nettrix for more information)"
+   ],
+   [
+    "Product certification",
+    "CCC and others"
+   ],
+   [
+    "Cabinet size",
+    "175.5mm (height) x 482mm (width) x 793mm (depth)"
+   ],
+   [
+    "Weight under full configuration",
+    "58kg (excluding guide rail)"
+   ]
+  ],
+  "intro": "Nettrix X640 G30 is a versatile GPU server integrating training and reasoning functions. Adopting dual-channel Intel® Xeon® scalable processors, the server is available for training eight GPUs or reasoning sixteen GPUs and gives performance support to intensive GPU computing in all respects in particular. Accommodating a variety of GPU topological structures and optimizing GPU interconnection for different applications and models, the product is the most efficient computing platform.",
+  "applications": "",
+  "features": "1. Flexible architecture 2. Intensive and fast GPU computing",
+  "model": "X640 G30",
+  "images": [
+   "p1541_02f6540420b7aeaf59d7698934d294fb.png",
+   "p1541_0f7cf075a4feb9419ed161eaa7353e70.jpg",
+   "p1541_9f18f206075baed1bc878b40e96a69b2.png",
+   "p1541_aa30ae7076ba1ba5479f97faddb30dad.png",
+   "p1541_f272b55bcd0b87aa9c62fdca0f5f20f9.png"
+  ]
+ }
+]
