@@ -37,11 +37,21 @@ h2 { font-size: clamp(1.3rem, 2.5vw, 1.7rem); }
 p { margin: 0 0 1em; }
 
 .container { max-width: var(--max); margin: 0 auto; padding: 0 20px; }
+/* Skip link: hidden with the clip technique instead of a -9999px offset.
+   A large negative offset is what created a 10 000px horizontal scroll area
+   on the RTL (fa) pages, where overflow to the left IS scrollable. */
 .skip {
-  position: absolute; left: -9999px; top: 0; background: #fff; padding: 8px 14px;
+  position: absolute; left: 0; top: 0; background: #fff; padding: 8px 14px;
   z-index: 200; border-radius: 0 0 8px 0;
+  width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%);
+  white-space: nowrap;
 }
-.skip:focus { left: 0; }
+.skip:focus {
+  position: fixed; left: 0; top: 0; z-index: 300;
+  width: auto; height: auto; margin: 0; padding: 8px 14px;
+  overflow: visible; clip: auto; clip-path: none;
+}
 
 /* ---------------- topbar + header ---------------- */
 .topbar { background: var(--navy); color: rgba(255, 255, 255, 0.85); font-size: 13px; }
@@ -239,7 +249,15 @@ ul.checks.tick li::before { content: "✓"; color: var(--wa-dark); }
 .rfq-form input:focus, .rfq-form select:focus, .rfq-form textarea:focus {
   outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(232, 115, 12, 0.15);
 }
-.rfq-form .hp { position: absolute; left: -9999px; height: 0; width: 0; opacity: 0; }
+/* Honeypot ("website") field. It is pushed off-screen on the side that is NOT
+   scrollable in the current writing direction: overflow to the LEFT is
+   scrollable on RTL (fa) pages, and a -9999px left offset there produced a
+   10 000px wide horizontal scroll area on every page carrying the RFQ form.
+   The field keeps its real size and stays fillable (bot trap), just parked
+   on the safe side. */
+.rfq-form input.hp { position: absolute; top: 0; opacity: 0; }
+[dir="ltr"] .rfq-form input.hp { left: -9999px; right: auto; }
+[dir="rtl"] .rfq-form input.hp { left: auto; right: -9999px; }
 .privacy { display: flex; gap: 9px; align-items: flex-start; font-size: 0.83rem; color: var(--muted); margin: 6px 0 16px; }
 .privacy input { margin-top: 3px; accent-color: var(--accent); }
 .form-alt { font-size: 0.86rem; color: var(--muted); text-align: center; margin: 12px 0 0; }
@@ -282,17 +300,63 @@ ul.checks.tick li::before { content: "✓"; color: var(--wa-dark); }
 }
 .modal-x:hover { color: var(--ink); }
 
-/* ---------------- WhatsApp float ---------------- */
-/* Tawk.to live chat is set to "Bottom left" in the Tawk.to dashboard so it never
-   overlaps this primary WhatsApp inquiry button at bottom right. */
-.wa-float {
-  position: fixed; right: 20px; bottom: 20px; z-index: 150; width: 56px; height: 56px;
-  border-radius: 50%; background: var(--wa); color: #fff; display: flex;
-  align-items: center; justify-content: center; box-shadow: 0 6px 18px rgba(37, 211, 102, 0.45);
+/* ---------------- contact float (WeChat + Telegram + WhatsApp) ---------------- */
+/* Primary inquiry buttons pinned bottom-right. WeChat copies the ID to the
+   clipboard, Telegram opens t.me, WhatsApp stays as the secondary fallback. */
+.contact-float {
+  position: fixed; right: 20px; bottom: 20px; z-index: 150;
+  display: flex; flex-direction: column; gap: 10px; align-items: center;
+}
+.float-btn {
+  position: relative; width: 56px; height: 56px; border-radius: 50%;
+  border: none; padding: 0; margin: 0; cursor: pointer; color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 6px 18px rgba(11, 46, 79, 0.24);
   transition: transform 0.15s ease;
 }
-.wa-float:hover { transform: scale(1.08); }
-.wa-float svg { width: 30px; height: 30px; }
+.float-btn:hover { transform: scale(1.08); }
+.float-btn svg { width: 30px; height: 30px; }
+.float-btn.wa-float { background: var(--wa); box-shadow: 0 6px 18px rgba(37, 211, 102, 0.45); }
+.float-btn.tg-float { background: #229ed9; }
+.float-btn.wc-float { background: #07c160; }
+.float-tip {
+  position: absolute; right: 66px; top: 50%; transform: translateY(-50%);
+  background: var(--navy); color: #fff; font-size: 12.5px; font-weight: 600;
+  padding: 6px 11px; border-radius: 8px; white-space: nowrap;
+  opacity: 0; pointer-events: none; transition: opacity 0.15s ease;
+}
+.float-btn:hover .float-tip, .float-btn:focus-visible .float-tip { opacity: 1; }
+
+/* copy-to-clipboard WeChat button (footer / topbar / contact card) */
+.wb-copy {
+  background: none; border: none; padding: 0; margin: 0; cursor: pointer;
+  color: inherit; font: inherit; text-decoration: none;
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.wb-copy:hover { text-decoration: underline; }
+.topbar .tb-wechat {
+  background: none; border: none; padding: 0; cursor: pointer;
+  color: rgba(255, 255, 255, 0.92); font: inherit; font-size: 13px;
+}
+.topbar .tb-wechat:hover { color: #fff; text-decoration: underline; }
+.site-footer .wb-copy { color: rgba(255, 255, 255, 0.85); font-size: 14px; }
+.site-footer .wb-copy:hover { color: #fff; }
+.contact-list .cw-wechat { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; }
+.contact-list .cw-wechat .wb-copy { font-weight: 600; color: var(--navy-2); }
+.contact-list .cw-wechat .wb-copy:hover { color: var(--accent); }
+.contact-list .cw-wechat .wb-hint { font-size: 0.78rem; color: var(--muted); }
+.contact-list .cw-wa a { font-weight: 400; color: var(--muted); }
+.contact-list .cw-wa a:hover { color: var(--accent); }
+.btn-tg { background: #229ed9; color: #fff; margin-left: 8px; }
+.btn-tg:hover { background: #1b87ba; }
+
+/* copy-to-clipboard confirmation toast */
+.copy-toast {
+  position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%);
+  background: var(--navy); color: #fff; font-size: 14px; font-weight: 600;
+  padding: 11px 20px; border-radius: 10px; z-index: 400;
+  box-shadow: 0 8px 26px rgba(11, 46, 79, 0.32);
+}
 
 /* ---------------- footer ---------------- */
 .site-footer { background: var(--navy); color: rgba(255, 255, 255, 0.82); margin-top: 40px; font-size: 14px; }
@@ -343,8 +407,11 @@ ul.checks.tick li::before { content: "✓"; color: var(--wa-dark); }
   .banner-in { flex-direction: column; text-align: center; }
   .quote-banner p { font-size: 1.05rem; }
   .tb-item.tb-wa { display: none; }
+  .tb-item.tb-tg, .tb-item.tb-wechat { display: none; }
   .lang-switch { display: none; }
-  .wa-float { right: 14px; bottom: 14px; width: 52px; height: 52px; }
+  .contact-float { right: 14px; bottom: 14px; gap: 8px; }
+  .float-btn { width: 50px; height: 50px; }
+  .float-btn svg { width: 27px; height: 27px; }
 }
 
 /* ---- official stock list & product detail pages (build_products.py) ---- */
@@ -432,4 +499,73 @@ ul.checks.tick li::before { content: "✓"; color: var(--wa-dark); }
 }
 @media (max-width: 640px) {
   .g-hot { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* ============================================================
+   RTL (Persian / fa) — direction-aware overrides
+   The fa pages ship with <html lang="fa" dir="rtl">; every rule
+   below flips the physical left/right assumptions used above.
+   ============================================================ */
+[dir="rtl"] { text-align: right; }
+[dir="rtl"] body { direction: rtl; }
+
+/* --- skip link --- */
+[dir="rtl"] .skip { left: auto; right: 0; border-radius: 0 0 0 8px; }
+[dir="rtl"] .skip:focus { left: auto; right: 0; top: 0; }
+
+/* --- topbar / header --- */
+[dir="rtl"] .tb-note { margin-left: 0; margin-right: auto; }
+[dir="rtl"] .header-cta { margin-left: 0; margin-right: auto; }
+[dir="rtl"] .sub { left: auto; right: 0; }
+[dir="rtl"] .site-nav { left: 0; right: 0; }
+
+/* --- lists with markers --- */
+[dir="rtl"] .params li { padding: 2px 16px 2px 0; }
+[dir="rtl"] .params li::before { left: auto; right: 2px; }
+[dir="rtl"] ul.checks li { padding: 6px 26px 6px 0; }
+[dir="rtl"] ul.checks li::before { left: auto; right: 2px; }
+[dir="rtl"] .pd-prose ul { padding-left: 0; padding-right: 20px; }
+
+/* --- breadcrumb --- */
+[dir="rtl"] .breadcrumb li + li::before { content: "\\"; }
+
+/* --- modal --- */
+[dir="rtl"] .modal-x { right: auto; left: 14px; }
+
+/* --- tables & spec blocks --- */
+[dir="rtl"] .spec-table th, [dir="rtl"] .spec-table td { text-align: right; }
+[dir="rtl"] .spec-table tbody th { text-align: right; }
+
+/* --- mixed Latin / Persian runs (model numbers, SKUs) --- */
+[dir="rtl"] .spec-table td, [dir="rtl"] .spec-table tbody th,
+[dir="rtl"] .stock-attrs, [dir="rtl"] .params, [dir="rtl"] .prod-desc,
+[dir="rtl"] .pd-attrs, [dir="rtl"] .hot-card h3, [dir="rtl"] .stock-body h3,
+[dir="rtl"] .card p, [dir="rtl"] .lead, [dir="rtl"] .sub {
+  unicode-bidi: plaintext;
+}
+
+/* --- floating contact stack moves to the left edge --- */
+[dir="rtl"] .contact-float { right: auto; left: 20px; }
+[dir="rtl"] .float-tip { right: auto; left: 66px; }
+
+/* --- footer --- */
+[dir="rtl"] .f-langs a { margin-right: 0; margin-left: 10px; }
+[dir="rtl"] .sku-badge { margin-left: 0; margin-right: 8px; }
+
+/* --- form --- */
+[dir="rtl"] .form-alt { text-align: right; }
+[dir="rtl"] .privacy { text-align: right; }
+[dir="rtl"] .btn-tg { margin-left: 0; margin-right: 8px; }
+
+/* --- banner / hero copy alignment --- */
+[dir="rtl"] .quote-banner p, [dir="rtl"] .hero-sub, [dir="rtl"] .lead { text-align: right; }
+[dir="rtl"] .banner-in { flex-direction: row; }
+[dir="rtl"] .placeholder-card { text-align: center; }
+
+/* --- mirrored directional glyphs (→ becomes ←) --- */
+[dir="rtl"] .arr { display: inline-block; transform: scaleX(-1); }
+
+@media (max-width: 640px) {
+  [dir="rtl"] .contact-float { left: 14px; right: auto; }
+  [dir="rtl"] .float-tip { display: none; }
 }

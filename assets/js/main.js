@@ -85,9 +85,7 @@
       };
       var data = {
         name: val("name"),
-        company: val("company"),
         email: val("email"),
-        country: val("country"),
         phone: val("phone") || "—",
         models: val("models") || "general inquiry",
         qty: val("qty") || "—",
@@ -95,12 +93,10 @@
       };
 
       var recipient = form.getAttribute("data-email") || "info@axirack.com";
-      var subject = "RFQ: " + data.models + " — " + data.company;
+      var subject = "RFQ: " + data.models;
       var body =
         "Name: " + data.name + "\n" +
-        "Company: " + data.company + "\n" +
         "Email: " + data.email + "\n" +
-        "Country: " + data.country + "\n" +
         "WhatsApp/Phone: " + data.phone + "\n" +
         "Models: " + data.models + "\n" +
         "Quantity: " + data.qty + "\n" +
@@ -121,6 +117,15 @@
         waBtn.rel = "noopener";
       }
 
+      // Telegram fallback link with the same content
+      var tgBtn = form.querySelector("[data-tg-fallback]");
+      if (tgBtn) {
+        var tgText = fill(tpl.replace(/\\n/g, "\n"), data);
+        tgBtn.href = "https://t.me/+8618300632556?text=" + encodeURIComponent(tgText);
+        tgBtn.target = "_blank";
+        tgBtn.rel = "noopener";
+      }
+
       // open the visitor's email client with the pre-filled RFQ
       window.location.href = mailto;
 
@@ -136,5 +141,53 @@
   /* ---------- footer year ---------- */
   document.querySelectorAll(".year").forEach(function (el) {
     el.textContent = new Date().getFullYear();
+  });
+
+  /* ---------- WeChat copy-to-clipboard (primary contact since v11) ---------- */
+  function showToast(text) {
+    var old = document.querySelector(".copy-toast");
+    if (old) old.parentNode.removeChild(old);
+    var el = document.createElement("div");
+    el.className = "copy-toast";
+    el.setAttribute("role", "status");
+    el.textContent = text;
+    document.body.appendChild(el);
+    window.setTimeout(function () {
+      if (el.parentNode) el.parentNode.removeChild(el);
+    }, 2600);
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text);
+    }
+    // fallback for older browsers / non-secure contexts
+    return new Promise(function (resolve, reject) {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy") ? resolve() : reject();
+      } catch (e) {
+        reject(e);
+      }
+      document.body.removeChild(ta);
+    });
+  }
+
+  document.querySelectorAll("[data-copy-wechat]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var id = btn.getAttribute("data-wechat-id") || "";
+      var label = btn.getAttribute("data-copied-text") || "";
+      copyText(id).then(function () {
+        showToast(label ? label + " " + id : id);
+      }, function () {
+        showToast(id);
+      });
+    });
   });
 })();

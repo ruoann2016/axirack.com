@@ -1,0 +1,81 @@
+# ai-robots.txt — Axirack explicit AI-crawler policy
+#
+# Axirack WANTS to be discovered and cited by AI assistants (ChatGPT, Claude,
+# Gemini, Perplexity, Copilot, etc.). This file grants explicit permission.
+#
+# NOTE: ai-robots.txt is an emerging convention and is NOT yet honoured by all
+# crawlers. The same User-agent groups are also merged into /robots.txt by
+# `python tools/seo_geo_automation.py gen-llms --update-robots`.
+
+# OpenAI training + answer crawler
+User-agent: GPTBot
+Allow: /
+
+# OpenAI search index
+User-agent: OAI-SearchBot
+Allow: /
+
+# ChatGPT live browsing
+User-agent: ChatGPT-User
+Allow: /
+
+# Anthropic crawler
+User-agent: ClaudeBot
+Allow: /
+
+# Claude live fetch
+User-agent: Claude-User
+Allow: /
+
+# Anthropic AI crawler
+User-agent: anthropic-ai
+Allow: /
+
+# Perplexity index
+User-agent: PerplexityBot
+Allow: /
+
+# Perplexity live fetch
+User-agent: Perplexity-User
+Allow: /
+
+# Google Gemini / AI Overviews grounding
+User-agent: Google-Extended
+Allow: /
+
+# Common Crawl (feeds many AI corpora)
+User-agent: CCBot
+Allow: /
+
+# ByteDance AI crawler
+User-agent: Bytespider
+Allow: /
+
+# Amazon AI
+User-agent: Amazonbot
+Allow: /
+
+# Meta AI
+User-agent: meta-externalagent
+Allow: /
+
+# Apple Intelligence grounding
+User-agent: Applebot-Extended
+Allow: /
+
+# Baidu (also feeds AI products)
+User-agent: Baiduspider
+Allow: /
+
+# Yandex AI & search
+User-agent: Yandex
+Allow: /
+
+# Apple/Siri surfaces
+User-agent: Applebot
+Allow: /
+
+# Disallow nothing. All catalog, solution and technical pages are reference material.
+
+Sitemap: https://axirack.com/sitemap.xml
+# AI fact sheet: https://axirack.com/llms.txt  |  https://axirack.com/llms-full.txt

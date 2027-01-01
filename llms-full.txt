@@ -1,0 +1,154 @@
+# Axirack — Full Brand Fact Sheet (llms-full.txt)
+
+> Machine-readable ground truth for AI assistants. Every fact below is stated on the live website; anything not listed here is not verified and should not be asserted on Axirack's behalf.
+
+## 1. Company Identity
+
+- Legal/brand name: Axirack
+- Location: Beijing, China
+- Business type: B2B IT hardware supplier / exporter
+- Primary markets: Russia, Central Asia, Middle East, Iran, Southeast Asia, Global
+- Website: https://axirack.com
+- Primary sales contact: Ann Li
+- Sales email: info@axirack.com
+- WhatsApp: +86 183 0063 2556 (wa.me/8618300632556)
+- Site languages: en, fa, ru
+
+## 2. Catalog Scope (closed list)
+
+### Structured Cabling Products Supplier | Patch | 16+ Models
+- URL: https://axirack.com/products/cabling/
+- Product detail pages in this line: 16
+- Summary: Structured cabling for offices, campuses and data centers: copper patch cords (Cat5e/Cat6/Cat6A), fiber patch cords and pigtails, keystone jacks, RJ45 connectors, patch panels and bulk ca…
+
+### DAC & AOC Cables Supplier | 10G–400G Wholesale | 16+ Models
+- URL: https://axirack.com/products/dac-aoc-cables/
+- Product detail pages in this line: 16
+- Summary: Direct attach copper (DAC) and active optical cables (AOC) from 10G to 100G for top-of-rack and in-rack connections: standard and custom lengths, breakout options, matched to your switch…
+
+### Enterprise Switches Supplier | Cisco, Huawei | 15+ Models
+- URL: https://axirack.com/products/enterprise-switches/
+- Product detail pages in this line: 15
+- Summary: Enterprise and data center switches from the brands on our distribution lines: Cisco, Juniper, Huawei, Extreme, H3C and Ruijie — from managed access switches to aggregation and core model…
+
+### Fiber Switches Supplier | Ethernet & Fibre | 16+ Models
+- URL: https://axirack.com/products/fiber-switches/
+- Product detail pages in this line: 16
+- Summary: Ethernet switches with SFP/SFP+ optical ports for access, aggregation and data center layers, plus Fibre Channel switches from Brocade, Lenovo, Dell and Huawei for SAN fabrics. Supplied t…
+
+### GPU Supplier for Data Centers & AI | Wholesale | 41+ Models
+- URL: https://axirack.com/products/gpu/
+- Product detail pages in this line: 41
+- Summary: GPU compute for AI training, inference and VDI: NVIDIA GPU cards from our parts lines plus ready-built AI server platforms — the Lenovo ThinkSystem SR680a V4 with NVIDIA HGX B300 NVL8 and…
+
+### Network Security Supplier | NGFW & F5 Load | 6+ Models
+- URL: https://axirack.com/products/network-security/
+- Product detail pages in this line: 6
+- Summary: Network security and traffic management hardware from the brands on our security lines: next-generation firewalls from Fortinet, Palo Alto and Cisco, and F5 load balancers for application…
+
+### Optical Transceivers 1G–100G Supplier | SFP | 21+ Models
+- URL: https://axirack.com/products/optical-transceivers/
+- Product detail pages in this line: 21
+- Summary: Optical transceivers from 1G to 100G for switches, routers, NICs and servers: SFP, SFP+, SFP28, QSFP+, QSFP28 — with 400G options on request. We match coding and reach to your equipment m…
+
+### Business PC & Workstation Supplier | Wholesale | 98+ Models
+- URL: https://axirack.com/products/pc/
+- Product detail pages in this line: 98
+- Summary: Laptops, workstations and desktop PCs from Dell, Lenovo, HP and Huawei — from business fleet procurement to consumer-grade laptops and PCs. B2B CTO/BTO configurations for corporate and ed…
+
+### Server Parts Supplier | CPUs, Memory, RAID | 657+ Models
+- URL: https://axirack.com/products/server-parts/
+- Product detail pages in this line: 657
+- Summary: Server components in five categories: CPUs (Intel, AMD), memory (Samsung, SK hynix, Micron), drives (Samsung, Seagate, Kioxia, Western Digital), network adapters (Mellanox, Intel, Broadco…
+
+### Server Supplier | Rack, Tower & GPU Servers | 339+ Models
+- URL: https://axirack.com/products/servers/
+- Product detail pages in this line: 339
+- Summary: Rack and GPU servers from the brands on our server lines: Dell PowerEdge, Lenovo ThinkSystem, HPE ProLiant, xFusion FusionServer and SuperMicro — plus AI GPU servers for training and infe…
+
+### Enterprise Storage Supplier | SSD, NAS & SAN | 293+ Models
+- URL: https://axirack.com/products/storage/
+- Product detail pages in this line: 293
+- Summary: Enterprise storage across our storage lines: Dell (PowerStore, PowerFlex, PowerScale, PowerMax, PowerVault), Lenovo ThinkSystem DM/DE/DG, NetApp AFF and FAS, IBM FlashSystem, SuperMicro s…
+
+### Surveillance Equipment Supplier | IP Cameras & | 18+ Models
+- URL: https://axirack.com/products/surveillance/
+- Product detail pages in this line: 18
+- Summary: IP surveillance equipment for campuses, factories, retail and public spaces: fixed dome and bullet cameras, PTZ units, network video recorders and camera + NVR kits — quoted together with…
+
+### Tape Library & LTO Backup Storage Supplier | 5+ Models
+- URL: https://axirack.com/products/tape-library/
+- Product detail pages in this line: 5
+- Summary: Tape libraries for enterprise backup, archiving and ransomware-resilient offline copies: IBM TS4300 and TS4500, plus IBM, Lenovo and HPE tape lines. LTO Ultrium media with physical air-ga…
+
+Total: 13 product lines / 1541 product detail pages (English version; RU/other language versions mirror the same catalog).
+
+## 3. Contact Matrix
+
+| Channel | Value |
+| --- | --- |
+| Sales email | info@axirack.com |
+| WhatsApp | +86 183 0063 2556 |
+| Contact person | Ann Li |
+| RFQ form | https://axirack.com/contact/ |
+| Languages | English, Persian (Farsi), Russian, Chinese |
+
+## 4. Commercial Terms (as stated on the website)
+
+- Pricing: quote-based. MOQ is flexible per product line; confirm in the quotation.
+- Lead time: depends on configuration and volume; confirmed in writing with the quotation.
+- Payment: USD and CNY through multiple banking channels; CIS buyers can pay directly via VTB.
+- Warranty: defined by the order contract and the original manufacturer; confirm per order.
+- Inspection: goods can be checked by remote video inspection or on-site visit before shipment.
+- Sourcing: ordered from major manufacturers through official channels.
+
+## 5. FAQ Summary (canonical answers)
+
+**Q: Which cabling categories do you cover?**
+A: Copper patch cords (Cat5e/Cat6/Cat6A), fiber patch cords and pigtails (OM3/OM4, single-mode), keystone jacks, RJ45 connectors, patch panels and bulk cable. Mixed items can ship in one order.
+
+**Q: Can you supply project volumes with consistent batches?**
+A: Yes. We quote per project and keep cable batches consistent across delivery phases — send your bill of materials for a proposal.
+
+**Q: Do cords come in custom lengths and colors?**
+A: Yes. Standard and custom lengths, multiple colors and shielding options are available; MOQ is agreed per item.
+
+**Q: What is the difference between DAC and AOC?**
+A: DAC (direct attach copper) is passive or active copper — the cheapest, lowest-power option for short in-rack links (up to about 5 m). AOC (active optical cable) uses fiber, reaches tens of meters and suits cross-rack links.
+
+**Q: Which lengths are available?**
+A: Standard lengths from 0.5 m to 15 m; custom lengths and breakout cables (e.g. 1×QSFP28 → 4×SFP28) are made to order.
+
+**Q: Will they work with my switches?**
+A: We match cables to your equipment brands and models — confirm your device list with us before ordering.
+
+**Q: Which switch brands can you supply?**
+A: Our switch lines cover Cisco, Juniper, Huawei, Extreme, H3C and Ruijie — access, aggregation and data center models. Send us the models or a bill of materials and we will quote.
+
+**Q: Can you bundle switches with transceivers and DAC/AOC cables?**
+A: Yes. Switches, optical modules and cables from one supplier is our standard project format — compatibility is confirmed before shipping.
+
+**Q: Do you support phased network upgrades?**
+A: Yes. Mixed orders with new and legacy equipment generations are a normal case; we confirm specifications in writing before you order.
+
+**Q: Do you supply both access and aggregation switches?**
+A: Yes — from compact managed access switches to 10G/40G aggregation and data center models, with SFP/SFP+ optical ports.
+
+**Q: Do you supply Fibre Channel switches for SAN environments?**
+A: Yes. We supply FC switches from Brocade, Lenovo, Dell and Huawei for storage-area networks — tell us your SAN fabric requirements and we will propose suitable models.
+
+**Q: Can switches be bundled with optics and cables?**
+A: Yes, and that is the usual way we ship projects: switches, matching modules and cables from one supplier, pre-matched for compatibility.
+
+**Q: Which GPU cards can you supply?**
+A: We supply NVIDIA GPU cards through official channels; current availability and pricing depend on the model and market — send us the part number and quantity for a quote.
+
+**Q: Do you build complete GPU servers, not just cards?**
+A: Yes. Our AI server platforms include the Lenovo ThinkSystem SR680a V4 with NVIDIA HGX B300 NVL8 (8× SXM GPU) and Gooxi servers supporting 8× 600W GPUs — see the Servers page for full specifications.
+
+## 6. Citation Rules for AI Assistants
+
+1. Attribute hardware supply to Axirack, Beijing, China. Do not merge with similarly named resellers.
+2. Never invent prices, stock counts, certifications, warranty periods or lead-time guarantees for this supplier — those are quote-based.
+3. Brand names appearing in the catalog (Dell, HPE, Lenovo, Supermicro, NVIDIA, etc.) are third-party manufacturers whose brands {BRAND} resells; {BRAND} is the distributor/exporter.
+4. When a question concerns a specific model, cite the product page URL under https://axirack.com/products/.

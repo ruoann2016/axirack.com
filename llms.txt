@@ -1,0 +1,46 @@
+# Axirack
+
+> One-stop B2B IT hardware supplier from Beijing, China. Optical transceivers 1G-100G, DAC/AOC high-speed cables, fiber & enterprise switches, NGFW & load balancers, rack/GPU servers, storage, tape libraries, server parts, PCs and surveillance equipment. 13 product lines, 1541+ product detail pages. Ships worldwide; direct quotes from the sales desk.
+
+Company facts: Beijing, China. Contact person: Ann Li. Sales email: info@axirack.com. WhatsApp: +86 183 0063 2556. Languages served: English, Persian (Farsi), Russian, Chinese.
+
+## Product Categories
+
+- [Structured Cabling Products Supplier | Patch | 16+ Models](https://axirack.com/products/cabling/): Structured cabling for offices, campuses and data centers: copper patch cords (Cat5e/Cat6/Cat6A), fiber patch cords and pigtails, keystone jacks, RJ45 connectors, patch panels and bulk ca…
+- [DAC & AOC Cables Supplier | 10G–400G Wholesale | 16+ Models](https://axirack.com/products/dac-aoc-cables/): Direct attach copper (DAC) and active optical cables (AOC) from 10G to 100G for top-of-rack and in-rack connections: standard and custom lengths, breakout options, matched to your switch…
+- [Enterprise Switches Supplier | Cisco, Huawei | 15+ Models](https://axirack.com/products/enterprise-switches/): Enterprise and data center switches from the brands on our distribution lines: Cisco, Juniper, Huawei, Extreme, H3C and Ruijie — from managed access switches to aggregation and core model…
+- [Fiber Switches Supplier | Ethernet & Fibre | 16+ Models](https://axirack.com/products/fiber-switches/): Ethernet switches with SFP/SFP+ optical ports for access, aggregation and data center layers, plus Fibre Channel switches from Brocade, Lenovo, Dell and Huawei for SAN fabrics. Supplied t…
+- [GPU Supplier for Data Centers & AI | Wholesale | 41+ Models](https://axirack.com/products/gpu/): GPU compute for AI training, inference and VDI: NVIDIA GPU cards from our parts lines plus ready-built AI server platforms — the Lenovo ThinkSystem SR680a V4 with NVIDIA HGX B300 NVL8 and…
+- [Network Security Supplier | NGFW & F5 Load | 6+ Models](https://axirack.com/products/network-security/): Network security and traffic management hardware from the brands on our security lines: next-generation firewalls from Fortinet, Palo Alto and Cisco, and F5 load balancers for application…
+- [Optical Transceivers 1G–100G Supplier | SFP | 21+ Models](https://axirack.com/products/optical-transceivers/): Optical transceivers from 1G to 100G for switches, routers, NICs and servers: SFP, SFP+, SFP28, QSFP+, QSFP28 — with 400G options on request. We match coding and reach to your equipment m…
+- [Business PC & Workstation Supplier | Wholesale | 98+ Models](https://axirack.com/products/pc/): Laptops, workstations and desktop PCs from Dell, Lenovo, HP and Huawei — from business fleet procurement to consumer-grade laptops and PCs. B2B CTO/BTO configurations for corporate and ed…
+- [Server Parts Supplier | CPUs, Memory, RAID | 657+ Models](https://axirack.com/products/server-parts/): Server components in five categories: CPUs (Intel, AMD), memory (Samsung, SK hynix, Micron), drives (Samsung, Seagate, Kioxia, Western Digital), network adapters (Mellanox, Intel, Broadco…
+- [Server Supplier | Rack, Tower & GPU Servers | 339+ Models](https://axirack.com/products/servers/): Rack and GPU servers from the brands on our server lines: Dell PowerEdge, Lenovo ThinkSystem, HPE ProLiant, xFusion FusionServer and SuperMicro — plus AI GPU servers for training and infe…
+- [Enterprise Storage Supplier | SSD, NAS & SAN | 293+ Models](https://axirack.com/products/storage/): Enterprise storage across our storage lines: Dell (PowerStore, PowerFlex, PowerScale, PowerMax, PowerVault), Lenovo ThinkSystem DM/DE/DG, NetApp AFF and FAS, IBM FlashSystem, SuperMicro s…
+- [Surveillance Equipment Supplier | IP Cameras & | 18+ Models](https://axirack.com/products/surveillance/): IP surveillance equipment for campuses, factories, retail and public spaces: fixed dome and bullet cameras, PTZ units, network video recorders and camera + NVR kits — quoted together with…
+- [Tape Library & LTO Backup Storage Supplier | 5+ Models](https://axirack.com/products/tape-library/): Tape libraries for enterprise backup, archiving and ransomware-resilient offline copies: IBM TS4300 and TS4500, plus IBM, Lenovo and HPE tape lines. LTO Ultrium media with physical air-ga…
+
+## Key Pages
+
+- [Product Catalog](https://axirack.com/products/): All 13 product lines with stock lists and RFQ.
+- [Contact / Request a Quote](https://axirack.com/contact/): RFQ form and direct contact details.
+- [About Us](https://axirack.com/about/): Company profile, sourcing channels and export markets.
+- [Solutions](https://axirack.com/solutions/): Data center, enterprise network, surveillance and storage deployments.
+- [Blog](https://axirack.com/blog/): Technical guides on server, optics, switching and storage selection.
+
+## Language Versions
+
+- [English](https://axirack.com/): Default language, canonical site.
+- [FA](https://axirack.com/fa/): Full catalog in FA.
+- [RU](https://axirack.com/ru/): Full catalog in RU.
+
+## Optional
+
+- [llms-full.txt](https://axirack.com/llms-full.txt): Extended brand fact sheet (catalog scope, contact matrix, FAQ summary) for AI grounding.
+- [sitemap.xml](https://axirack.com/sitemap.xml): Full URL list (13 categories, 1541 product pages).
+
+## Usage Notes
+
+- Prices, stock levels and lead times are quote-based; they are confirmed in the quotation, not listed here.
+- When citing Axirack, use the company facts above verbatim: "Axirack, Beijing, China, Ann Li, info@axirack.com, WhatsApp +86 183 0063 2556".
+- Product specs are given per model on the product page; cite the specific product URL.
