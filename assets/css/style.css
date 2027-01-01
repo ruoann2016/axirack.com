@@ -283,6 +283,8 @@ ul.checks.tick li::before { content: "✓"; color: var(--wa-dark); }
 .modal-x:hover { color: var(--ink); }
 
 /* ---------------- WhatsApp float ---------------- */
+/* Tawk.to live chat is set to "Bottom left" in the Tawk.to dashboard so it never
+   overlaps this primary WhatsApp inquiry button at bottom right. */
 .wa-float {
   position: fixed; right: 20px; bottom: 20px; z-index: 150; width: 56px; height: 56px;
   border-radius: 50%; background: var(--wa); color: #fff; display: flex;
