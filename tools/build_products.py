@@ -33,6 +33,7 @@ import site_content as C
 import product_stock as PS
 import l10n_body as L10N
 import en_body as EN
+import catalog_facts as CF
 import build_site as B
 
 LANGS = C.LANGS
@@ -45,6 +46,73 @@ V13_CARD_CSS = """
 .form-error { margin: 10px 0; padding: 10px 12px; border-radius: 8px; background: #fff4f2; border: 1px solid #e5b4aa; color: #8c2f1b; font-size: 0.88rem; }
 .form-error a { color: inherit; font-weight: 700; }
 """
+V14_DETAIL_MARKER = "/* ---- v14 product detail highlights & FAQ (build_products.py) ---- */"
+V14_DETAIL_CSS = """
+""" + V14_DETAIL_MARKER + """
+.pd-highlights { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+.pd-highlights li { background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 8px; padding: 10px 14px; font-size: 0.9rem; line-height: 1.45; color: var(--ink); }
+.pd-highlights b { color: var(--navy); font-weight: 700; }
+.pd-faq .pd-faq-list details { max-width: 900px; }
+.f-col .f-subh { margin-top: 16px; }
+"""
+
+# Generic, factual product-page Q&As.  Every language version sticks to
+# verifiable process facts (spec check, RFQ input, contact channels) and makes
+# no certification, stock or warranty promise.
+DETAIL_I18N = {
+    "en": {
+        "highlights_h": "Key specifications",
+        "faq_h": "Common questions about this item",
+        "faq": [
+            ("How do I check compatibility with my existing equipment?",
+             "Compare the model, interface and connector details listed above with your "
+             "device documentation. If you are unsure, send us the host device model and "
+             "we will confirm the matching option in writing."),
+            ("Can I request a different cable length or configuration?",
+             "Include the required length, connector type and quantity in your RFQ; we "
+             "will confirm availability and quote the requested configuration."),
+            ("How does the quotation process work?",
+             "Send the part numbers, quantities and delivery requirements to "
+             "info@axirack.com or WhatsApp (+86 183 0063 2556). We will reply with "
+             "availability, pricing and written order terms."),
+        ],
+    },
+    "ru": {
+        "highlights_h": "Ключевые характеристики",
+        "faq_h": "Частые вопросы по этой позиции",
+        "faq": [
+            ("Как проверить совместимость с моим оборудованием?",
+             "Сверьте модель, интерфейс и тип разъёма из таблицы выше с документацией "
+             "на ваше устройство. Если сомневаетесь, пришлите модель оборудования — "
+             "мы подтвердим подходящий вариант письменно."),
+            ("Можно запросить другую длину кабеля или иную конфигурацию?",
+             "Укажите нужную длину, тип разъёма и количество в запросе RFQ — мы "
+             "уточним возможность поставки и подготовим предложение."),
+            ("Как проходит запрос цены?",
+             "Отправьте артикулы, количество и требования к поставке на "
+             "info@axirack.com или в WhatsApp (+86 183 0063 2556). Мы ответим "
+             "наличием, ценой и условиями в письменном предложении."),
+        ],
+    },
+    "fa": {
+        "highlights_h": "مشخصات کلیدی",
+        "faq_h": "پرسش‌های رایج درباره این کالا",
+        "faq": [
+            ("چگونه سازگاری با تجهیزات موجود خود را بررسی کنم؟",
+             "مدل، رابط و نوع کانکتور درج‌شده در جدول بالا را با مستندات دستگاه خود "
+             "مطابقت دهید. در صورت تردید، مدل دستگاه را برای ما بفرستید تا گزینه‌ی "
+             "مناسب را به‌صورت کتبی تأیید کنیم."),
+            ("آیا امکان درخواست طول کابل یا پیکربندی متفاوت وجود دارد؟",
+             "طول، نوع کانکتور و تعداد مورد نظر را در درخواست قیمت (RFQ) ذکر کنید؛ "
+             "ما امکان تأمین را بررسی و پیشنهاد قیمتی ارائه می‌دهیم."),
+            ("روند دریافت پیشنهاد قیمتی چگونه است؟",
+             "کد کالا، تعداد و شرایط تحویل مورد نظر را به نشانی info@axirack.com یا "
+             "واتس‌اپ (+86 183 0063 2556) بفرستید؛ ما موجودی، قیمت و شرایط سفارش "
+             "را به‌صورت کتبی پاسخ می‌دهیم."),
+        ],
+    },
+}
+DETAIL_ENHANCE_MARKER = "<!-- v14 detail highlights + FAQ -->"
 
 
 def esc(text):
@@ -195,12 +263,129 @@ def units_note(lang):
     return '<p class="pd-note">%s</p>' % esc(L10N.spec_units_note(lang))
 
 
-def related_products(prod, n=4):
+def related_products(prod, n=5):
+    """4-6 real sibling links from the same category (paths verified by build)."""
     pool = [p for p in PS.BY_CAT[prod["cat"]] if p["slug"] != prod["slug"]]
     if not pool:
         pool = [p for p in PS.STOCK if p["slug"] != prod["slug"]]
     start = PS.BY_CAT[prod["cat"]].index(prod)
     return [pool[(start + i) % len(pool)] for i in range(min(n, len(pool)))]
+
+
+_HIGHLIGHT_SKIP = {"highlight", "product name", "item condition", "package",
+                   "products status", "private mold"}
+
+
+def detail_highlights(lang, prod, limit=4):
+    """3-5 factual selling points taken from this product's own table rows.
+
+    Uses the crawled label/value pairs verbatim (with the existing l10n
+    glossary for ru/fa labels), so no specification is ever invented or
+    relabelled.  Falls back to parsed model facts when a table is sparse.
+    """
+    items = []
+    for label, value in EN.spec_pairs(prod):
+        if label.strip().lower() in _HIGHLIGHT_SKIP or len(str(value)) > 160:
+            continue
+        if value.strip().lower() == label.strip().lower():
+            continue
+        # Technical values stay verbatim: auto-translating long spec strings
+        # garbles hardware terminology, while labels use the l10n glossary.
+        if lang != "en":
+            label = L10N.translate_label(lang, label) or label
+        clean = _clean_text("%s: %s" % (label, value))
+        if clean and clean not in items:
+            items.append(clean)
+        if len(items) >= limit:
+            return items
+    for _kind, text in CF.bullets(lang, prod):
+        clean = _clean_text(text)
+        if clean and clean not in items:
+            items.append(clean)
+        if len(items) >= limit:
+            break
+    return items[:limit]
+
+
+def _clean_text(text):
+    return re.sub(r"\s+", " ", str(text or "")).strip().rstrip(".")
+
+
+def detail_enhance_html(lang, prod, path):
+    """Highlights + pure-CSS FAQ block appended to a product detail page.
+
+    Breadcrumbs (Home / Products / Category / Model) and related product links
+    are already emitted by all three detail builders; this block completes
+    the spec-driven bullet list and the <details>/<summary> FAQ.
+    """
+    i18n = DETAIL_I18N.get(lang, DETAIL_I18N["en"])
+    out = [DETAIL_ENHANCE_MARKER]
+    items = detail_highlights(lang, prod)
+    if items:
+        lis = "".join("<li>%s</li>" % esc(x) for x in items)
+        out.append('<section class="section pd-highlights-sec"><div class="container">'
+                   '<h2>%s</h2><ul class="pd-highlights">%s</ul></div></section>\n'
+                   % (esc(i18n["highlights_h"]), lis))
+    faq_items = "".join('<details><summary>%s</summary><p>%s</p></details>'
+                        % (esc(q), esc(a)) for q, a in i18n["faq"])
+    # FAQPage JSON-LD inside the same idempotent block: the audit requires the
+    # question/answer strings to match the visible <details> text verbatim,
+    # which they do because both come from the same DETAIL_I18N entries.
+    out.append('<section class="section sec-alt faq pd-faq"><div class="container">'
+               '<h2>%s</h2><div class="pd-faq-list">%s</div></div></section>\n'
+               '<script type="application/ld+json">%s</script>\n'
+               % (esc(i18n["faq_h"]), faq_items, B.faq_ld(i18n["faq"])))
+    return "".join(out)
+
+
+def enhance_detail_files():
+    """Idempotent post-processing for every generated product detail page.
+
+    Covers own catalog (build_products), extended catalog (build_jmsd) and v8
+    stock (build_v8) without touching their source files: each page gets the
+    highlights + FAQ block once, inserted just before the closing </main>.
+    """
+    from jmsd_stock import STOCK as J_STOCK
+    from cat8_stock import STOCK as C8_STOCK
+    from extra2_stock import STOCK as EX_STOCK
+    from ntx_stock import STOCK as NT_STOCK
+
+    lookup = {}
+    for mod_stock in (PS.STOCK, J_STOCK, C8_STOCK, EX_STOCK, NT_STOCK):
+        for p in mod_stock:
+            lookup["products/%s/%s/" % (p["cat"], p["slug"])] = p
+    changed = 0
+    for lang in LANGS:
+        root = os.path.join(SITE, lang) if lang != "en" else SITE
+        base = os.path.join(root, "products")
+        if not os.path.isdir(base):
+            continue
+        for cat in os.listdir(base):
+            cat_dir = os.path.join(base, cat)
+            if not os.path.isdir(cat_dir):
+                continue
+            for slug in os.listdir(cat_dir):
+                page_file = os.path.join(cat_dir, slug, "index.html")
+                if not os.path.isfile(page_file):
+                    continue
+                rel = "products/%s/%s/" % (cat, slug)
+                prod = lookup.get(rel)
+                if not prod:
+                    continue
+                with open(page_file, encoding="utf-8") as f:
+                    html = f.read()
+                if DETAIL_ENHANCE_MARKER in html or "</main>" not in html:
+                    continue
+                block = detail_enhance_html(lang, prod, rel)
+                anchor = '<section class="quote-banner">'
+                if anchor in html:
+                    html = html.replace(anchor, block + anchor, 1)
+                else:
+                    html = html.replace("</main>", block + "</main>", 1)
+                with open(page_file, "w", encoding="utf-8", newline="\n") as f:
+                    f.write(html)
+                changed += 1
+    return changed
 
 
 GALLERY_JS = ('<script>(function(){var m=document.getElementById("pd-main-img");'
@@ -460,6 +645,10 @@ def inject_css():
         with open(css_path, "a", encoding="utf-8", newline="\n") as f:
             f.write(V13_CARD_CSS)
         changed = True
+    if V14_DETAIL_MARKER not in css:
+        with open(css_path, "a", encoding="utf-8", newline="\n") as f:
+            f.write(V14_DETAIL_CSS)
+        changed = True
     return changed
 
 
@@ -617,6 +806,9 @@ def main():
 
     urls = build_sitemap()
     print("sitemap urls: %d" % urls)
+
+    enhanced = enhance_detail_files()
+    print("detail pages enhanced: %d" % enhanced)
 
     rep = validate(copied)
     ok = True

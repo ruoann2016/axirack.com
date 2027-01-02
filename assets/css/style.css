@@ -574,3 +574,25 @@ ul.checks.tick li::before { content: "✓"; color: var(--wa-dark); }
 .prod-card .stock-more { display: inline-block; margin-top: 8px; }
 .form-error { margin: 10px 0; padding: 10px 12px; border-radius: 8px; background: #fff4f2; border: 1px solid #e5b4aa; color: #8c2f1b; font-size: 0.88rem; }
 .form-error a { color: inherit; font-weight: 700; }
+
+/* ---- v14 product detail highlights & FAQ (build_products.py) ---- */
+.pd-highlights { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+.pd-highlights li { background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 8px; padding: 10px 14px; font-size: 0.9rem; line-height: 1.45; color: var(--ink); }
+.pd-highlights b { color: var(--navy); font-weight: 700; }
+.pd-faq .pd-faq-list details { max-width: 900px; }
+.f-col .f-subh { margin-top: 16px; }
+
+/* ---- v14 blog guide index & article layout (build_blog.py) ---- */
+.topic-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+.topic-card { display: flex; flex-direction: column; gap: 10px; padding: 20px; }
+.topic-card h3 { font-size: 1.02rem; line-height: 1.4; }
+.topic-card h3 a { color: var(--navy); text-decoration: none; }
+.topic-card h3 a:hover { color: var(--accent); }
+.topic-card p { margin: 0; font-size: 0.9rem; color: var(--muted); line-height: 1.55; }
+.blog-article { max-width: 880px; }
+.blog-article h2 { margin: 28px 0 10px; }
+.blog-article p { line-height: 1.7; }
+.blog-links { list-style: none; margin: 14px 0; padding: 0; }
+.blog-links li { padding: 6px 0; }
+.blog-links a { color: var(--navy); font-weight: 600; text-decoration: none; }
+.blog-links a:hover { color: var(--accent); }

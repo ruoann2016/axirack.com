@@ -31,9 +31,11 @@
 铁律（顺序不可颠倒、参数不可省略）
 ------------------------------------
     build_site.py
+    build_trust_pages.py             # 6 个信任/合规页三语版（页脚链接目标）
     build_products.py
     build_jmsd.py --no-gallery        # 省略 = 体积暴涨 + 平台 413
     build_v8.py
+    build_blog.py                    # 5 篇博客 + 全站详情页卖点/FAQ 幂等增强
     optimize_images.py
     optimize_images.py --report site/assets/products_ntx site/assets/products_v8 site/assets/products_cat8
     fix_canonical.py --write-site      # canonical 合并（幂等）；必须在 sitemap 之前、audit 之前
@@ -148,9 +150,19 @@ def main() -> int:
     log("构建阶段")
     log("=" * 60)
     run([py, str(TOOLS / "build_site.py")], "build_site.py")
+    run([py, str(TOOLS / "build_trust_pages.py")], "build_trust_pages.py")
     run([py, str(TOOLS / "build_products.py")], "build_products.py")
     run([py, str(TOOLS / "build_jmsd.py"), "--no-gallery"], "build_jmsd.py --no-gallery")
     run([py, str(TOOLS / "build_v8.py")], "build_v8.py")
+    # build_blog.py 末尾会调用 build_products.enhance_detail_files()，
+    # 必须在三个详情构建器全部跑完之后执行，保证 own/jmsd/v8 详情页都被增强。
+    run([py, str(TOOLS / "build_blog.py")], "build_blog.py")
+    # 终态分页清理：所有扩展构建器已注册 SKU，此刻的分页数才是真实的，
+    # 删除超出终态的旧 /page/N/ 目录（v14 起 build_site.py 不再即时 purge）。
+    run([py, "-c",
+         "import sys; sys.path.insert(0, r'%s'); import build_site as B; "
+         "B.purge_all_stale_pages()" % str(TOOLS)],
+        "purge_all_stale_pages")
 
     log("=" * 60)
     log("图片压缩阶段（build_v8 之后两步，顺序不可省）")

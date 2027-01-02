@@ -61,8 +61,20 @@ def main():
     removed = sorted(old_set - new_set)
     if not added and not removed:
         shutil.copyfile(args.committed, new_path)
-        print("[ci_sitemap_guard] URL 集合一致（%d 条）→ 还原已提交 sitemap，"
-              "保留正确的 lastmod。" % len(new_set))
+        # v14: 分片与 index 同样按文件 mtime 生成 lastmod，URL 集合未变时
+        # 一并还原已提交版本，避免 CI checkout 时间戳造成每日假新鲜度与无意义 diff。
+        committed_dir = os.path.dirname(os.path.abspath(args.committed))
+        restored = ["sitemap.xml"]
+        for name in sorted(os.listdir(committed_dir)):
+            if name != "sitemap-index.xml" and not re.fullmatch(r"sitemap-\d+\.xml", name):
+                continue
+            src = os.path.join(committed_dir, name)
+            dst = os.path.join(args.site, name)
+            if os.path.isfile(src) and os.path.isfile(dst):
+                shutil.copyfile(src, dst)
+                restored.append(name)
+        print("[ci_sitemap_guard] URL 集合一致（%d 条）→ 还原已提交 %s，"
+              "保留正确的 lastmod。" % (len(new_set), ", ".join(restored)))
         return 0
 
     print("[ci_sitemap_guard] URL 集合有变化：新增 %d / 移除 %d → 保留新 sitemap。"

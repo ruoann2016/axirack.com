@@ -124,6 +124,15 @@ SEV_ORDER = {BLOCK: 0, WARN: 1, INFO: 2}
 
 EXIT_OK, EXIT_BLOCK, EXIT_USAGE = 0, 1, 2
 
+# --- sitemap 分片与索引 ---
+# 保留完整 sitemap.xml（兼容 GSC 已提交地址），另产出 sitemap-index.xml +
+# sitemap-1.xml ... 每片 <= 1000 URL（远低于 sitemaps.org 的 50,000 上限）。
+SITEMAP_MAX_URLS = 1000
+SITEMAP_INDEX = "sitemap-index.xml"
+SITEMAP_SHARD_PREFIX = "sitemap-"
+SITEMAP_SHARD_SUFFIX = ".xml"
+SITEMAP_INDEX_URL = SITE_URL + "/" + SITEMAP_INDEX
+
 
 # ==============================================================================
 # 1. 通用小工具
@@ -549,13 +558,21 @@ def parse_page(html: str):
     robots_meta = (m_robots.group(1).lower() if m_robots else "")
     noindex = "noindex" in robots_meta
 
-    ld_blocks = RE_LD_BLOCK.findall(head)
+    # v14：JSON-LD 的合法位置是 <head> 或 <body>（Google 官方文档均支持），
+    # 因此对整页扫描；noindex / meta robots / canonical / hreflang 仍只看 head。
+    # 相同的 JSON-LD 块只解析一次，避免同一结构在 head+body 重复出现时被重复计数
+    # （否则 FAQ_COUNT_MISMATCH 会因 ld_faq 翻倍而误报）。
+    ld_blocks = []
+    for raw in RE_LD_BLOCK.findall(html):
+        key = raw.strip()
+        if key and key not in ld_blocks:
+            ld_blocks.append(key)
     ld_types = []
     ld_errors = []
     ld_faq = []
     for raw in ld_blocks:
         try:
-            obj = json.loads(raw.strip())
+            obj = json.loads(raw)
             ld_types.extend(extract_types(obj))
             ld_faq.extend(extract_ld_faq(obj))
         except Exception as exc:  # noqa: BLE001
@@ -1086,8 +1103,146 @@ def format_audit_console(result) -> str:
 # 7. gen-llms —— 生成 AI 爬虫事实库
 # ==============================================================================
 
+def load_geo_fact_sources():
+    """只读加载 site_content / 各 stock 模块的真实事实与规格（缺失时优雅降级）。"""
+    try:
+        import site_content as C
+    except Exception as exc:  # noqa: BLE001
+        print(f"  [WARN] 无法加载 site_content.py：{exc}")
+        return None, {}
+    stocks = {}
+    for name in ("ntx_stock", "extra2_stock", "cat8_stock"):
+        try:
+            stocks[name] = __import__(name)
+        except Exception as exc:  # noqa: BLE001
+            print(f"  [WARN] 无法加载 {name}.py：{exc}")
+    return C, stocks
+
+
+def _clip_sentence(text: str, limit: int = 260) -> str:
+    text = norm_ws(strip_tags(text))
+    if len(text) <= limit:
+        return text
+    cut = text[:limit].rstrip()
+    sp = cut.rfind(" ")
+    return (cut[:sp] if sp > limit * 0.6 else cut).rstrip(" ,;:-") + "…"
+
+
+def geo_key_facts(C, total_cats: int, total_details: int, lang_label: str):
+    """从站点真实文案抽取可引用事实；不臆造数字、认证、客户案例或时效承诺。"""
+    facts = []
+    if C is None:
+        return facts
+    about = C.ABOUT.get("en", {}).get("p1", "")
+    m_team = re.search(r"team of ([\d–\-]+) people", about)
+    m_export = re.search(r"([\d–\-]+%) of our business in export", about)
+    if m_team:
+        facts.append(f"Team: {m_team.group(1)} people, based in {C.LOCATION} (stated on /about/).")
+    if m_export:
+        facts.append(f"Export focus: {m_export.group(1)} of business is export (stated on /about/).")
+    trust_text = " ".join(h + " " + b for h, b in C.TRUST.get("en", []))
+    m_cust = re.search(r"(\d+\+ customers)", trust_text)
+    if m_cust:
+        facts.append(f"Customer base: {m_cust.group(1)} across core export markets (stated on the homepage).")
+    facts.append(f"Catalog: {total_cats} product lines and {total_details} English product detail pages; "
+                 f"the same catalog is mirrored in Russian and Persian (Farsi).")
+    facts.append(f"Website languages: {lang_label}; sales contact {C.CONTACT_PERSON} at {C.EMAIL}, "
+                 f"WhatsApp {C.WA_DISPLAY}.")
+    facts.append("Sourcing: ordered from major manufacturers through official distribution channels; "
+                 "brands on our distribution lines include " + ", ".join(C.BRANDS[:12]) + ".")
+    facts.append("Compatibility: parts and modules are matched to the buyer's equipment models and "
+                 "the specification is confirmed in writing before quoting.")
+    facts.append("Inspection: remote video inspection or on-site inspection before shipment is supported; "
+                 "third-party inspection by the buyer's nominated agency can be arranged in advance.")
+    facts.append("Commercial terms: quote-based pricing, flexible MOQ per product line, USD and CNY "
+                 "through multiple banking channels (CIS buyers can pay directly via VTB), "
+                 "FOB / EXW / DAP Incoterms with export documentation handled by the supplier.")
+    facts.append("Scope boundaries: no public price list, fixed stock counts, transit-time guarantees "
+                 "or self-published certification numbers; compliance documents and test reports are "
+                 "provided per order, and warranty / lead time are confirmed per order contract.")
+    return facts
+
+
+def geo_category_selection_guide(C, slug: str) -> str:
+    """从 site_content.CATS 的真实 FAQ 答案生成分类页选型导语（可被 AI 引用）。"""
+    if C is None:
+        return ""
+    cat = C.CAT_BY_SLUG.get(slug)
+    if not cat:
+        return ""
+    answers = [a for _q, a in cat.get("faq", {}).get("en", [])[:2]]
+    return _clip_sentence(" ".join(answers), 280)
+
+
+def geo_product_specs_digest(C, stocks: dict, per_cat: int = 2):
+    """从 site_content.CATS 与各 stock 模块真实规格表构建 Product Specs Digest。"""
+    lines = []
+    if C is None:
+        return lines
+    lines.append("Representative catalog specifications (model + key parameters from the published product lists):")
+    for cat in C.CATS:
+        for prod in cat.get("products", [])[:per_cat]:
+            params = "; ".join(norm_ws(strip_tags(p)) for p in prod.get("params", []))
+            if params:
+                lines.append(f"- {cat['name']['en']} / {prod['model']}: {params}")
+    lines.append("")
+    lines.append("Named platform specifications (extracted from published specification tables; "
+                 "full specs and current availability are confirmed per order):")
+
+    def _stock_url(mod, item):
+        cat = item.get("cat", "")
+        slug = item.get("slug", "")
+        return f"{SITE_URL}/products/{cat}/{slug}/" if cat and slug else ""
+
+    def _append_named(title, url, rows, keys):
+        picked = []
+        for row in rows or []:
+            if not isinstance(row, (list, tuple)) or len(row) < 2:
+                continue
+            label, val = str(row[0]).strip(), _clip_sentence(str(row[1]), 140)
+            if label in keys and val:
+                picked.append(f"{label}: {val}")
+        if picked:
+            lines.append(f"- {title}" + (f" ({url})" if url else "") + " — " + "; ".join(picked))
+
+    ntx = stocks.get("ntx_stock")
+    if ntx:
+        for key in ("R620 G50", "X680 G55"):
+            for item in ntx.STOCK:
+                if key.lower() in (item.get("title", "") + " " + item.get("model", "")).lower():
+                    rows = item.get("tables", [[]])[0] if item.get("tables") else []
+                    _append_named(item.get("title", key), _stock_url(ntx, item), rows,
+                                  {"Form factor", "Processor", "Memory", "Local storage", "Network", "GPU"})
+                    break
+
+    extra = stocks.get("extra2_stock")
+    if extra:
+        for attr, title in (("_S_R6515", "Dell PowerEdge R6515"), ("_S_DL380", "HPE ProLiant DL380 Gen10")):
+            rows = getattr(extra, attr, [])
+            url = ""
+            for item in getattr(extra, "STOCK", []):
+                if title.lower() in item.get("title", "").lower():
+                    url = _stock_url(extra, item)
+                    break
+            _append_named(title, url, rows, {"Form factor", "Processor", "Memory", "Drive bays"})
+
+    c8 = stocks.get("cat8_stock")
+    if c8:
+        for key in ("SFP-GE85-SX", "SFP+ 10G"):
+            for item in c8.STOCK:
+                blob = item.get("title", "") + " " + " ".join(
+                    str(r[1]) for t in item.get("tables", []) for r in t[:6] if isinstance(r, (list, tuple)) and len(r) > 1)
+                if key.lower() in blob.lower():
+                    rows = item.get("tables", [[]])[0] if item.get("tables") else []
+                    _append_named(item.get("title", key), _stock_url(c8, item), rows,
+                                  {"Form Factor", "Wavelength", "Connector", "Cable Type", "Data Rate", "Distance"})
+                    break
+    return lines
+
+
 def cmd_gen_llms(args):
     idx = SiteIndex(args.site_dir)
+    C, stocks = load_geo_fact_sources()
 
     cats = [p for p in idx.category_pages() if p.lang == DEFAULT_LANG]
     details = [p for p in idx.product_detail_pages() if p.lang == DEFAULT_LANG]
@@ -1105,21 +1260,25 @@ def cmd_gen_llms(args):
             lead = norm_ws(strip_tags(m.group(1)))
             if len(lead) > 190:
                 lead = lead[:187].rstrip() + "…"
+        slug = page.rel.split("/")[1]
         cat_lines.append({
             "url": page.url,
             "name": clean,
+            "slug": slug,
             "lead": lead,
+            "selection_guide": geo_category_selection_guide(C, slug),
             "detail_count": sum(
-                1 for x in details if x.rel.startswith("products/" + page.rel.split("/")[1] + "/")
+                1 for x in details if x.rel.startswith("products/" + slug + "/")
             ),
         })
 
     total_details = len(details)
     total_cats = len(cats)
 
-    # 语言口径：以站点自身 Organization JSON-LD 的 knowsLanguage / availableLanguage 为准，
-    # 再与目录树里实际存在的语言版本取并集，避免手写口径过期。
+    # 语言口径：只取目录树中真实存在的语言版本（en/ru/fa），不把 JSON-LD 里的客服语言写成网站语言。
     lang_label = build_language_label(idx, langs_present)
+    key_facts = geo_key_facts(C, total_cats, total_details, lang_label)
+    specs_digest = geo_product_specs_digest(C, stocks)
 
     # ---------------- llms.txt ----------------
     L = []
@@ -1131,15 +1290,23 @@ def cmd_gen_llms(args):
              f"surveillance equipment. {total_cats} product lines, {total_details}+ product detail pages. "
              f"Ships worldwide; direct quotes from the sales desk.")
     L.append("")
-    L.append("Company facts: Beijing, China. Contact person: {cp}. Sales email: {em}. "
+    L.append("Company facts: {loc}. Contact person: {cp}. Sales email: {em}. "
              "WhatsApp: {wa}. Languages served: {langs}.".format(
-                 cp=CONTACT_PERSON, em=EMAIL, wa=WHATSAPP_DISPLAY, langs=lang_label))
+                 loc=LOCATION, cp=CONTACT_PERSON, em=EMAIL, wa=WHATSAPP_DISPLAY, langs=lang_label))
+    L.append("")
+    L.append("## Key Facts")
+    L.append("")
+    for fact in key_facts[:8]:
+        L.append(f"- {fact}")
     L.append("")
     L.append("## Product Categories")
     L.append("")
     for c in cat_lines:
         note = c["lead"] or c["name"]
-        L.append(f"- [{c['name']}]({c['url']}): {note}")
+        line = f"- [{c['name']}]({c['url']}): {note}"
+        if c["selection_guide"]:
+            line += f" Selection guide: {c['selection_guide']}"
+        L.append(line)
     L.append("")
     L.append("## Key Pages")
     L.append("")
@@ -1163,6 +1330,7 @@ def cmd_gen_llms(args):
              f"(catalog scope, contact matrix, FAQ summary) for AI grounding.")
     L.append(f"- [sitemap.xml]({SITE_URL}/sitemap.xml): Full URL list ({total_cats} categories, "
              f"{total_details} product pages).")
+    L.append(f"- [sitemap-index.xml]({SITEMAP_INDEX_URL}): Index of sharded sitemaps (<= {SITEMAP_MAX_URLS} URLs each).")
     L.append("")
     L.append("## Usage Notes")
     L.append("")
@@ -1191,9 +1359,14 @@ def cmd_gen_llms(args):
     F.append(f"- Primary sales contact: {CONTACT_PERSON}")
     F.append(f"- Sales email: {EMAIL}")
     F.append(f"- WhatsApp: {WHATSAPP_DISPLAY} (wa.me/{WHATSAPP_DIGITS})")
-    F.append(f"- Site languages: {', '.join(langs_present)}")
+    F.append(f"- Site languages: {lang_label}")
     F.append("")
-    F.append("## 2. Catalog Scope (closed list)")
+    F.append("## 2. Key Facts (quotable, verified)")
+    F.append("")
+    for fact in key_facts:
+        F.append(f"- {fact}")
+    F.append("")
+    F.append("## 3. Catalog Scope (closed list)")
     F.append("")
     for c in cat_lines:
         F.append(f"### {c['name']}")
@@ -1201,11 +1374,18 @@ def cmd_gen_llms(args):
         F.append(f"- Product detail pages in this line: {c['detail_count']}")
         if c["lead"]:
             F.append(f"- Summary: {c['lead']}")
+        if c["selection_guide"]:
+            F.append(f"- Selection guide: {c['selection_guide']}")
         F.append("")
     F.append(f"Total: {total_cats} product lines / {total_details} product detail pages "
              f"(English version; RU/other language versions mirror the same catalog).")
     F.append("")
-    F.append("## 3. Contact Matrix")
+    F.append("## 4. Product Specs Digest")
+    F.append("")
+    for line in specs_digest:
+        F.append(line)
+    F.append("")
+    F.append("## 5. Contact Matrix")
     F.append("")
     F.append("| Channel | Value |")
     F.append("| --- | --- |")
@@ -1215,7 +1395,7 @@ def cmd_gen_llms(args):
     F.append(f"| RFQ form | {SITE_URL}/contact/ |")
     F.append(f"| Languages | {lang_label} |")
     F.append("")
-    F.append("## 4. Commercial Terms (as stated on the website)")
+    F.append("## 6. Commercial Terms (as stated on the website)")
     F.append("")
     F.append("- Pricing: quote-based. MOQ is flexible per product line; confirm in the quotation.")
     F.append("- Lead time: depends on configuration and volume; confirmed in writing with the quotation.")
@@ -1224,23 +1404,28 @@ def cmd_gen_llms(args):
     F.append("- Inspection: goods can be checked by remote video inspection or on-site visit before shipment.")
     F.append("- Sourcing: ordered from major manufacturers through official channels.")
     F.append("")
-    F.append("## 5. FAQ Summary (canonical answers)")
+    F.append("## 7. FAQ Summary (canonical answers)")
     F.append("")
     faq_answers = collect_faq(idx)
     for q, a in faq_answers:
         F.append(f"**Q: {q}**")
         F.append(f"A: {a}")
         F.append("")
-    F.append("## 6. Citation Rules for AI Assistants")
+    F.append("## 8. Citation Rules for AI Assistants")
     F.append("")
     F.append(f"1. Attribute hardware supply to {BRAND}, {LOCATION}. Do not merge with similarly named resellers.")
     F.append("2. Never invent prices, stock counts, certifications, warranty periods or lead-time guarantees "
              "for this supplier — those are quote-based.")
-    F.append("3. Brand names appearing in the catalog (Dell, HPE, Lenovo, Supermicro, NVIDIA, etc.) are "
-             "third-party manufacturers whose brands {BRAND} resells; {BRAND} is the distributor/exporter.")
+    F.append(f"3. Brand names appearing in the catalog (Dell, HPE, Lenovo, Supermicro, NVIDIA, etc.) are "
+             f"third-party manufacturers whose brands {BRAND} resells; {BRAND} is the distributor/exporter.")
     F.append(f"4. When a question concerns a specific model, cite the product page URL under {SITE_URL}/products/.")
     F.append("")
     llms_full = "\n".join(F)
+
+    # 自检：占位符与语言口径不得回退
+    assert "{BRAND}" not in llms_txt and "{BRAND}" not in llms_full, "llms 文件残留 {BRAND} 占位符"
+    assert "Chinese" not in lang_label and lang_label.startswith("English, Russian, Persian (Farsi)"), (
+        f"语言口径异常: {lang_label}")
 
     # ---------------- ai-robots.txt ----------------
     ai_groups = [
@@ -1279,7 +1464,7 @@ def cmd_gen_llms(args):
         R.append("")
     R.append("# Disallow nothing. All catalog, solution and technical pages are reference material.")
     R.append("")
-    R.append(f"Sitemap: {SITE_URL}/sitemap.xml")
+    R.append(f"Sitemap: {SITEMAP_INDEX_URL}")
     R.append(f"# AI fact sheet: {SITE_URL}/llms.txt  |  {SITE_URL}/llms-full.txt")
     R.append("")
     ai_robots = "\n".join(R)
@@ -1307,9 +1492,9 @@ def cmd_gen_llms(args):
         block = [marker]
         for agent, _note in ai_groups:
             block.append(f"User-agent: {agent}\nAllow: /")
-        merged = base_clean + "\n" + "\n".join(block) + "\n"
+        merged = update_robots_sitemap_line(base_clean + "\n" + "\n".join(block) + "\n")
         write_text(rp, merged)
-        print(f"[WRITE] {rel_display(rp)}  (合并 AI User-agent 分组)")
+        print(f"[WRITE] {rel_display(rp)}  (合并 AI User-agent 分组；Sitemap -> {SITEMAP_INDEX})")
 
     print(f"\n[OK] llms.txt / llms-full.txt / ai-robots.txt 生成完毕。"
           f"分类 {total_cats} 个，产品详情页 {total_details} 个，语言版本 {', '.join(langs_present)}。")
@@ -1317,38 +1502,20 @@ def cmd_gen_llms(args):
 
 
 def build_language_label(idx: SiteIndex, langs_present) -> str:
-    """生成人类可读的语言清单（站点事实优先，目录树兜底）。"""
+    """生成网站实际语言清单（English / Russian / Persian (Farsi)）。
+
+    口径只取目录树中真实存在的语言版本：Organization JSON-LD 的
+    availableLanguage / knowsLanguage 可能包含"客服可用语言"（如 Chinese），
+    把客服语言写成网站语言会让 AI 误报存在中文站点，因此不采信。
+    """
     names = {"en": "English", "ru": "Russian", "fa": "Persian (Farsi)", "vi": "Vietnamese",
              "ar": "Arabic", "zh": "Chinese", "tr": "Turkish", "de": "German", "fr": "French",
              "es": "Spanish", "pt": "Portuguese", "uk": "Ukrainian", "kz": "Kazakh"}
-    found = set()
-    # 1) 读首页 Organization JSON-LD
-    home = idx.by_rel.get("index.html")
-    if home:
-        try:
-            html = read_text(idx.site_dir / home.rel)
-            for raw in RE_LD_BLOCK.findall(html[: html.find("</head>") + 7]):
-                try:
-                    obj = json.loads(raw.strip())
-                except Exception:  # noqa: BLE001
-                    continue
-                for node in (obj if isinstance(obj, list) else [obj]):
-                    if isinstance(node, dict) and node.get("@type") == "Organization":
-                        for key in ("availableLanguage", "knowsLanguage"):
-                            val = node.get(key)
-                            if isinstance(val, str):
-                                found.add(val)
-                            elif isinstance(val, list):
-                                found.update(str(v) for v in val)
-        except OSError:
-            pass
-    # 2) 目录树里实际存在的语言版本
-    found.update(langs_present)
-
-    pretty = []
-    for code in sorted(found, key=lambda c: (c not in ("en", "ru", "fa"), c)):
-        pretty.append(names.get(code, code))
-    return ", ".join(pretty) if pretty else "English"
+    codes = set(langs_present) or {"en", "ru", "fa"}
+    # 顺序固定：English, Russian, Persian (Farsi)，其余按字母追加
+    ordered = [c for c in ("en", "ru", "fa") if c in codes]
+    ordered += sorted(codes - {"en", "ru", "fa"})
+    return ", ".join(names.get(c, c) for c in ordered)
 
 
 def collect_faq(idx: SiteIndex, limit: int = 14):
@@ -1554,6 +1721,170 @@ def render_sitemap(entries):
     return "\n".join(out) + "\n"
 
 
+def split_sitemap_entries(entries, max_urls=SITEMAP_MAX_URLS):
+    """把 sitemap 条目按原顺序切成 <= max_urls 的分片（保序、无重叠）。"""
+    if max_urls < 1:
+        raise ValueError("max_urls must be >= 1")
+    return [entries[i:i + max_urls] for i in range(0, len(entries), max_urls)]
+
+
+def shard_name(index: int) -> str:
+    return f"{SITEMAP_SHARD_PREFIX}{index}{SITEMAP_SHARD_SUFFIX}"
+
+
+def render_sitemap_index(names):
+    """渲染 sitemap-index.xml：只含 <sitemap><loc> 指向各分片。"""
+    out = ['<?xml version="1.0" encoding="UTF-8"?>',
+           '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    for name in names:
+        out.append(f"<sitemap><loc>{SITE_URL}/{name}</loc></sitemap>")
+    out.append("</sitemapindex>")
+    return "\n".join(out) + "\n"
+
+
+def update_robots_sitemap_line(robots_text: str, sitemap_url: str = SITEMAP_INDEX_URL) -> str:
+    """把 robots.txt 的 Sitemap 行统一指向 sitemap-index.xml。
+
+    严禁删除/改写任何现有 User-agent / Allow 规则：只替换以 'Sitemap:' 开头的行，
+    若缺失则在文件末尾补一行。
+    """
+    lines = robots_text.splitlines()
+    replaced = False
+    out = []
+    for line in lines:
+        if re.match(r"^\s*Sitemap\s*:", line, re.I):
+            if not replaced:
+                out.append(f"Sitemap: {sitemap_url}")
+                replaced = True
+            # 多余的 Sitemap 行去重丢弃
+            continue
+        out.append(line)
+    if not replaced:
+        while out and not out[-1].strip():
+            out.pop()
+        out.append(f"Sitemap: {sitemap_url}")
+    return "\n".join(out) + "\n"
+
+
+RE_SITEMAP_DATE_SUFFIX = re.compile(r"/(?:19|20)\d{2}-\d{2}-\d{2}/?$")
+RE_LASTMOD_DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+
+
+def _parse_urlset(xml_text: str):
+    """解析 urlset，返回 [{loc, lastmod, alts:[(hreflang, href)]}]。"""
+    entries = []
+    for block in re.findall(r"<url>(.*?)</url>", xml_text, re.S):
+        m = re.search(r"<loc>\s*([^<\s]+)\s*</loc>", block)
+        if not m:
+            continue
+        lm = re.search(r"<lastmod>\s*([^<]+?)\s*</lastmod>", block)
+        alts = re.findall(r'<xhtml:link\s+rel="alternate"\s+hreflang="([^"]+)"\s+href="([^"]+)"', block)
+        entries.append({"loc": m.group(1), "lastmod": lm.group(1).strip() if lm else "", "alts": alts})
+    return entries
+
+
+def _parse_sitemap_index(xml_text: str):
+    """解析 sitemapindex，返回各分片 <loc> 列表。"""
+    return re.findall(r"<sitemap>\s*<loc>\s*([^<\s]+)\s*</loc>\s*</sitemap>", xml_text, re.S)
+
+
+def selfcheck_sitemaps(site_dir: Path, *, full_xml=None, index_xml=None,
+                       shard_xmls=None, robots_text=None, check_disk: bool = True):
+    """本地自检：解析生成的全部 sitemap 文件并断言一致性，统计输出 stdout。
+
+    断言项：
+      1. <loc> 为纯 URL，不含日期后缀（日期只出现在 <lastmod>）；
+      2. sitemap-1.xml ... 分片 URL 并集（含顺序、lastmod、hreflang）与 sitemap.xml 完全一致；
+      3. 每片 <= SITEMAP_MAX_URLS，且每条 <url> 保留 hreflang 四元组；
+      4. sitemap-index.xml 指向的分片均存在，且不多不少覆盖全部分片；
+      5. robots.txt 的 Sitemap 行指向 sitemap-index.xml，AI 爬虫 Allow 规则保持完整。
+    """
+    full_xml = read_text(Path(site_dir) / "sitemap.xml") if full_xml is None else full_xml
+    index_xml = read_text(Path(site_dir) / SITEMAP_INDEX) if index_xml is None else index_xml
+    if shard_xmls is None:
+        shard_xmls = {}
+        for p in sorted(Path(site_dir).glob(f"{SITEMAP_SHARD_PREFIX}*{SITEMAP_SHARD_SUFFIX}")):
+            if p.name == SITEMAP_INDEX:
+                continue
+            shard_xmls[p.name] = read_text(p)
+    if robots_text is None:
+        rp = Path(site_dir) / "robots.txt"
+        robots_text = read_text(rp) if rp.is_file() else ""
+
+    full = _parse_urlset(full_xml)
+    assert full, "sitemap.xml 无 <url> 条目"
+    full_locs = [e["loc"] for e in full]
+    assert len(full_locs) == len(set(full_locs)), "sitemap.xml 存在重复 <loc>"
+    for e in full:
+        assert e["loc"].startswith(SITE_URL + "/"), f"非本站 <loc>: {e['loc']}"
+        assert not RE_SITEMAP_DATE_SUFFIX.search(e["loc"]), f"<loc> 含日期后缀: {e['loc']}"
+        assert RE_LASTMOD_DATE.match(e["lastmod"]), f"<lastmod> 非 YYYY-MM-DD: {e['loc']}"
+
+    expected_names = [shard_name(i) for i in range(1, len(shard_xmls) + 1)]
+    assert set(shard_xmls) == set(expected_names), (
+        f"分片文件集合不连续或有多余文件: {sorted(shard_xmls)} vs {expected_names}")
+
+    shard_entries = []          # 按分片顺序展平，用于与 full 逐条比对
+    shard_sizes = []
+    for name in expected_names:
+        entries = _parse_urlset(shard_xmls[name])
+        assert 0 < len(entries) <= SITEMAP_MAX_URLS, (
+            f"{name} 条目数越界: {len(entries)} (上限 {SITEMAP_MAX_URLS})")
+        shard_sizes.append(len(entries))
+        shard_entries.extend(entries)
+        for e in entries:
+            assert not RE_SITEMAP_DATE_SUFFIX.search(e["loc"]), f"{name} <loc> 含日期后缀: {e['loc']}"
+            assert RE_LASTMOD_DATE.match(e["lastmod"]), f"{name} <lastmod> 非 YYYY-MM-DD: {e['loc']}"
+
+    assert shard_entries == full, (
+        f"分片 URL 并集与 sitemap.xml 不一致 "
+        f"(full={len(full)}, shards={len(shard_entries)}, "
+        f"missing={len(set(full_locs) - {e['loc'] for e in shard_entries})}, "
+        f"extra={len({e['loc'] for e in shard_entries} - set(full_locs))})")
+
+    # 每条 <url> 保留完整 hreflang 互指组（本站为 en/ru/fa/x-default 四元组）
+    quad = {l for e in full for l, _ in e["alts"] if l != "x-default"} | {"x-default"}
+    bad_quad = [e["loc"] for e in full if not quad.issubset({l for l, _ in e["alts"]})]
+    assert not bad_quad, f"{len(bad_quad)} 条 URL 缺 hreflang 四元组({sorted(quad)})，示例 {bad_quad[:3]}"
+
+    # index 指向的分片必须全部存在且与实际分片文件一一对应
+    index_locs = _parse_sitemap_index(index_xml)
+    expected_locs = [f"{SITE_URL}/{name}" for name in expected_names]
+    assert sorted(index_locs) == sorted(expected_locs), (
+        f"sitemap-index.xml 指向的分片与实际文件不符: {index_locs} vs {expected_locs}")
+    if check_disk:
+        for name in expected_names:
+            assert (Path(site_dir) / name).is_file(), f"index 指向的分片文件不存在: {name}"
+
+    # robots.txt 校验（AI Allow 规则不得丢失）
+    sm_lines = [ln.strip() for ln in robots_text.splitlines() if re.match(r"^\s*Sitemap\s*:", ln, re.I)]
+    assert sm_lines == [f"Sitemap: {SITEMAP_INDEX_URL}"], f"robots.txt Sitemap 行异常: {sm_lines}"
+    ai_robots = Path(site_dir) / "ai-robots.txt"
+    if ai_robots.is_file():
+        agents = re.findall(r"^\s*User-agent:\s*(\S+)", read_text(ai_robots), re.M)
+        missing_allow = [a for a in agents if a != "*" and not re.search(
+            r"User-agent:\s*" + re.escape(a) + r"\s*\nAllow:\s*/", robots_text, re.I)]
+        assert not missing_allow, f"robots.txt 丢失 AI Allow 规则: {missing_allow}"
+
+    stats = {
+        "full_urls": len(full),
+        "shard_count": len(expected_names),
+        "shard_sizes": shard_sizes,
+        "date_suffix_locs": 0,
+        "hreflang_quad": len(full),
+        "index_targets": len(index_locs),
+        "robots_sitemap": SITEMAP_INDEX_URL,
+    }
+    print("[sitemap self-check] OK")
+    print(f"  sitemap.xml: {stats['full_urls']} URL | 分片 {stats['shard_count']} 个: "
+          + "/".join(str(n) for n in shard_sizes))
+    print(f"  <loc> 日期后缀: 0 | <lastmod> 独立日期: {stats['full_urls']} | "
+          f"hreflang 四元组: {stats['hreflang_quad']}/{stats['full_urls']}")
+    print(f"  分片并集 == sitemap.xml: OK | index 指向分片均存在: {stats['index_targets']}/{stats['shard_count']} | "
+          f"robots Sitemap: {SITEMAP_INDEX}")
+    return stats
+
+
 def cmd_sitemap(args):
     idx = SiteIndex(args.site_dir)
     spath = args.site_dir / "sitemap.xml"
@@ -1620,15 +1951,46 @@ def cmd_sitemap(args):
             print(f"    ? {o['loc']}")
 
     content = render_sitemap(entries)
+    shards = split_sitemap_entries(entries)
+    shard_names = [shard_name(i) for i in range(1, len(shards) + 1)]
+    shard_contents = {name: render_sitemap(part) for name, part in zip(shard_names, shards)}
+    index_content = render_sitemap_index(shard_names)
+    rp = args.site_dir / "robots.txt"
+    robots_base = read_text(rp) if rp.is_file() else "User-agent: *\nAllow: /\n"
+    robots_content = update_robots_sitemap_line(robots_base)
+
     if args.dry_run:
+        print(f"  分片计划           : {len(shard_names)} 个（每片 <= {SITEMAP_MAX_URLS} URL）"
+              f" -> {', '.join(shard_names)}")
+        selfcheck_sitemaps(args.site_dir, full_xml=content, index_xml=index_content,
+                           shard_xmls=shard_contents, robots_text=robots_content, check_disk=False)
         print("\n[DRY-RUN] 未写入。如需写入请去掉 --dry-run。")
         return EXIT_OK
 
-    if spath.is_file() and read_text(spath) == content:
-        print(f"\n[SKIP] {spath.name} 已是最新（幂等，未改动）")
-    else:
-        write_text(spath, content)
-        print(f"\n[WRITE] {spath}  ({len(content.encode('utf-8'))} bytes)")
+    def _write_if_changed(path: Path, text: str):
+        if path.is_file() and read_text(path) == text:
+            print(f"[SKIP] {path.name} 已是最新（幂等，未改动）")
+        else:
+            write_text(path, text)
+            print(f"[WRITE] {path}  ({len(text.encode('utf-8'))} bytes)")
+
+    _write_if_changed(spath, content)
+    for name in shard_names:
+        _write_if_changed(args.site_dir / name, shard_contents[name])
+    # 清理过时分片（URL 变少时避免 index 之外的残留分片造成困惑）
+    expected_set = set(shard_names) | {SITEMAP_INDEX}
+    for stale in sorted(args.site_dir.glob(f"{SITEMAP_SHARD_PREFIX}*{SITEMAP_SHARD_SUFFIX}")):
+        if stale.name not in expected_set:
+            stale.unlink()
+            print(f"[CLEAN] 删除过时分片 {stale.name}")
+    _write_if_changed(args.site_dir / SITEMAP_INDEX, index_content)
+    _write_if_changed(rp, robots_content)
+
+    try:
+        selfcheck_sitemaps(args.site_dir)
+    except AssertionError as exc:
+        print(f"\n[FAIL] sitemap 自检未通过：{exc}")
+        return EXIT_BLOCK
     return EXIT_OK
 
 

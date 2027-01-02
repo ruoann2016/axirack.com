@@ -118,6 +118,8 @@ TOOL_FILES = (
     # catalog_facts.py 是 en_body.py 与 l10n_body.py 共用的事实抽取层，
     # 漏掉会让 CI 重建直接 ModuleNotFoundError: No module named 'catalog_facts'。
     "catalog_facts.py",
+    # v14 信任/合规页（6 路径 × 3 语言，页脚链接目标）与博客/详情页增强生成器
+    "build_trust_pages.py", "build_blog.py",
     # v12 本地化与性能验收脚本（可在 CI 里做质量闸门）
     "verify_localization.py",
     # 独立工具（无 import 依赖），一并入库便于在 CI 里复用

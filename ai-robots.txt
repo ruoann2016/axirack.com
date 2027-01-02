@@ -77,5 +77,5 @@ Allow: /
 
 # Disallow nothing. All catalog, solution and technical pages are reference material.
 
-Sitemap: https://axirack.com/sitemap.xml
+Sitemap: https://axirack.com/sitemap-index.xml
 # AI fact sheet: https://axirack.com/llms.txt  |  https://axirack.com/llms-full.txt

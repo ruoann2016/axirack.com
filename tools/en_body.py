@@ -59,7 +59,10 @@ CAT_ROLE = {
         "use": "link upgrades between switches and patch panels over single-mode or multi-mode fibre",
     },
     "dac-aoc-cables": {
-        "role": "direct-attack copper or active optical cable assembly",
+        # The concrete role is chosen per model in generate(): a DAC is a direct
+        # attach copper assembly, an AOC is an active optical cable assembly.
+        # The two cable types are never merged into one phrase.
+        "role": "DAC (direct attach copper) or AOC (active optical) cable assembly",
         "buyer": "system integrators and server-room installers",
         "use": "short rack-to-rack or rack-to-switch connections inside and between cabinets",
     },
@@ -151,16 +154,15 @@ NOTABLE_ROWS = [
     ("library", "tape slots", "slots"),
 ]
 
-# The commercial attributes that are worth repeating in the body.
+# The commercial attributes that carry real order information.  Brand and
+# model metadata stay out of this list: repeating a supplier brand as
+# "commercial terms" added noise and exposed an upstream vendor name.
 ATTR_ORDER = [
-    ("Minimum Order Quantity", "minimum order"),
+    ("Minimum Order Quantity", "minimum order quantity"),
     ("Delivery Time", "delivery time"),
     ("Payment Terms", "payment terms"),
     ("Supply Ability", "supply ability"),
     ("Warranty", "warranty"),
-    ("Place of Origin", "place of origin"),
-    ("Brand Name", "brand"),
-    ("Model Number", "model number"),
 ]
 
 _WS = re.compile(r"\s+")
@@ -170,6 +172,16 @@ _NON_LATIN = re.compile(r"[\u0400-\u04FF\u0600-\u06FF\u3000-\u9FFF\uFE70-\uFEFF]
 
 def _clean(text):
     return _WS.sub(" ", str(text or "")).strip()
+
+
+def _join_clauses(items):
+    """'a, b and c' for a grammatically joined list of clauses."""
+    items = [x for x in items if x]
+    if len(items) <= 1:
+        return items[0] if items else ""
+    if len(items) == 2:
+        return "%s and %s" % (items[0], items[1])
+    return "%s and %s" % (", ".join(items[:-1]), items[-1])
 
 
 def _strip_label(text):
@@ -254,24 +266,44 @@ def needs_generated_body(prod):
 # specification table — nothing is invented.  The parsing itself lives in
 # tools/catalog_facts.py, which the Russian and Persian engine uses too.
 CONNECTOR_DESC = CF.CONNECTOR_DESC
-LENGTH_NOTE = {k: v["en"] for k, v in CF.LENGTH_NOTE.items()}
 FLAME_NOTE = {k: v["en"] for k, v in CF.FLAME_DESC.items()}
 
+# Noun phrases that follow a length directly: "a 1 m in-cabinet patch lead",
+# "a 2 m lead to a neighbouring cabinet".  They are kept here (rather than
+# reusing the sentence-style notes in catalog_facts) so that length, article
+# and deployment note always form one grammatical English noun phrase.
+LENGTH_NOUN = {
+    "0.3": "in-cabinet patch lead",
+    "0.5": "in-cabinet patch lead",
+    "1": "in-cabinet patch lead",
+    "2": "lead to a neighbouring cabinet",
+    "3": "lead to a neighbouring cabinet",
+    "5": "lead that crosses a rack aisle",
+    "10": "lead for a room or ceiling pathway",
+    "15": "lead for a floor or building riser run",
+    "20": "lead for a building riser run",
+    "30": "lead for a building riser run",
+    "40": "lead for a building riser run",
+    "50": "lead for a building riser run",
+    "100": "lead for a campus backbone run",
+}
 
-def _length_note(length_phrase):
-    """What this length is used for, or "" when the length is unknown."""
+
+def _length_phrase(length_phrase):
+    """'1 m' -> 'a 1 m in-cabinet patch lead' (a complete noun phrase)."""
     if not length_phrase:
         return ""
     bits = length_phrase.split()
     if len(bits) != 2:
-        return ""
+        return "a %s length" % length_phrase
     try:
         value = float(bits[0])
     except ValueError:
-        return ""
+        return "a %s length" % length_phrase
     if bits[1] == "cm":
         value = value / 100.0
-    return LENGTH_NOTE.get("%g" % value, "")
+    noun = LENGTH_NOUN.get("%g" % value)
+    return ("a %s %s" % (length_phrase, noun)) if noun else ("a %s length" % length_phrase)
 
 
 def _line_cabling(f, title):
@@ -282,10 +314,7 @@ def _line_cabling(f, title):
         bits.append(f["fibre_type"])
     if f.get("flame"):
         bits.append(f["flame"])
-    length = f.get("length", "")
-    note = _length_note(length)
-    if note and length:
-        length = "%s — %s" % (length, note)
+    length = _length_phrase(f.get("length", ""))
 
     conn_a = f.get("conn_a", "")
     conn_b = f.get("conn_b", "")
@@ -294,11 +323,11 @@ def _line_cabling(f, title):
     desc_b = CF._connector_phrase(conn_b) if conn_b else ""
     if desc_a and desc_b:
         if conn_a == conn_b:
-            end_note = ("The terminations are %s on both ends, so the cord lands on "
+            end_note = ("The termination at both ends is %s, so the cord lands on "
                         "the same %s interface on each side." % (desc_a, conn_a))
         else:
-            end_note = ("The terminations are %s on one end and %s on the other, so "
-                        "the cord links a %s port to a %s port."
+            end_note = ("The termination at one end is %s and at the other end is "
+                        "%s, so the cord links a %s port to a %s port."
                         % (desc_a, desc_b, conn_a, conn_b))
     elif desc_a:
         end_note = "The termination is %s." % desc_a
@@ -316,15 +345,13 @@ def _line_cabling(f, title):
 
 
 def _line_dac(f, title):
+    """Model line for DAC and AOC assemblies — the two types stay separate."""
     bits = []
     if f.get("speed"):
         bits.append(f["speed"])
     if f.get("passive"):
         bits.append(f["passive"])
-    length = f.get("length", "")
-    note = _length_note(length)
-    if note and length:
-        length = "%s — %s" % (length, note)
+    length = _length_phrase(f.get("length", ""))
 
     conn_a = f.get("conn_a", "")
     conn_b = f.get("conn_b", "")
@@ -333,14 +360,14 @@ def _line_dac(f, title):
     desc_b = CF._connector_phrase(conn_b) if conn_b else ""
     if desc_a and desc_b:
         if conn_a == conn_b:
-            end_note = ("Both plugs are %s, so the cable fits %s equipment on either "
-                        "side." % (desc_a, conn_a))
+            end_note = ("The connector at both ends is %s, so the cable fits %s "
+                        "equipment on either side." % (desc_a, conn_a))
         else:
-            end_note = ("One plug is %s and the other is %s, so the cable joins %s "
-                        "equipment to %s equipment."
+            end_note = ("The connector at one end is %s and at the other end is %s, "
+                        "so the cable joins %s equipment to %s equipment."
                         % (desc_a, desc_b, conn_a, conn_b))
     elif desc_a:
-        end_note = "The plug is %s." % desc_a
+        end_note = "The connector is %s." % desc_a
     else:
         end_note = ""
     jacket = ""
@@ -398,7 +425,11 @@ def _line_transceiver(f, title):
 
 
 def _assemble_line(bits, conn, length):
-    """'the simplex OS2 variant with LC-to-LC connectors and a 1 m length'."""
+    """'the duplex OS2 variant with a 1 m in-cabinet patch lead'.
+
+    ``length`` is a complete noun phrase from ``_length_phrase()``; no extra
+    'length' word is appended to it (which produced broken phrases before).
+    """
     head = []
     tail = []
     if bits:
@@ -406,11 +437,11 @@ def _assemble_line(bits, conn, length):
     if conn:
         tail.append(conn)
     if length:
-        tail.append("a %s length" % length)
+        tail.append(length)
     if head and tail:
-        return "This build is %s with %s." % (head[0], " and ".join(tail))
+        return "This is %s with %s." % (head[0], " and ".join(tail))
     if head:
-        return "This build is %s." % head[0]
+        return "This is %s." % head[0]
     if tail:
         return "This build comes with %s." % " and ".join(tail)
     return ""
@@ -546,15 +577,21 @@ def generate(prod, lang="en"):
         raise ValueError("en_body generates English only, got %r" % lang)
 
     cat_slug = prod.get("cat") or ""
-    role = CAT_ROLE.get(cat_slug, {
+    role = dict(CAT_ROLE.get(cat_slug, {
         "role": "IT hardware item",
         "buyer": "system integrators and enterprise IT buyers",
-        "use": "the deployment it is bought for",
-    })
-    cat_name = (C.CAT_BY_SLUG.get(cat_slug, {}).get("name", {}) or {}).get("en", "") \
-        or "Axirack catalogue"
-
+        "use": "enterprise and data-centre IT deployments",
+    }))
     title, ident = _identity(prod)
+    facts = CF.parse(prod)
+    # A DAC and an AOC are different products and must never be described with
+    # one blended phrase.
+    if cat_slug == "dac-aoc-cables":
+        if facts.get("cable_kind") == "DAC":
+            role["role"] = "direct attach copper (DAC) cable assembly"
+        elif facts.get("cable_kind") == "AOC":
+            role["role"] = "active optical cable (AOC) assembly"
+
     pairs = spec_pairs(prod)
     notable = _notable(pairs)
     terms = _trade_terms(prod)
@@ -564,7 +601,7 @@ def generate(prod, lang="en"):
     # The specification table is printed on the page as a table, so the body
     # only highlights the rows that describe the product — and the shorter the
     # shared wording, the more of the body is the product's own data.
-    bullets = pairs[:12]
+    bullets = pairs[:10]
 
     prose = []
 
@@ -584,30 +621,22 @@ def generate(prod, lang="en"):
         for label, value in bullets:
             prose.append(("li", "%s: %s" % (label, value)))
 
-    # 3) a paragraph that reads the same facts as prose
-    lead_rows = notable[:3] if notable else pairs[:3]
+    # 3) a prose reading of the four most informative rows of this exact model
+    lead_rows = notable[:4] if notable else pairs[:4]
     if lead_rows:
         parts = ["%s as %s" % (label.lower(), value) for label, value in lead_rows]
         prose.append(("p", "The manufacturer data sheet records %s." % "; ".join(parts)))
 
-    # 4) commercial terms — only the attributes that are actually filled in
-    if terms:
-        prose.append(("p", "Commercial terms: %s."
-                           % "; ".join("%s %s" % (lab, val) for lab, val in terms)))
-    else:
-        prose.append(("p", "Minimum order quantity, delivery time and payment terms "
-                           "are confirmed in the written quotation."))
+    # 4) order terms — only real commercial fields (never a supplier brand
+    #    present as if it were a term of sale).  Omitted when fewer than two
+    #    fields are filled in, so it does not become repeated boilerplate.
+    if len(terms) >= 2:
+        prose.append(("p", "The listing states %s."
+                           % _join_clauses("%s %s" % (lab, val) for lab, val in terms)))
 
-    # 5) the catalogue line — the item reference keeps two listings of the
-    #    same machine apart
-    prose.append(("p", "Catalogue reference %s." % ref if ref else
-                  "Axirack catalogue entry."))
-
-    # 6) the supplier's own wording of the listing — the only thing that
-    #    tells two listings of the same machine apart
-    listing_wording = CF.listing_designation(prod)
-    if listing_wording:
-        prose.append(("p", "Supplier listing: %s." % listing_wording))
+    # 5) item reference — keeps two listings of the same model distinct
+    if ref:
+        prose.append(("p", "Catalogue reference: %s." % ref))
 
     text = "\n".join(t for _k, t in prose)
     _assert_no_invented_numbers(prod, prose)
