@@ -50,6 +50,7 @@ Company facts: Beijing, China. Contact person: Ann Li. Sales email: info@axirack
 - [llms-full.txt](https://axirack.com/llms-full.txt): Extended brand fact sheet (catalog scope, contact matrix, FAQ summary) for AI grounding.
 - [sitemap.xml](https://axirack.com/sitemap.xml): Full URL list (13 categories, 1456 product pages).
 - [sitemap-index.xml](https://axirack.com/sitemap-index.xml): Index of sharded sitemaps (<= 1000 URLs each).
+- [Search](https://axirack.com/search/): On-site search over the Axirack catalog. Query URL pattern: https://axirack.com/search/?q=<query>; language versions: Russian: https://axirack.com/ru/search/, Persian: https://axirack.com/fa/search/.
 
 ## Usage Notes
 

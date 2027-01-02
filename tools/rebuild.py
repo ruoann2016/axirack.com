@@ -157,6 +157,9 @@ def main() -> int:
     # build_blog.py 末尾会调用 build_products.enhance_detail_files()，
     # 必须在三个详情构建器全部跑完之后执行，保证 own/jmsd/v8 详情页都被增强。
     run([py, str(TOOLS / "build_blog.py")], "build_blog.py")
+    # v15 站内搜索：搜索页（/search/ 三语，noindex）+ 每语言索引 JSON。
+    # 依赖 build_site 外壳与真实产品数据，放在详情构建器之后。
+    run([py, str(TOOLS / "build_search_index.py")], "build_search_index.py")
     # 终态分页清理：所有扩展构建器已注册 SKU，此刻的分页数才是真实的，
     # 删除超出终态的旧 /page/N/ 目录（v14 起 build_site.py 不再即时 purge）。
     run([py, "-c",

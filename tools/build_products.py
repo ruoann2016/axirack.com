@@ -47,6 +47,35 @@ V13_CARD_CSS = """
 .form-error a { color: inherit; font-weight: 700; }
 """
 V14_DETAIL_MARKER = "/* ---- v14 product detail highlights & FAQ (build_products.py) ---- */"
+V15_SEARCH_MARKER = "/* ---- v15 site search: header entry + /search/ page (build_products.py) ---- */"
+V15_SEARCH_CSS = """
+""" + V15_SEARCH_MARKER + """
+.hdr-search { display: flex; align-items: stretch; border: 1px solid var(--line); border-radius: 8px; background: #fff; overflow: hidden; }
+.hdr-search input[type="search"] { border: 0; background: transparent; padding: 7px 10px; width: 180px; font: inherit; font-size: 14px; color: var(--ink); outline: none; }
+.hdr-search input[type="search"]::-webkit-search-cancel-button { -webkit-appearance: none; }
+.hdr-search button { border: 0; background: transparent; color: var(--navy); cursor: pointer; padding: 0 9px; display: inline-flex; align-items: center; }
+.hdr-search button svg { width: 18px; height: 18px; }
+.hdr-search button:hover { color: var(--accent); }
+.search-box { display: flex; gap: 10px; max-width: 760px; }
+.search-box .search-input { flex: 1 1 auto; min-width: 0; padding: 13px 16px; border: 1px solid var(--line); border-radius: 10px; font: inherit; font-size: 1rem; color: var(--ink); outline: none; background: #fff; }
+.search-box .search-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(232, 115, 12, 0.14); }
+.search-status { color: var(--muted); margin: 16px 0 4px; font-size: 0.95rem; }
+.search-group-h { font-size: 1.1rem; margin: 26px 0 12px; color: var(--navy); }
+.search-hit { display: block; padding: 12px 16px; border: 1px solid var(--line); border-radius: 10px; margin-bottom: 10px; text-decoration: none; background: #fff; transition: border-color 0.15s ease, box-shadow 0.15s ease; }
+.search-hit:hover { border-color: var(--accent); box-shadow: 0 6px 16px rgba(11, 46, 79, 0.08); }
+.hit-title { display: block; color: var(--navy); font-weight: 600; line-height: 1.45; }
+.search-hit:hover .hit-title { color: var(--accent); }
+.hit-meta { display: inline-block; font-size: 0.8rem; color: var(--muted); margin-top: 4px; background: var(--bg); border-radius: 999px; padding: 1px 9px; }
+.hit-hint { display: block; font-size: 0.88rem; color: var(--muted); margin-top: 6px; line-height: 1.5; }
+.search-note { margin-top: 16px; color: var(--muted); }
+.search-note a { color: var(--accent); font-weight: 600; text-decoration: none; }
+.search-note a:hover { text-decoration: underline; }
+[dir="rtl"] .hdr-search input[type="search"] { direction: rtl; text-align: right; }
+@media (max-width: 1180px) { .hdr-search input[type="search"] { width: 130px; } }
+/* narrow header: only the magnifier stays visible; an empty submit simply
+   navigates to the language's /search/ page */
+@media (max-width: 1024px) { .hdr-search input[type="search"] { display: none; } .hdr-search { border: 0; background: transparent; } }
+"""
 V14_DETAIL_CSS = """
 """ + V14_DETAIL_MARKER + """
 .pd-highlights { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
@@ -648,6 +677,10 @@ def inject_css():
     if V14_DETAIL_MARKER not in css:
         with open(css_path, "a", encoding="utf-8", newline="\n") as f:
             f.write(V14_DETAIL_CSS)
+        changed = True
+    if V15_SEARCH_MARKER not in css:
+        with open(css_path, "a", encoding="utf-8", newline="\n") as f:
+            f.write(V15_SEARCH_CSS)
         changed = True
     return changed
 

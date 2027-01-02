@@ -308,6 +308,21 @@ def pct(a: int, b: int) -> str:
     return f"{a * 100.0 / b:.1f}%"
 
 
+def is_noindex_html(path: Path) -> bool:
+    """读取 HTML 的 <head>，判断页面是否带 robots meta noindex。
+
+    判定依据：head 内 <meta name="robots" content="...noindex...">（属性顺序不限）。
+    读取失败时按「不是 noindex」处理，避免网络/IO 抖动把正常页误排除出 sitemap。
+    """
+    try:
+        html = read_text(path)
+    except OSError:
+        return False
+    head = html[: html.find("</head>") + 7] if "</head>" in html else html[:200000]
+    m = RE_META_ROBOTS.search(head) or RE_META_ROBOTS_ALT.search(head)
+    return bool(m and "noindex" in m.group(1).lower())
+
+
 # ==============================================================================
 # 2. 正则（全部预编译，4693 页单遍扫描用）
 # ==============================================================================
@@ -722,12 +737,15 @@ def run_audit(idx: SiteIndex, site_dir: Path):
         page_data[page.rel] = d
         stats["pages"] += 1
 
-        # noindex 页面（如 404）：不进索引，canonical / hreflang 缺失属于正确做法
+        # noindex 页面（如 404、/search/ 站内搜索页）：不进索引，canonical / hreflang /
+        # meta description / H1 / JSON-LD 缺失或异常属于正确做法，全部豁免
         if d["noindex"]:
             stats["noindex_pages"] += 1
-            f.info("NOINDEX_PAGE", "页面标记 noindex（不参与索引，已跳过 canonical/hreflang 检查）").hit(page.url)
+            f.info("NOINDEX_PAGE", "页面标记 noindex（不参与索引，已豁免 TDK/canonical/hreflang/JSON-LD 检查）").hit(page.url)
             if not d["title"]:
-                f.block("TDK_TITLE_MISSING", "缺少 <title>").hit(page.url)
+                # 不参与索引的页面 title 缺失不影响搜索结果展示，降级为 WARN
+                f.warn("TDK_TITLE_MISSING_NOINDEX",
+                       "noindex 页缺少 <title>（已降级：页面不参与索引）").hit(page.url)
             continue
 
         # ---------- TDK ----------
@@ -918,7 +936,13 @@ def run_audit(idx: SiteIndex, site_dir: Path):
         sm = read_text(sitemap_path)
         sm_urls = re.findall(r"<loc>\s*([^<\s]+)\s*</loc>", sm)
         sm_set = set(sm_urls)
-        html_urls = {p.url for p in idx.pages if not p.rel.endswith("404.html")}
+        # 权威口径 = 参与索引的页面：排除 404、被 301 的页面，
+        # 以及 robots meta noindex 的页面（如 /search/）——
+        # sitemap 子命令同样排除 noindex 页，两端口径必须一致，
+        # 否则 audit 会把「sitemap 里没有 noindex 页」误报成 SITEMAP_MISSING_URL。
+        html_urls = {p.url for p in idx.pages
+                     if not p.rel.endswith("404.html")
+                     and not (page_data.get(p.rel) or {}).get("noindex")}
         # 被 301 的页面本来就不该再进 sitemap，不算「缺失」
         html_urls_keep = {u for u in html_urls
                           if urllib.parse.urlsplit(u).path.rstrip("/") not in redirect_paths}
@@ -1045,6 +1069,8 @@ def format_audit_console(result) -> str:
     lines.append("")
     lines.append("【站点概览】")
     lines.append(f"  HTML 页面总数        : {st.get('pages', 0)}")
+    lines.append(f"  noindex 页面数        : {st.get('noindex_pages', 0)}"
+                 "（不参与索引，已豁免 TDK/canonical/hreflang/JSON-LD 检查，不进 sitemap）")
     lines.append(f"  canonical 自引用正确 : {st.get('canonical_ok', 0)}")
     lines.append(f"  hreflang 完整页数    : {st.get('hreflang_ok', 0)}")
     lines.append(f"  图片总数             : {st.get('img_total', 0)}")
@@ -1065,7 +1091,7 @@ def format_audit_console(result) -> str:
         lines.append("")
         lines.append("【sitemap.xml 一致性】")
         lines.append(f"  sitemap URL 总数 / 去重后 : {sm.get('sitemap_urls', 0)} / {sm.get('sitemap_unique', 0)}")
-        lines.append(f"  实际 HTML 页面（除 404）   : {sm.get('html_urls', 0)}")
+        lines.append(f"  实际参与索引页面（除 404/301/noindex）: {sm.get('html_urls', 0)}")
         lines.append(f"  缺失（页面有/站点无）       : {sm.get('missing_count', 0)}")
         lines.append(f"  多余（站点有/页面无）       : {sm.get('extra_count', 0)}")
         lines.append(f"  重复 URL                   : {sm.get('duplicate_count', 0)}")
@@ -1331,6 +1357,20 @@ def cmd_gen_llms(args):
     L.append(f"- [sitemap.xml]({SITE_URL}/sitemap.xml): Full URL list ({total_cats} categories, "
              f"{total_details} product pages).")
     L.append(f"- [sitemap-index.xml]({SITEMAP_INDEX_URL}): Index of sharded sitemaps (<= {SITEMAP_MAX_URLS} URLs each).")
+    # 站内搜索（noindex 功能页）：页面真实存在才写入，避免向 AI 描述未上线的功能。
+    # 口径与 frontend 实现一致：构建期生成的站内搜索页，查询 URL 为 /search/?q=<query>。
+    _search_langs = []
+    if (args.site_dir / "ru/search/index.html").is_file():
+        _search_langs.append(f"Russian: {SITE_URL}/ru/search/")
+    if (args.site_dir / "fa/search/index.html").is_file():
+        _search_langs.append(f"Persian: {SITE_URL}/fa/search/")
+    if (args.site_dir / "search/index.html").is_file():
+        _line = (f"- [Search]({SITE_URL}/search/): On-site search over the Axirack catalog. "
+                 f"Query URL pattern: {SITE_URL}/search/?q=<query>")
+        if _search_langs:
+            _line += "; language versions: " + ", ".join(_search_langs)
+        _line += "."
+        L.append(_line)
     L.append("")
     L.append("## Usage Notes")
     L.append("")
@@ -1618,13 +1658,24 @@ def build_sitemap_entries(idx: SiteIndex, old_path: Path, prune_orphans: bool = 
       4. 既有 sitemap 中有、但站点已无对应 HTML 的孤儿 URL → 原样保留并单独报告；
       5. 站点有、但既有 sitemap 漏掉的页面 → 追加到末尾；
       6. **`_redirects` 中被 301 的 URL 一律排除**（文件还在，但已被跳转规则取代，
-         不该再出现在 sitemap 里）。
+         不该再出现在 sitemap 里）；
+      7. **head 内 robots meta noindex 的页面一律排除**（如 /search/ 站内搜索页、
+         404——noindex 页不应被搜索引擎抓取收录，出现在 sitemap 里属于自相矛盾的信号）。
     """
     redirect_sources = read_redirect_sources(idx.site_dir)
 
     def _excluded(url: str) -> bool:
         path = urllib.parse.urlsplit(url).path.rstrip("/")
         return path in redirect_sources
+
+    # noindex 判定结果按 rel 缓存（同一文件只读一次；4700 页全量读一遍是 sitemap
+    # 子命令新增的成本，与 audit 同量级，可接受）
+    noindex_cache = {}
+
+    def _is_noindex(page: Page) -> bool:
+        if page.rel not in noindex_cache:
+            noindex_cache[page.rel] = is_noindex_html(idx.site_dir / page.rel)
+        return noindex_cache[page.rel]
 
     # base -> [(lang, url)] 互指表
     alt_map = {}
@@ -1655,6 +1706,7 @@ def build_sitemap_entries(idx: SiteIndex, old_path: Path, prune_orphans: bool = 
     seen = set()
     orphans = []
     redirected = 0
+    noindex_skipped = 0
     for oe in old_entries:
         loc = oe["loc"]
         if loc in seen:
@@ -1676,6 +1728,10 @@ def build_sitemap_entries(idx: SiteIndex, old_path: Path, prune_orphans: bool = 
                 "orphan": True,
             })
             continue
+        if _is_noindex(page):
+            # noindex 页（如 /search/）不该进 sitemap；哪怕旧 sitemap 里已经混入也要剔除
+            noindex_skipped += 1
+            continue
         entries.append({
             "url": loc,
             "lastmod": dt.datetime.fromtimestamp(page.mtime).strftime("%Y-%m-%d"),
@@ -1694,6 +1750,9 @@ def build_sitemap_entries(idx: SiteIndex, old_path: Path, prune_orphans: bool = 
         if _excluded(page.url):
             redirected += 1
             continue
+        if _is_noindex(page):
+            noindex_skipped += 1
+            continue
         added.append(page.url)
         entries.append({
             "url": page.url,
@@ -1704,6 +1763,8 @@ def build_sitemap_entries(idx: SiteIndex, old_path: Path, prune_orphans: bool = 
 
     if redirected:
         print("  已排除（_redirects 中被 301 的 URL）：%d 条" % redirected)
+    if noindex_skipped:
+        print("  已排除（robots meta noindex，如 /search/ 站内搜索页）：%d 条" % noindex_skipped)
     return entries, orphans, added
 
 
@@ -2531,6 +2592,7 @@ def cmd_report(args):
     lines.append("| 指标 | 数值 |")
     lines.append("| --- | --- |")
     lines.append(f"| HTML 页面总数 | {stats.get('pages', 0)} |")
+    lines.append(f"| noindex 页面数（豁免索引类检查、不进 sitemap） | {stats.get('noindex_pages', 0)} |")
     lines.append(f"| canonical 自引用正确 | {stats.get('canonical_ok', 0)} |")
     lines.append(f"| hreflang 完整页数 | {stats.get('hreflang_ok', 0)} |")
     lines.append(f"| sitemap URL 数 / 去重后 | {sm_stats.get('sitemap_urls', 0)} / {sm_stats.get('sitemap_unique', 0)} |")

@@ -120,6 +120,8 @@ TOOL_FILES = (
     "catalog_facts.py",
     # v14 信任/合规页（6 路径 × 3 语言，页脚链接目标）与博客/详情页增强生成器
     "build_trust_pages.py", "build_blog.py",
+    # v15 站内搜索（/search/ 三语页 + 每语言索引 JSON 生成器）
+    "build_search_index.py",
     # v12 本地化与性能验收脚本（可在 CI 里做质量闸门）
     "verify_localization.py",
     # 独立工具（无 import 依赖），一并入库便于在 CI 里复用
