@@ -623,3 +623,10 @@ ul.checks.tick li::before { content: "✓"; color: var(--wa-dark); }
 /* narrow header: only the magnifier stays visible; an empty submit simply
    navigates to the language's /search/ page */
 @media (max-width: 1024px) { .hdr-search input[type="search"] { display: none; } .hdr-search { border: 0; background: transparent; } }
+
+/* ---- v16 search: keyword highlight + approximate-match badge (build_products.py) ---- */
+/* keyword highlight inside search results: restrained accent tint, B2B style */
+.search-hit mark, .search-hl { background: rgba(232, 115, 12, 0.16); color: var(--navy); font-weight: 600; border-radius: 3px; padding: 0 1px; }
+/* badge for edit-distance ("approximate") matches, e.g. R620 hit by R630 */
+.hit-approx { display: inline-block; margin-left: 8px; padding: 0 8px; font-size: 0.72rem; font-weight: 600; color: var(--muted); background: var(--bg); border: 1px solid var(--line); border-radius: 999px; vertical-align: middle; white-space: nowrap; }
+[dir="rtl"] .hit-approx { margin-left: 0; margin-right: 8px; }

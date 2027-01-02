@@ -22,12 +22,25 @@ build_search_index.py — v15 站内搜索：构建期 JSON 索引 + /search/ �
 
 输出（默认 site/，可用 --out-dir 覆盖）
 --------------------------------------
-  {out}/assets/search/index-{lang}.json          每语言一份索引（>2MB 自动去掉
-                                                 产品 hint；>2.5MB 自动按分片
-                                                 manifest 重新导出）
+  {out}/assets/search/index-{lang}.json          每语言一份索引（顶部带 meta：
+                                                 {"v": 记录体 SHA256 前 10 位,
+                                                 "generated": 构建日期, "lang": …}，
+                                                 供 search.js 的 localStorage 缓存
+                                                 做哈希校验；>2MB 自动去掉产品
+                                                 hint；>2.5MB 自动按分片 manifest
+                                                 重新导出）
   {out}/search/index.html  /ru/search/  /fa/     三语搜索页（noindex,follow）
   {out}/assets/js/search.js                      检索脚本（每次构建重写，
                                                  因此 rebuild --clean 后仍会回归）
+                                                 v16：关键词 <mark> 高亮（纯 DOM
+                                                 API，查询词永不进 innerHTML）、
+                                                 三层拼写容错（西里尔同形字母归一
+                                                 化 / 西里尔→拉丁转写变体 /
+                                                 keywords 编辑距离≤1，均排在精确
+                                                 命中之后且仅在精确命中<5条时启用
+                                                 模糊层）、localStorage 索引缓存
+                                                 （哈希一致直接用缓存，不一致或
+                                                 无 meta 的旧索引当作 miss）。
 
 安全：本脚本从不修改 site/ 以外的构建产物，不触碰 gh-repo/，可重复执行（幂等）。
 用法：
@@ -38,6 +51,7 @@ build_search_index.py — v15 站内搜索：构建期 JSON 索引 + /search/ �
 from __future__ import annotations
 
 import argparse
+import hashlib
 import html as html_mod
 import json
 import os
@@ -104,6 +118,7 @@ SEARCH_UI = {
                       "or search on Google:"),
         "contact_wa": "WhatsApp",
         "contact_tg": "Telegram",
+        "approx_badge": "approximate match",
     },
     "ru": {
         "page_title": "Поиск — Axirack",
@@ -129,6 +144,7 @@ SEARCH_UI = {
                       "запрос или выполните поиск в Google:"),
         "contact_wa": "WhatsApp",
         "contact_tg": "Telegram",
+        "approx_badge": "приблизительное совпадение",
     },
     "fa": {
         "page_title": "جستجو — Axirack",
@@ -151,6 +167,7 @@ SEARCH_UI = {
                       "کنید یا در گوگل جستجو کنید:"),
         "contact_wa": "واتس‌اپ",
         "contact_tg": "تلگرام",
+        "approx_badge": "تطابق تقریبی",
     },
 }
 
@@ -323,6 +340,14 @@ def _shard_urls(out_rel_root, lang, n):
     return ["%s/shard-%d.json" % (base, i) for i in range(1, n + 1)]
 
 
+def _meta_of(lang, recs):
+    """Index meta: content hash (first 10 hex of SHA256 over the serialized
+    record body) + build date. search.js uses meta.v to validate its
+    localStorage cache; legacy indexes without meta simply miss the cache."""
+    v = hashlib.sha256(_dumps(recs).encode("utf-8")).hexdigest()[:10]
+    return {"v": v, "generated": TODAY, "lang": lang}
+
+
 def serialize_index(lang, records, out_dir, stats):
     """Write assets/search/index-{lang}.json, applying the size policy.
 
@@ -331,13 +356,15 @@ def serialize_index(lang, records, out_dir, stats):
     """
     search_dir = os.path.join(out_dir, "assets", "search")
     os.makedirs(search_dir, exist_ok=True)
-    payload = {"lang": lang, "generated": TODAY, "records": records}
+    payload = {"meta": _meta_of(lang, records),
+               "lang": lang, "generated": TODAY, "records": records}
     data = _dumps(payload)
     mode = "single"
     if len(data.encode("utf-8")) > SIZE_DROP_HINT:
         slim = [r if r["type"] != "product" else {k: v for k, v in r.items() if k != "hint"}
                 for r in records]
         payload["records"] = slim
+        payload["meta"] = _meta_of(lang, slim)      # hash covers what is written
         data = _dumps(payload)
         mode = "single-no-hint"
         stats["hint_dropped"] = True
@@ -358,7 +385,8 @@ def serialize_index(lang, records, out_dir, stats):
             fp = os.path.join(lang_dir, "shard-%d.json" % i)
             with open(fp, "w", encoding="utf-8", newline="\n") as f:
                 f.write(_dumps({"records": part}))
-        manifest = {"lang": lang, "generated": TODAY, "manifest": True,
+        manifest = {"meta": _meta_of(lang, records), "lang": lang,
+                    "generated": TODAY, "manifest": True,
                     "shards": _shard_urls("assets/search", lang, len(shards))}
         data = _dumps(manifest)
         mode = "sharded(%d)" % len(shards)
@@ -369,15 +397,332 @@ def serialize_index(lang, records, out_dir, stats):
 
 
 # ---------------------------------------------------------------- search.js
-SEARCH_JS = r"""/* Axirack site search (v15, build_search_index.py) — vanilla JS, no
+SEARCH_JS = r"""/* Axirack site search (v16, build_search_index.py) — vanilla JS, no
    external dependencies. Loads the build-time JSON index for the current
-   language, searches title/keywords/category/hint locally, and renders
-   results grouped by type. SKU/keyword hits outrank title hits. */
+   language (localStorage-cached, hash-validated), searches
+   title/keywords/category/hint locally with three tolerance layers —
+   Cyrillic homoglyph normalization, Cyrillic->Latin transliteration
+   variants, and edit-distance <= 1 on keywords (exact matches always
+   outrank tolerance matches) — and renders results grouped by type with
+   <mark> keyword highlights. Rendering uses the DOM API only: the query
+   is never passed to innerHTML. */
 (function () {
   "use strict";
 
   var MAX_SHOWN = 50;
   var DEBOUNCE_MS = 300;
+  var HL_PENALTY = 15;        // homoglyph/translit matches: score penalty
+  var FUZZY_WEIGHT = 30;      // edit-distance <= 1 hits score here
+  var FUZZY_MIN_EXACT = 5;    // fuzzy lane only when exact hits < 5
+  var FUZZY_MIN_LEN = 4;      // min token length for edit-distance matching
+
+  /* --- v16 pure logic: begin (extracted verbatim by tools/_selftest_v16_search.py) --- */
+  // Cyrillic look-alikes -> Latin. Applied to BOTH query and haystack, so a
+  // Latin keyboard typing over Cyrillic habit still hits the Latin SKU.
+  // Latin text is untouched, so v15 exact behaviour is kept.
+  var HOMO = { "а": "a", "е": "e", "ё": "e", "о": "o", "р": "p", "с": "c",
+               "у": "y", "х": "x", "к": "k", "м": "m", "т": "t", "в": "b", "н": "h" };
+  // Ambiguous look-alikes get a SECOND phonetic candidate ("р" reads as the
+  // Russian r yet looks like Latin p), so both "p620" and "r620" variants
+  // are tried. Ranked below exact matches like every tolerance lane.
+  var AMB = { "р": ["p", "r"], "с": ["c", "s"], "у": ["y", "u"],
+              "х": ["x", "h"], "в": ["b", "v"], "н": ["h", "n"] };
+  var VAR_CAP = 8;            // max homoglyph variants per query (anti-explosion)
+  // Cyrillic -> Latin transliteration (letter-name table): builds a query
+  // VARIANT for Cyrillic input ("сфп28" -> "sfp28"). Only queries that
+  // actually contain Cyrillic get a variant — pure Latin queries are never
+  // transliterated, so no false reverse-hits. Ranks below exact matches.
+  var TRANS = { "а": "a", "б": "b", "в": "v", "г": "g", "д": "d", "е": "e",
+                "ё": "e", "ж": "zh", "з": "z", "и": "i", "й": "y", "к": "k",
+                "л": "l", "м": "m", "н": "n", "о": "o", "п": "p", "р": "r",
+                "с": "s", "т": "t", "у": "u", "ф": "f", "х": "h", "ц": "ts",
+                "ч": "ch", "ш": "sh", "щ": "shch", "ъ": "", "ы": "y",
+                "ь": "", "э": "e", "ю": "yu", "я": "ya" };
+
+  function norm(s) {
+    s = (s || "").toLowerCase();
+    if (!/[а-яё]/.test(s)) return s;
+    var out = "";
+    for (var i = 0; i < s.length; i++) {
+      var mapped = HOMO[s.charAt(i)];
+      out += mapped === undefined ? s.charAt(i) : mapped;
+    }
+    return out;
+  }
+
+  function translit(s) {
+    var out = "";
+    for (var i = 0; i < s.length; i++) {
+      var mapped = TRANS[s.charAt(i)];
+      out += mapped === undefined ? s.charAt(i) : mapped;
+    }
+    return out;
+  }
+
+  // Latin-normalized homoglyph variants of a Cyrillic query: every
+  // look-alike char maps to its Latin candidate(s), ambiguous ones to
+  // both. Over-ambiguous queries fall back to the plain visual form.
+  function homoVariants(q, cap) {
+    var out = [""], i, v, c, next, cands;
+    for (i = 0; i < q.length; i++) {
+      var ch = q.charAt(i);
+      if (AMB[ch]) cands = AMB[ch];
+      else if (HOMO[ch] !== undefined) cands = [HOMO[ch]];
+      else cands = [ch];
+      if (cands.length === 1) {
+        for (v = 0; v < out.length; v++) out[v] += cands[0];
+        continue;
+      }
+      next = [];
+      for (v = 0; v < out.length; v++) {
+        for (c = 0; c < cands.length; c++) {
+          var s = out[v] + cands[c];
+          if (next.indexOf(s) < 0) next.push(s);
+        }
+      }
+      if (next.length > cap) return [norm(q)];   // too ambiguous: visual form only
+      out = next;
+    }
+    return out;
+  }
+
+  // True when one insertion, deletion or substitution turns b into a
+  // (O(n) early-exit Levenshtein bound for k = 1).
+  function withinOne(a, b) {
+    if (a === b) return true;
+    var la = a.length, lb = b.length, t, lt;
+    if (la > lb) { t = a; a = b; b = t; lt = la; la = lb; lb = lt; }
+    if (lb - la > 1) return false;
+    var edits = 0, i = 0, j = 0;
+    while (i < la && j < lb) {
+      if (a.charAt(i) === b.charAt(j)) { i++; j++; continue; }
+      if (++edits > 1) return false;
+      if (la === lb) i++;                       // substitution: consume both
+      j++;                                      // insertion: consume the extra char
+    }
+    return true;
+  }
+
+  /* ---------- matching & ranking ---------- */
+  var records = null;
+  var PRE = null;
+
+  function setRecords(recs) { records = recs; PRE = null; }
+
+  // Precomputed normalized haystacks + keyword token arrays (~15k tokens
+  // per language): built once per loaded index, reused by every keystroke.
+  function ensurePrep() {
+    if (PRE) return;
+    var T = [], K = [], C = [], H = [], HAY = [], KT = [];
+    for (var i = 0; i < records.length; i++) {
+      var r = records[i];
+      var t = norm(r.title), k = norm(r.keywords);
+      var c = norm(r.category), h = norm(r.hint);
+      T.push(t);
+      K.push(k);
+      C.push(c);
+      H.push(h);
+      HAY.push(t + " " + k + " " + c + " " + h);
+      KT.push(k ? k.split(/\s+/).filter(Boolean) : []);
+    }
+    PRE = { T: T, K: K, C: C, H: H, HAY: HAY, KT: KT };
+  }
+
+  function weightOf(t, k, c, h, q, toks) {
+    var s = 0, i, all;
+    all = true;                                   // every token inside keywords (SKU/model)
+    for (i = 0; i < toks.length; i++) { if (k.indexOf(toks[i]) < 0) { all = false; break; } }
+    if (k && all) s += 100;
+    else if (k && k.indexOf(q) >= 0) s += 80;
+    all = true;                                   // every token inside the title
+    for (i = 0; i < toks.length; i++) { if (t.indexOf(toks[i]) < 0) { all = false; break; } }
+    if (all) s += 60;
+    if (q) {                                      // phrase / partial signals
+      if (t.indexOf(q) === 0) s += 40;
+      else if (t.indexOf(q) >= 0) s += 30;
+      else if (c.indexOf(q) >= 0) s += 15;
+      else if (h.indexOf(q) >= 0) s += 10;
+    }
+    return s;
+  }
+
+  function gate(hay, q, toks) {
+    var i;
+    if (toks.length > 1) {                        // multi-word: every token must hit
+      for (i = 0; i < toks.length; i++) {
+        if (hay.indexOf(toks[i]) < 0) return false;
+      }
+      return true;
+    }
+    return hay.indexOf(q) >= 0;                   // single term: substring
+  }
+
+  function scoreFields(hay, t, k, c, h, q, toks, penalty) {
+    if (!gate(hay, q, toks)) return -1;
+    var s = weightOf(t, k, c, h, q, toks);
+    if (penalty) s -= penalty;
+    return s > 0 ? s : 1;
+  }
+
+  function search(q) {
+    ensurePrep();
+    var raw = (q || "").toLowerCase();
+    if (!raw.trim()) return [];
+    var nq = norm(raw);
+    var nt = nq.split(/\s+/).filter(Boolean);
+    var penalty = nq !== raw ? HL_PENALTY : 0;    // homoglyph lane ranks below exact
+    var variants = [], i, v;
+    if (/[а-яё]/.test(raw)) {
+      var seen = {};
+      function pushVariant(str) {
+        if (str && str !== raw && str !== nq && !seen[str]) {
+          seen[str] = true;
+          variants.push({ q: str, toks: str.split(/\s+/).filter(Boolean), penalty: HL_PENALTY });
+        }
+      }
+      var hv = homoVariants(raw, VAR_CAP);        // "р620" -> "p620", "r620"
+      for (i = 0; i < hv.length; i++) pushVariant(hv[i]);
+      pushVariant(translit(raw));                 // "сфп28" -> "sfp28"
+    }
+    var hits = [];
+    for (i = 0; i < records.length; i++) {
+      var s = scoreFields(PRE.HAY[i], PRE.T[i], PRE.K[i], PRE.C[i], PRE.H[i], nq, nt, penalty);
+      for (v = 0; s < 0 && v < variants.length; v++) {
+        s = scoreFields(PRE.HAY[i], PRE.T[i], PRE.K[i], PRE.C[i], PRE.H[i],
+                        variants[v].q, variants[v].toks, variants[v].penalty);
+      }
+      if (s > 0) hits.push([s, i, records[i], false]);
+    }
+    if (hits.length < FUZZY_MIN_EXACT) {
+      var tl = [nt];
+      for (v = 0; v < variants.length; v++) tl.push(variants[v].toks);
+      addFuzzy(hits, tl);                          // variant tokens too ("ксфп28")
+    }
+    hits.sort(function (a, b) {
+      if (a[3] !== b[3]) return a[3] ? 1 : -1;    // exact hits always before fuzzy
+      if (b[0] !== a[0]) return b[0] - a[0];
+      return a[1] - b[1];
+    });
+    return hits;
+  }
+
+  // Edit-distance <= 1 lane, keywords only, both token-level and full
+  // keyword string ("dac1m" ~ "dac 1m"). Query token lists include the
+  // homoglyph/translit variants ("ксфп28" ~ "ksfp28" ~ "sfp28"). Weight
+  // fixed at FUZZY_WEIGHT and flagged, so they sort after every exact hit
+  // and get an "approximate match" badge. Only invoked when exact hits
+  // < FUZZY_MIN_EXACT.
+  function addFuzzy(hits, tokLists) {
+    var have = {}, qt = [], i, j, n;
+    for (i = 0; i < hits.length; i++) have[hits[i][1]] = true;
+    for (i = 0; i < tokLists.length; i++) {
+      var list = tokLists[i];
+      for (j = 0; j < list.length; j++) {
+        if (list[j].length >= FUZZY_MIN_LEN && qt.indexOf(list[j]) < 0) qt.push(list[j]);
+      }
+    }
+    if (!qt.length) return;
+    for (i = 0; i < records.length; i++) {
+      if (have[i]) continue;
+      var kt = PRE.KT[i], kf = PRE.K[i];
+      var fuzzyHit = false;
+      for (j = 0; j < kt.length && !fuzzyHit; j++) {
+        if (kt[j].length < FUZZY_MIN_LEN) continue;
+        for (n = 0; n < qt.length; n++) {
+          if (withinOne(kt[j], qt[n])) { fuzzyHit = true; break; }
+        }
+      }
+      if (!fuzzyHit && kf && kf.length >= FUZZY_MIN_LEN) {
+        for (n = 0; n < qt.length; n++) {
+          if (withinOne(kf, qt[n])) { fuzzyHit = true; break; }
+        }
+      }
+      if (fuzzyHit) {
+        hits.push([FUZZY_WEIGHT, i, records[i], true]);
+        have[i] = true;
+      }
+    }
+  }
+
+  /* ---------- highlight terms ---------- */
+  function buildHlTerms(q) {
+    var raw = (q || "").toLowerCase();
+    var terms = [], i;
+    function add(s) {
+      if (s && s.length > 1 && terms.indexOf(s) < 0) terms.push(s);
+    }
+    var toks = raw.split(/\s+/).filter(Boolean);
+    var ntoks = norm(raw).split(/\s+/).filter(Boolean);
+    for (i = 0; i < toks.length; i++) add(toks[i]);
+    for (i = 0; i < ntoks.length; i++) add(ntoks[i]);
+    if (/[а-яё]/.test(raw)) {
+      var hv = homoVariants(raw, VAR_CAP);
+      for (i = 0; i < hv.length; i++) {
+        var ht = hv[i].split(/\s+/).filter(Boolean);
+        for (var j = 0; j < ht.length; j++) add(ht[j]);
+      }
+      var vt = translit(raw).split(/\s+/).filter(Boolean);
+      for (i = 0; i < vt.length; i++) add(vt[i]);
+    }
+    return terms;
+  }
+
+  // Splits text around term hits and wraps each hit range in a <mark>
+  // element. DOM API only (createElement + textContent): the query never
+  // reaches innerHTML, so highlighting is XSS-safe by construction.
+  function highlightInto(el, text, terms) {
+    text = String(text == null ? "" : text);
+    if (!terms || !terms.length) { el.textContent = text; return; }
+    var lower = text.toLowerCase();
+    var spans = [], pos = 0, n = text.length;
+    while (pos < n) {
+      var best = 0;
+      for (var i = 0; i < terms.length; i++) {
+        var t = terms[i];
+        if (t.length > best && lower.indexOf(t, pos) === pos) best = t.length;
+      }
+      if (best > 0) { spans.push(pos, pos + best); pos += best; }
+      else pos++;
+    }
+    if (!spans.length) { el.textContent = text; return; }
+    var cur = 0;
+    for (var s2 = 0; s2 < spans.length; s2 += 2) {
+      if (spans[s2] > cur) el.appendChild(document.createTextNode(text.slice(cur, spans[s2])));
+      var mk = document.createElement("mark");
+      mk.className = "search-hl";
+      mk.textContent = text.slice(spans[s2], spans[s2 + 1]);
+      el.appendChild(mk);
+      cur = spans[s2 + 1];
+    }
+    if (cur < n) el.appendChild(document.createTextNode(text.slice(cur)));
+  }
+
+  /* ---------- index cache (localStorage, hash-validated) ---------- */
+  function readCache() {
+    try {
+      var raw = localStorage.getItem(CACHE_KEY);
+      if (!raw) return null;
+      var c = JSON.parse(raw);
+      if (c && c.v && Array.isArray(c.records) && c.records.length) return c;
+    } catch (e) { /* private mode or corrupt entry: treat as no cache */ }
+    return null;
+  }
+
+  function writeCache(v, recs) {
+    try { localStorage.setItem(CACHE_KEY, JSON.stringify({ v: v, records: recs })); }
+    catch (e) { /* quota exceeded / private mode: cache is best-effort */ }
+  }
+
+  // Cache verdict once the fresh index meta is known: identical content
+  // hash -> keep the cached records (hit); hash drift or a legacy index
+  // without meta -> swap in the fresh records and refresh the entry (miss).
+  function finish(metaV, fresh) {
+    if (metaV && metaV === cachedV && records && records.length) return records;
+    setRecords(fresh);
+    if (metaV) writeCache(metaV, fresh);
+    return records;
+  }
+  /* --- v16 pure logic: end --- */
 
   var input = document.getElementById("site-search");
   if (!input) return;
@@ -388,7 +733,8 @@ SEARCH_JS = r"""/* Axirack site search (v15, build_search_index.py) — vanilla 
   var statusEl = document.getElementById("search-status");
   var outEl = document.getElementById("search-results");
 
-  var records = null;
+  var CACHE_KEY = "axirack-search-idx-" + (I.lang || "en");
+  var cachedV = "";
   var loadFailed = false;
   var loadPromise = null;
 
@@ -398,86 +744,43 @@ SEARCH_JS = r"""/* Axirack site search (v15, build_search_index.py) — vanilla 
     });
   }
 
-  /* ---------- index loading (lazy, once) ---------- */
+  /* ---------- index loading (lazy, once; cache-first, hash-validated) ---------- */
   function loadIndex() {
     if (records) return Promise.resolve(records);
     if (!loadPromise) {
-      loadPromise = fetch(I.index_url, { credentials: "same-origin" })
-        .then(function (r) {
-          if (!r.ok) throw new Error("HTTP " + r.status);
-          return r.json();
-        })
-        .then(function (d) {
-          if (d && d.manifest && d.shards) {      // sharded index: fetch parts
-            return Promise.all(d.shards.map(function (u) {
-              return fetch(u, { credentials: "same-origin" })
-                .then(function (r) { return r.json(); });
-            })).then(function (parts) {
-              records = [].concat.apply([], parts.map(function (p) {
-                return p.records || p;
-              }));
-              return records;
-            });
-          }
-          records = (d && d.records) || d || [];
-          return records;
-        })
-        .catch(function () {
-          loadFailed = true;
-          records = [];
-          return records;
-        });
+      loadPromise = (function () {
+        var cached = readCache();
+        if (cached) { setRecords(cached.records); cachedV = cached.v; }
+        return fetch(I.index_url, { credentials: "same-origin" })
+          .then(function (r) {
+            if (!r.ok) throw new Error("HTTP " + r.status);
+            return r.json();
+          })
+          .then(function (d) {
+            var metaV = d && d.meta && d.meta.v ? String(d.meta.v) : "";
+            if (d && d.manifest && d.shards) {      // sharded index: fetch parts
+              return Promise.all(d.shards.map(function (u) {
+                return fetch(u, { credentials: "same-origin" })
+                  .then(function (r2) { return r2.json(); });
+              })).then(function (parts) {
+                return finish(metaV,
+                  [].concat.apply([], parts.map(function (p) { return p.records || p; })));
+              });
+            }
+            return finish(metaV, (d && d.records) || d || []);
+          })
+          .catch(function () {
+            if (records && records.length) return records;   // stale cache beats an error
+            loadFailed = true;
+            setRecords([]);
+            return records;
+          });
+      })();
     }
     return loadPromise;
   }
 
-  /* ---------- matching & ranking ---------- */
-  function norm(s) { return (s || "").toLowerCase(); }
-
-  function scoreRecord(rec, q, toks) {
-    var t = norm(rec.title), k = norm(rec.keywords), c = norm(rec.category);
-    var h = norm(rec.hint);
-    var hay = t + " " + k + " " + c + " " + h;
-    var s = 0, i, all;
-
-    if (toks.length > 1) {                        // multi-word: every token must hit
-      for (i = 0; i < toks.length; i++) {
-        if (hay.indexOf(toks[i]) < 0) return -1;
-      }
-    } else if (hay.indexOf(q) < 0) {              // single term: substring
-      return -1;
-    }
-
-    all = true;                                   // every token inside keywords (SKU/model)
-    for (i = 0; i < toks.length; i++) { if (k.indexOf(toks[i]) < 0) { all = false; break; } }
-    if (k && all) s += 100;
-    else if (k && k.indexOf(q) >= 0) s += 80;
-
-    all = true;                                   // every token inside the title
-    for (i = 0; i < toks.length; i++) { if (t.indexOf(toks[i]) < 0) { all = false; break; } }
-    if (all) s += 60;
-
-    if (q) {                                      // phrase / partial signals
-      if (t.indexOf(q) === 0) s += 40;
-      else if (t.indexOf(q) >= 0) s += 30;
-      else if (c.indexOf(q) >= 0) s += 15;
-      else if (h.indexOf(q) >= 0) s += 10;
-    }
-    return s > 0 ? s : 1;                         // matched without a ranking signal
-  }
-
-  function search(q) {
-    q = norm(q);                                  // case-insensitive haystacks
-    var toks = q.split(/\s+/).filter(Boolean);
-    if (!toks.length) return [];
-    var hits = [];
-    for (var i = 0; i < records.length; i++) {
-      var s = scoreRecord(records[i], q, toks);
-      if (s > 0) hits.push([s, i, records[i]]);
-    }
-    hits.sort(function (a, b) { return b[0] - a[0] || a[1] - b[1]; });
-    return hits.map(function (x) { return x[2]; });
-  }
+  /* ---------- matching & ranking: see "v16 pure logic" above ---------- */
 
   /* ---------- rendering (textContent only — query text is never innerHTML) ---------- */
   var GROUPS = [
@@ -487,14 +790,20 @@ SEARCH_JS = r"""/* Axirack site search (v15, build_search_index.py) — vanilla 
   ];
   function groupOf(t) { return t === "blog" ? "blog" : (t === "product" ? "product" : "info"); }
 
-  function makeLink(rec) {
+  function makeLink(rec, fuzzy, terms) {
     var a = document.createElement("a");
     a.className = "search-hit";
     a.href = rec.url;
     var title = document.createElement("span");
     title.className = "hit-title";
-    title.textContent = rec.title;
+    highlightInto(title, rec.title, terms);
     a.appendChild(title);
+    if (fuzzy) {                                  // edit-distance lane: flagged
+      var badge = document.createElement("span");
+      badge.className = "hit-approx";
+      badge.textContent = I.approx_badge || "*";
+      a.appendChild(badge);
+    }
     if (rec.category) {
       var meta = document.createElement("span");
       meta.className = "hit-meta";
@@ -504,7 +813,7 @@ SEARCH_JS = r"""/* Axirack site search (v15, build_search_index.py) — vanilla 
     if (rec.hint) {
       var hint = document.createElement("span");
       hint.className = "hit-hint";
-      hint.textContent = rec.hint;
+      highlightInto(hint, rec.hint, terms);
       a.appendChild(hint);
     }
     return a;
@@ -567,15 +876,16 @@ SEARCH_JS = r"""/* Axirack site search (v15, build_search_index.py) — vanilla 
         return;
       }
       statusEl.textContent = fmt(I.results_for, { n: hits.length, q: q });
+      var terms = buildHlTerms(q);
       var shown = hits.slice(0, MAX_SHOWN);
       GROUPS.forEach(function (g) {
-        var items = shown.filter(function (r) { return groupOf(r.type) === g.type; });
+        var items = shown.filter(function (r) { return groupOf(r[2].type) === g.type; });
         if (!items.length) return;
         var h = document.createElement("h2");
         h.className = "search-group-h";
         h.textContent = g.label + " (" + items.length + ")";
         outEl.appendChild(h);
-        items.forEach(function (r) { outEl.appendChild(makeLink(r)); });
+        items.forEach(function (r) { outEl.appendChild(makeLink(r[2], r[3], terms)); });
       });
       if (hits.length > MAX_SHOWN) {
         var note = document.createElement("p");
@@ -649,6 +959,7 @@ def search_page_html(lang, out_dir):
         "more_note": ui["more_note"],
         "contact_wa": ui["contact_wa"],
         "contact_tg": ui["contact_tg"],
+        "approx_badge": ui["approx_badge"],
     }
     i18n_json = _dumps(i18n).replace("</", "<\\/")   # never close the script tag early
 
@@ -692,6 +1003,19 @@ def self_check(lang, records, out_dir, site_dir):
     recs = parsed.get("records", [])
     if len(recs) != len(records):
         problems.append("record count mismatch after write")
+    # v16 meta: hash over the serialized record body must round-trip
+    if "meta" not in parsed:
+        problems.append("missing meta (cache validation impossible)")
+    else:
+        meta = parsed["meta"]
+        if meta.get("lang") != lang:
+            problems.append("meta.lang mismatch: %r" % meta.get("lang"))
+        if not parsed.get("manifest"):
+            body = json.dumps(parsed.get("records", []),
+                              ensure_ascii=False, separators=(",", ":"))
+            expect = hashlib.sha256(body.encode("utf-8")).hexdigest()[:10]
+            if meta.get("v") != expect:
+                problems.append("meta.v hash mismatch: %r != %r" % (meta.get("v"), expect))
     prefix = "/%s/" % lang
     for r in recs:
         u = r.get("url", "")

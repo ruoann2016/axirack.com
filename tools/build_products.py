@@ -76,6 +76,15 @@ V15_SEARCH_CSS = """
    navigates to the language's /search/ page */
 @media (max-width: 1024px) { .hdr-search input[type="search"] { display: none; } .hdr-search { border: 0; background: transparent; } }
 """
+V16_SEARCH_HL_MARKER = "/* ---- v16 search: keyword highlight + approximate-match badge (build_products.py) ---- */"
+V16_SEARCH_CSS = """
+""" + V16_SEARCH_HL_MARKER + """
+/* keyword highlight inside search results: restrained accent tint, B2B style */
+.search-hit mark, .search-hl { background: rgba(232, 115, 12, 0.16); color: var(--navy); font-weight: 600; border-radius: 3px; padding: 0 1px; }
+/* badge for edit-distance ("approximate") matches, e.g. R620 hit by R630 */
+.hit-approx { display: inline-block; margin-left: 8px; padding: 0 8px; font-size: 0.72rem; font-weight: 600; color: var(--muted); background: var(--bg); border: 1px solid var(--line); border-radius: 999px; vertical-align: middle; white-space: nowrap; }
+[dir="rtl"] .hit-approx { margin-left: 0; margin-right: 8px; }
+"""
 V14_DETAIL_CSS = """
 """ + V14_DETAIL_MARKER + """
 .pd-highlights { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
@@ -681,6 +690,10 @@ def inject_css():
     if V15_SEARCH_MARKER not in css:
         with open(css_path, "a", encoding="utf-8", newline="\n") as f:
             f.write(V15_SEARCH_CSS)
+        changed = True
+    if V16_SEARCH_HL_MARKER not in css:
+        with open(css_path, "a", encoding="utf-8", newline="\n") as f:
+            f.write(V16_SEARCH_CSS)
         changed = True
     return changed
 
