@@ -20,6 +20,31 @@ build_search_index.py — v15 站内搜索：构建期 JSON 索引 + /search/ �
 * 常规页 tools/site_content.py TDK（首页 / 产品 / 解决方案 / 分类 / About /
          Contact 等三语标题与描述）
 
+v17 搜索召回修复（本轮改动）
+--------------------------
+用户实测：/search/ 搜 "firewall" 只命中 supplier 页。根因：USG 等产品索引的
+title/hint 是模板拼接（"USG6500E Series | — Security"），keywords 只有型号/品牌，
+详情页正文里的领域词（firewall / NGFW / VPN …）完全丢失。本轮三项修复（只动本
+脚本，不改 site/ 页面与 gh-repo/）：
+
+  1. 正文真实词提取：读每条产品已构建详情页 HTML 的 <main> 正文（剔除 g-stock
+     交叉销售区块，避免把其它类目词串进来），在一个**人工维护的领域词表**
+     DOMAIN_WORDS（en/ru/fa 各 20~40 个真实通用词，如 firewall、rack server、
+     межсетевой экран、فایروال）范围内做**整词**匹配，命中的词追加进该记录的
+     keywords。禁止臆造：只有正文真实出现的词才会加入，且每条最多追加 8 个。
+  2. 类目主题词兜底：CAT_TOPICS 把类目 slug 映射到人工维护的真实领域词
+     （如 network-security → firewall ngfw utm vpn load balancer，三语各自维护），
+     并入该类目全部产品记录以及对应类目页记录的 keywords（与正文提取取并集）。
+     即使某产品正文词表未覆盖，类目兜底也能保证搜 "firewall" 出全部 6 款 USG。
+  3. 索引 title 展示清洗：产品索引 title 形如 "USG6500E Series | — Security"、
+     "Dell PowerEdge R6515 1U Single-Socket — Servers"，尾部 " — X" 是模板拼接的
+     类目残片。_clean_title() 在**索引展示层**把这类尾段剥掉（X 必须精确等于
+     DEBRIS_TAILS 中的类目残片词才剥），只留主体；站点页面 HTML 本身不动。
+
+search.js 无需改动：keywords 一直是空格分隔字符串，body/类目词直接并入该字段；
+追加词走既有的 keyword 权重通道，检索行为与 v16 完全兼容。meta.v 哈希会因
+记录内容变化而更新（属预期，缓存自动失效重建）。
+
 输出（默认 site/，可用 --out-dir 覆盖）
 --------------------------------------
   {out}/assets/search/index-{lang}.json          每语言一份索引（顶部带 meta：
@@ -88,6 +113,244 @@ HINT_MAX = 120
 
 TITLE_RE = re.compile(r"<title>(.*?)</title>", re.S | re.I)
 DESC_RE = re.compile(r'<meta name="description" content="(.*?)"', re.S | re.I)
+
+
+# ---------------------------------------------------------------- v17 domain words
+# 人工维护的领域词表（en/ru/fa 各 ~40 个真实通用词）。这些词只会作为**正文提取
+# 的候选范围**——只有详情页正文里真实出现（整词匹配）的词才会进 keywords，
+# 词表本身绝不直接写入索引。俄/波词按正文实际写法维护（波斯语 ZWNJ 已归一
+# 成空格；俄语正文里拉丁词 firewall 实测高频出现，一并保留候选）。
+DOMAIN_WORDS = {
+    "en": [
+        "firewall", "ngfw", "utm", "vpn", "load balancer", "switch", "ethernet",
+        "poe", "transceiver", "sfp", "qsfp", "dac", "aoc", "patch cord",
+        "patch panel", "fiber optic cable", "rack server", "blade server",
+        "gpu server", "ai server", "workstation", "nas", "storage array",
+        "ssd", "hdd", "nvme", "tape library", "lto", "backup", "camera",
+        "cctv", "nvr", "video surveillance", "power supply", "rack", "chassis",
+        "motherboard", "raid controller", "network card", "cpu",
+    ],
+    "ru": [
+        "межсетевой экран", "firewall", "vpn", "коммутатор", "маршрутизатор",
+        "сервер", "rack server", "gpu server", "рабочая станция", "workstation",
+        "схд", "хранилище", "san", "hdd", "gpu",
+        "ленточная библиотека", "lto", "резервное копирование", "камера",
+        "видеонаблюдение", "nvr", "трансивер", "оптический модуль", "dac",
+        "aoc", "патч-корд", "патч-панель", "кабель", "блок питания", "шасси",
+        "материнская плата", "сетевая карта",
+    ],
+    "fa": [
+        "فایروال", "firewall", "vpn", "سوییچ", "روتر", "rack server",
+        "gpu server", "ایستگاه کاری", "workstation", "سامانه ذخیره سازی",
+        "ssd", "hdd", "gpu",
+        "کتابخانه نوار", "lto", "پشتیبان گیری", "دوربین", "دوربین مداربسته",
+        "nvr", "ماژول نوری", "ترنسیور", "dac", "aoc", "پچ کورد", "پچ پنل",
+        "شاسی", "مادربرد", "کارت شبکه", "کامپیوتر",
+    ],
+}
+
+# 类目 → 主题词兜底（人工维护的真实领域词）。并入该类目全部产品记录与类目页
+# 记录的 keywords，与正文提取取并集——保证类目核心词必中（如 network-security
+# 的全部产品必含 firewall，即使某条正文恰好没提）。
+CAT_TOPICS = {
+    "en": {
+        "servers": ["rack server", "gpu server", "blade server"],
+        "gpu": ["gpu server", "ai server"],
+        "storage": ["nas", "san", "storage array", "ssd", "hdd"],
+        "tape-library": ["tape library", "lto", "backup"],
+        "surveillance": ["camera", "cctv", "nvr", "video surveillance"],
+        "optical-transceivers": ["transceiver", "sfp", "qsfp"],
+        "dac-aoc-cables": ["dac", "aoc"],
+        "fiber-switches": ["switch", "ethernet", "sfp"],
+        "enterprise-switches": ["switch", "ethernet", "poe"],
+        "network-security": ["firewall", "ngfw", "utm", "vpn", "load balancer"],
+        "cabling": ["patch cord", "patch panel", "fiber optic cable"],
+        "server-parts": ["cpu", "motherboard", "raid controller", "network card",
+                         "power supply"],
+        "pc": ["workstation", "desktop pc", "mini pc"],
+    },
+    "ru": {
+        "servers": ["сервер", "rack server", "gpu server"],
+        "gpu": ["gpu", "gpu server", "ai server"],
+        "storage": ["схд", "хранилище", "nas", "san", "ssd", "hdd"],
+        "tape-library": ["ленточная библиотека", "lto", "резервное копирование"],
+        "surveillance": ["камера", "видеонаблюдение", "nvr"],
+        "optical-transceivers": ["трансивер", "оптический модуль", "sfp", "qsfp"],
+        "dac-aoc-cables": ["dac", "aoc"],
+        "fiber-switches": ["коммутатор", "ethernet", "sfp"],
+        "enterprise-switches": ["коммутатор", "ethernet", "poe"],
+        "network-security": ["межсетевой экран", "файрвол", "firewall", "ngfw",
+                             "utm", "vpn"],
+        "cabling": ["патч-корд", "патч-панель", "кабель"],
+        "server-parts": ["контроллер", "материнская плата", "сетевая карта",
+                         "блок питания"],
+        "pc": ["рабочая станция", "компьютер"],
+    },
+    "fa": {
+        "servers": ["سرور", "rack server", "gpu server"],
+        "gpu": ["gpu", "gpu server", "ai server"],
+        "storage": ["ذخیره سازی", "سامانه ذخیره سازی", "ssd", "hdd"],
+        "tape-library": ["کتابخانه نوار", "lto", "پشتیبان گیری"],
+        "surveillance": ["دوربین", "دوربین مداربسته", "nvr"],
+        "optical-transceivers": ["ماژول نوری", "ترنسیور", "sfp", "qsfp"],
+        "dac-aoc-cables": ["dac", "aoc"],
+        "fiber-switches": ["سوییچ", "ethernet", "sfp"],
+        "enterprise-switches": ["سوییچ", "ethernet", "poe"],
+        "network-security": ["فایروال", "firewall", "ngfw", "utm", "vpn"],
+        "cabling": ["پچ کورد", "پچ پنل", "کابل"],
+        "server-parts": ["کنترلر", "مادربرد", "کارت شبکه", "منبع تغذیه"],
+        "pc": ["ایستگاه کاری", "کامپیوتر"],
+    },
+}
+
+# 关键词追加上限（条/记录），控制索引体积
+EXTRA_WORDS_CAP = 8
+
+# 产品索引 title 的类目残片尾段（人工核对自线上 title 实测值，三语各自维护）。
+# "USG6500E Series | — Security" / "Dell PowerEdge R6515 — Servers" / fa
+# "… — ذخیره‌سازی"。_clean_title 只剥"恰好等于残片词"的尾段，主体保留。
+DEBRIS_TAILS = {
+    "en": {"parts", "servers", "storage", "pcs", "gpu & ai", "switches",
+           "optics", "surveillance", "cables", "cabling", "security", "tape"},
+    "ru": {"комплектующие", "серверы", "хранилище", "пк", "gpu и ии",
+           "коммутаторы", "оптика", "наблюдение", "кабели", "скс",
+           "безопасность", "ленты"},
+    "fa": {"قطعات", "سرور", "ذخیره سازی", "رایانه", "gpu و ai", "سوییچ",
+           "اپتیک", "نظارت", "کابل", "کابل کشی", "امنیت", "نوار"},
+}
+# 尾段分隔符：".*?(?: | — | — )tail$" —— 贪婪取最后一个分隔符
+DEBRIS_SEP_RE = re.compile(r"^(.+?)(?:\s*\|\s*—\s*|\s+—\s+)(\S.*)$", re.S)
+
+# 详情页正文提取：取 <main>，剔除 g-stock 交叉销售区块（防跨类目词串场）
+G_STOCK_RE = re.compile(r'<div class="grid g-stock">.*?</section>', re.S | re.I)
+MAIN_TAG_RE = re.compile(r"<script.*?</script>|<style.*?</style>|<[^>]+>",
+                         re.S | re.I)
+# 正文领域词整词匹配（预编译；ZWNJ 归一在文本侧完成）
+_WORD_RES = {}
+
+
+def _word_matchers(lang):
+    """Precompiled whole-word regexes for this language's domain vocabulary."""
+    if lang not in _WORD_RES:
+        _WORD_RES[lang] = [
+            (w, re.compile(r"(?<!\w)" + re.escape(w) + r"(?!\w)"))
+            for w in DOMAIN_WORDS[lang]
+        ]
+    return _WORD_RES[lang]
+
+
+def _body_text(site_dir, lang, path):
+    """Lowercased plain text of the built detail page's <main> (g-stock removed).
+
+    Persian ZWNJ is normalized to a plain space so vocabulary entries written
+    with regular spaces match real page text. Returns "" when page is missing.
+    """
+    fp = os.path.join(site_dir, B.file_path(lang, path).replace("/", os.sep))
+    if not os.path.isfile(fp):
+        return ""
+    with open(fp, encoding="utf-8") as f:
+        raw = f.read()
+    i = raw.find("<main")
+    if i < 0:
+        return ""
+    j = raw.find("</main>", i)
+    seg = raw[i:j] if j > i else raw[i:]
+    seg = G_STOCK_RE.sub(" ", seg)
+    text = html_mod.unescape(" ".join(MAIN_TAG_RE.sub(" ", seg).split())).lower()
+    return text.replace("\u200c", " ")
+
+
+def _body_words(lang, text):
+    """Domain words genuinely present in the body text (whole-word, in vocab order)."""
+    return [w for w, rx in _word_matchers(lang) if rx.search(text)]
+
+
+def _clean_title(raw, lang):
+    """Strip the template category-debris tail from a product title for display.
+
+    "USG6500E Series | — Security" -> "USG6500E Series";
+    "… 2.5-inch 12GB - — Parts"    -> "… 2.5-inch 12GB".
+    The tail is removed ONLY when it exactly equals a known category fragment
+    (DEBRIS_TAILS); real titles ending in similar wording are left intact.
+    Non-product titles are never passed through here.
+    """
+    t = _display_title(raw)
+    tails = DEBRIS_TAILS[lang]
+    for _ in range(3):                          # defensive: chained debris
+        m = DEBRIS_SEP_RE.match(t)
+        if not m:
+            break
+        tail = m.group(2).strip().replace("\u200c", " ").lower()
+        if tail in tails:
+            t = m.group(1).rstrip(" |—-")
+        else:
+            break
+    return t
+
+
+def _kw_has(kw_string, word):
+    """True when `word` (single token or space-separated phrase) is already a
+    keyword of the record for dedup purposes: whole-keyword match where each
+    boundary is a token edge, so "rack" also counts once "rack server" exists."""
+    return (" " + word + " ") in (" " + kw_string + " ")
+
+
+def _kw_exact(kw_string, word):
+    """Strict form of _kw_has used by the traceability audit: `word` must be a
+    standalone token run ("rack" does NOT match inside "rack server")."""
+    return re.search(r"(?<!\S)" + re.escape(word) + r"(?!\S)", kw_string) is not None
+
+
+def audit_untraceable(lang, kw, base_kw, body, topics):
+    """Return appended domain words in `kw` that cannot be traced to any real
+    source: the page body (whole-word match), the category fallback topics, or
+    the stock-derived baseline keywords. Multi-word entries are checked as
+    phrases; single tokens are explained when they occur only as part of a
+    traceable multi-word entry (e.g. "rack" inside appended "rack server")."""
+    topics = set(topics)
+
+    def traceable(w):
+        if re.search(r"(?<!\w)" + re.escape(w) + r"(?!\w)", body):
+            return True
+        return w in topics or _kw_exact(base_kw, w)
+
+    toks = kw.split()
+    phrases = [v for v in DOMAIN_WORDS[lang] if " " in v]
+    singles = [v for v in DOMAIN_WORDS[lang] if " " not in v]
+    bad = []
+    for v in phrases:
+        if _kw_has(kw, v) and not traceable(v):
+            bad.append(v)
+    for i, t in enumerate(toks):
+        if t in bad or t not in singles:
+            continue
+        explained = False
+        for v in phrases:
+            vt = v.split()
+            for off in range(len(vt)):          # head or tail of the phrase
+                start = i - off
+                if start < 0 or vt[off] != t:
+                    continue
+                if toks[start:start + len(vt)] == vt and traceable(v):
+                    explained = True
+                    break
+            if explained:
+                break
+        if not explained and not traceable(t):
+            bad.append(t)
+    return bad
+
+
+def _merge_keywords(kw_string, extra):
+    """Append up to EXTRA_WORDS_CAP new domain words after the model tokens."""
+    added = 0
+    for w in extra:
+        if added >= EXTRA_WORDS_CAP:
+            break
+        if not _kw_has(kw_string, w):
+            kw_string = (kw_string + " " + w).strip()
+            added += 1
+    return kw_string
 
 
 # ---------------------------------------------------------------- i18n
@@ -233,29 +496,47 @@ def read_page_meta(site_dir, lang, path):
 
 # ---------------------------------------------------------------- record builders
 def product_records(lang, site_dir, stats):
-    """One record per SKU of this language, title/hint from the built page."""
+    """One record per SKU of this language, title/hint from the built page.
+
+    v17: title debris cleaned for display; keywords gain body-extracted domain
+    words plus the category fallback topics (union, capped at 8 appended).
+    """
     cat_names = {cat["slug"]: cat["name"][lang] for cat in C.CATS}
+    cat_topics = CAT_TOPICS.get(lang, {})
+    body_cache = {}                             # path -> body text (read once)
     out = []
     for source in PRODUCT_SOURCES:
         for prod in source:
             path = BP.detail_path(prod)             # products/<cat>/<slug>/
             meta = read_page_meta(site_dir, lang, path)
             if meta:
-                title = _display_title(meta[0])
+                title = _clean_title(meta[0], lang)
                 hint = _clip(meta[1])
                 stats["title_from_site"] += 1
             else:
                 # 详情页缺失时退回爬取标题（自检的抽样会再核对一次）
-                title = prod.get("title") or ""
+                title = _clean_title(prod.get("title") or "", lang)
                 hint = ""
                 stats["title_fallback"] += 1
+            # v17 关键词 = 模型/SKU/品牌 tokens + 正文真实领域词 + 类目兜底词
+            kw = _keywords(prod)
+            if path in body_cache:
+                body = body_cache[path]
+            else:
+                body = _body_text(site_dir, lang, path)
+                body_cache[path] = body
+            found = _body_words(lang, body) if body else []
+            if found:
+                stats["body_words"] += len(found)
+            topics = cat_topics.get(prod["cat"], [])
+            kw = _merge_keywords(kw, found + topics)
             out.append({
                 "type": "product",
                 "title": title,
                 "url": _page_url(lang, path),
                 "category": cat_names.get(prod["cat"], ""),
                 "hint": hint,
-                "keywords": _keywords(prod),
+                "keywords": kw,
             })
     return out
 
@@ -303,6 +584,7 @@ def page_records(lang):
     paths = ["", "products/", "solutions/", "about/", "blog/", "contact/"]
     paths += ["products/%s/" % cat["slug"] for cat in C.CATS]
     paths += ["solutions/%s/" % s["slug"] for s in C.SOLUTIONS]
+    cat_topics = CAT_TOPICS.get(lang, {})
     out = []
     for path in paths:
         tdk = C.TDK.get(path, {}).get(lang)
@@ -313,6 +595,9 @@ def page_records(lang):
         kw = ""
         if path.startswith(("products/", "solutions/")):
             kw = path.strip("/").split("/")[-1].replace("-", " ")
+            # v17: 类目页并入同类目产品的主题词兜底，保证核心词可召回类目页
+            cat_slug = path.strip("/").split("/")[-1]
+            kw = _merge_keywords(kw, cat_topics.get(cat_slug, []))
         out.append({
             "type": "page",
             "title": title,
@@ -1031,6 +1316,34 @@ def self_check(lang, records, out_dir, site_dir):
         rel = r["url"].lstrip("/") + "index.html"
         if not os.path.isfile(os.path.join(site_dir, rel.replace("/", os.sep))):
             problems.append("sample url missing in site/: %s" % r["url"])
+    # v17: no title debris may survive into the index
+    tails = DEBRIS_TAILS[lang]
+    for r in prods:
+        m = DEBRIS_SEP_RE.match(r["title"])
+        if m:
+            tail = m.group(2).strip().replace("\u200c", " ").lower()
+            if tail in tails:
+                problems.append("title debris survived: %r" % r["title"])
+                break
+    # v17 spot audit: appended domain words must be traceable to the real page
+    # body (whole-word) or to the category fallback map — never invented.
+    # Stock-derived keyword tokens (SKU/model/slug) are the baseline and are
+    # exempt: they were already in the index before v17.
+    cat_topics = CAT_TOPICS.get(lang, {})
+    base_kw = {}
+    for source in PRODUCT_SOURCES:
+        for prod in source:
+            base_kw[BP.detail_path(prod)] = _keywords(prod)
+    for r in prods[:5]:
+        rel = r["url"].lstrip("/")
+        path = rel[len(lang) + 1:] if lang != "en" else rel
+        body = _body_text(site_dir, lang, path)
+        cat_slug = path.strip("/").split("/")[1]
+        bad = audit_untraceable(lang, r.get("keywords", ""),
+                                base_kw.get(path, ""), body,
+                                cat_topics.get(cat_slug, []))
+        if bad:
+            problems.append("untraceable keyword %r on %s" % (bad[0], r["url"]))
     return problems
 
 
@@ -1085,16 +1398,19 @@ def main(argv=None):
 
     problems = []
     for lang in LANGS:
-        stats = {"title_from_site": 0, "title_fallback": 0, "hint_dropped": False}
+        stats = {"title_from_site": 0, "title_fallback": 0, "hint_dropped": False,
+                 "body_words": 0}
         records = build_records(lang, site_dir, stats)
         size, mode = serialize_index(lang, records, out_dir, stats)
         by_type = {}
         for r in records:
             by_type[r["type"]] = by_type.get(r["type"], 0) + 1
-        print("index-%s.json: %d records (%s) | %.1f KB | mode=%s | titles from site: %d, fallback: %d"
+        print("index-%s.json: %d records (%s) | %.1f KB | mode=%s | titles from site: %d, "
+              "fallback: %d | body words added: %d"
               % (lang, len(records),
                  ", ".join("%s=%d" % kv for kv in sorted(by_type.items())),
-                 size / 1024.0, mode, stats["title_from_site"], stats["title_fallback"]))
+                 size / 1024.0, mode, stats["title_from_site"], stats["title_fallback"],
+                 stats["body_words"]))
         problems += ["%s: %s" % (lang, p) for p in self_check(lang, records, out_dir, site_dir)]
 
     # sitemap cross-check (informational: the SEO tool regenerates shards later)
